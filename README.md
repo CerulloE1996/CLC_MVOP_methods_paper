@@ -39,6 +39,15 @@ the UK Data Service (Study Number 6379). Scripts read `apms07arch.dta` from the 
 - `R_table_the_sensitivity_fits_of_LOO_1.R` -> `sensitivity_fits_of_LOO_1/rows_of_the_sensitivity_table.txt`.
 - `R_table_the_posteriors_of_the_best_CLC_fits_side_by_side.R`, `R_figure_1`--`R_figure_5` -> outputs in
   `paper_tables_of_the_locked_baseline/`.
+- `table_of_the_marginal_LOO_of_the_locked_baseline_fits.R` -> `table_of_the_marginal_LOO_of_the_locked_baseline_fits.md`.
+- `R_table_min_ESS_nRhat_and_percent_divergent_of_every_CLC_real_fit.R` ->
+  `min_ESS_nRhat_and_percent_divergent_of_every_CLC_real_fit.csv`.
+- `R_table_CI_against_partial_CI_of_the_perfect_reference_fits_15_Dec.R` ->
+  `table_CI_against_partial_CI_of_the_perfect_reference_fits.csv`.
+- `R_prove_the_marginal_LOO_of_BayesMVP_matches_Stan.R`, `R_fn_sim_bin_COVID_19_LC_MVP_data.R`,
+  `R_fn_sim_mixed_bin_ord_LC_MVOP_data.R`: verifies BayesMVP marginal LOO against Stan.
+
+All scripts run from the repository root directory with relative paths.
 
 ## Author
 
