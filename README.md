@@ -47,7 +47,7 @@ the UK Data Service (Study Number 6379). Scripts read `apms07arch.dta` from the 
 - `R_prove_the_marginal_LOO_of_BayesMVP_matches_Stan.R`, `R_fn_sim_bin_COVID_19_LC_MVP_data.R`,
   `R_fn_sim_mixed_bin_ord_LC_MVOP_data.R`: verifies BayesMVP marginal LOO against Stan.
 
-All scripts run from the repository root directory with relative paths.
+All scripts run from the repository root directory with relative paths, and accept configuration through named R `inputs` lists (no command-line arguments or environment variables).
 
 ## Author
 
