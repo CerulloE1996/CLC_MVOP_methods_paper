@@ -433,3 +433,57 @@ writeLines(c("%%%% Panel A: the 2 2LC-MVOP models, every DGM", gap_rows, "%%%%",
              "%%%% Panel B: the 4 CLC-MVOP models, DGMs 5 and 6", CLC_gap_rows),
            con = gap_tex_path, useBytes = TRUE)
 message(sprintf("Wrote the rows of both panels of the gap table to %s", gap_tex_path))
+##
+## ---- the rows of the paper's 8 tables of the sim's RMSE and mean absolute bias (overall, Se, Sp and the
+##      prevalences), from the same CSV (every cell's value, MCSE, star and crosses, written by
+##      sim_study_CLC_MVOP_locked_baseline/write_the_live_head_to_head_of_the_locked_baseline_sim.R:384-418):
+##      each cell is the value, its marks (the star and the crosses of that writer) and the MCSE in brackets;
+##      rows N = 500 then 7500, V = 10% then 50%, weak then clinical; columns in the order of main_models
+DGM_titles_of_the_paper_tables <- c(DGM_1 = "DGM 1: CLC-MVOP, correlations pooled, cutpoints pooled",
+                                    DGM_2 = "DGM 2: CLC-MVOP, correlations separate, cutpoints pooled",
+                                    DGM_3 = "DGM 3: CLC-MVOP, correlations pooled, cutpoints separate",
+                                    DGM_4 = "DGM 4: CLC-MVOP, correlations separate, cutpoints separate",
+                                    DGM_5 = "DGM 5: 2LC-MVOP, correlated tests",
+                                    DGM_6 = "DGM 6: 2LC-MVOP, conditionally independent tests")
+measures_of_the_paper_tables <- c(overall = "overall mean RMSE",
+                                  overall_abs_bias = "overall mean absolute bias",
+                                  Se = "mean RMSE of sensitivities",
+                                  Sp = "mean RMSE of specificities",
+                                  prev = "mean RMSE of prevalences",
+                                  Se_abs_bias = "mean absolute bias of sensitivities",
+                                  Sp_abs_bias = "mean absolute bias of specificities",
+                                  prev_abs_bias = "mean absolute bias of prevalences")
+RMSE_and_bias_tex <- c()
+for (measure in names(measures_of_the_paper_tables)) {
+  if (length(RMSE_and_bias_tex) > 0) RMSE_and_bias_tex <- c(RMSE_and_bias_tex, "", "")
+  RMSE_and_bias_tex <- c(RMSE_and_bias_tex,
+                         paste0("%%%% Simulation study: ", measures_of_the_paper_tables[[measure]]))
+  for (dgm in names(DGM_titles_of_the_paper_tables)) {
+    RMSE_and_bias_tex <- c(RMSE_and_bias_tex, "%%%%", "\\hline", "%%%%",
+                           paste0("\\multicolumn{9}{l}{", DGM_titles_of_the_paper_tables[[dgm]], "} \\\\"))
+    for (nn in c(500, 7500)) {
+      for (vv in c("V10", "V50")) {
+        for (pr in c("weak", "clin")) {
+          cells <- c()
+          for (model in main_models) {
+            r <- paper_table_values[(paper_table_values$measure == measure) & (paper_table_values$DGM == dgm) &
+                                      (paper_table_values$N == nn) & (paper_table_values$V == vv) &
+                                      (paper_table_values$prior == pr) & (paper_table_values$model == model), ]
+            if (nrow(r) != 1) stop(paste(measure, dgm, nn, vv, pr, model, "has not got exactly 1 row"))
+            marks <- paste0(if (r$star) "*" else "", paste(rep("\\dagger", r$crosses), collapse = ""))
+            cells <- c(cells, paste0(sprintf("%.2f", r$value),
+                                     if (marks != "") paste0("$^{", marks, "}$") else "",
+                                     " (", sprintf("%.2f", r$MCSE), ")"))
+          }
+          RMSE_and_bias_tex <- c(RMSE_and_bias_tex,
+                                 paste0(nn, " & ", sub("^V", "", vv), "\\% & ",
+                                        if (pr == "clin") "clinical" else "weak", " & ",
+                                        paste(cells, collapse = " & "), " \\\\"))
+        }
+      }
+    }
+  }
+}
+RMSE_and_bias_tex_path <- file.path(out_dir, "table_of_the_RMSE_and_bias_of_the_sim_for_the_paper_in_LaTeX.txt")
+writeLines(RMSE_and_bias_tex, con = RMSE_and_bias_tex_path, useBytes = TRUE)
+message(sprintf("Wrote the rows of the 8 RMSE and bias tables to %s", RMSE_and_bias_tex_path))
