@@ -4,21 +4,29 @@
 ##
 ## Reads:
 ##   RMSE_and_bias_of_every_cell_and_model_for_the_paper_tables.rds
-##   (override via env var CLC_SIM_RDS_PATH)
+##   (override via inputs[["CLC_SIM_RDS_PATH"]])
 ## Optional cross-check:
 ##   value_MCSE_star_and_crosses_of_every_cell_for_the_paper_tables.csv
-##   (override via env var CLC_SIM_STAR_CSV_PATH)
+##   (override via inputs[["CLC_SIM_STAR_CSV_PATH"]])
 ## Writes:
 ##   table_of_the_sim_rankings_for_the_paper_in_LaTeX.txt
-##   (output directory override via env var CLC_SIM_RANKING_OUT_DIR)
+##   (output directory override via inputs[["CLC_SIM_RANKING_OUT_DIR"]])
 ##
 ## Run:
 ##   Rscript R_table_the_CLC_MVOP_sim_ranking_tables.R
 
-script_dir_use <- Sys.getenv("CLC_SIM_SCRIPT_DIR", unset = getwd())
+## ---- Script inputs (named R list) ---------------------------------------------------------------------------
+if (!exists("inputs")) {
+        inputs <- list( CLC_SIM_SCRIPT_DIR = NULL,
+                        CLC_SIM_RDS_PATH = NULL,
+                        CLC_SIM_STAR_CSV_PATH = NULL,
+                        CLC_SIM_RANKING_OUT_DIR = NULL)
+}
+
+script_dir_use <- (if (!is.null(inputs[["CLC_SIM_SCRIPT_DIR"]])) inputs[["CLC_SIM_SCRIPT_DIR"]] else (getwd()))
 
 rds_candidates <- c(
-  Sys.getenv("CLC_SIM_RDS_PATH", unset = ""),
+  (if (!is.null(inputs[["CLC_SIM_RDS_PATH"]])) inputs[["CLC_SIM_RDS_PATH"]] else ("")),
   file.path(script_dir_use, "sim_study_CLC_MVOP_LKJ3_3_final",
             "RMSE_and_bias_of_every_cell_and_model_for_the_paper_tables.rds"),
   file.path(dirname(script_dir_use), "Autism_BPD_paper", "sim_study_CLC_MVOP_LKJ3_3_final",
@@ -28,11 +36,11 @@ rds_candidates <- rds_candidates[nzchar(rds_candidates)]
 rds_path <- rds_candidates[file.exists(rds_candidates)][1L]
 if (is.na(rds_path) || !file.exists(rds_path)) {
   stop(paste0("Could not locate RMSE_and_bias_of_every_cell_and_model_for_the_paper_tables.rds. ",
-              "Set CLC_SIM_RDS_PATH."))
+              "Set inputs[[\"CLC_SIM_RDS_PATH\"]]."))
 }
 
 csv_candidates <- c(
-  Sys.getenv("CLC_SIM_STAR_CSV_PATH", unset = ""),
+  (if (!is.null(inputs[["CLC_SIM_STAR_CSV_PATH"]])) inputs[["CLC_SIM_STAR_CSV_PATH"]] else ("")),
   file.path(script_dir_use, "sim_study_CLC_MVOP_LKJ3_3_final",
             "value_MCSE_star_and_crosses_of_every_cell_for_the_paper_tables.csv"),
   file.path(dirname(script_dir_use), "Autism_BPD_paper", "sim_study_CLC_MVOP_LKJ3_3_final",
@@ -48,7 +56,8 @@ if (length(unique(tools::md5sum(copies_of_the_star_CSV_that_exist))) > 1L) {
               paste(copies_of_the_star_CSV_that_exist, collapse = ", ")))
 }
 
-out_dir <- Sys.getenv("CLC_SIM_RANKING_OUT_DIR", unset = script_dir_use)
+out_dir <- (if (!is.null(inputs[["CLC_SIM_RANKING_OUT_DIR"]])) inputs[["CLC_SIM_RANKING_OUT_DIR"]] else
+              (script_dir_use))
 if (!dir.exists(out_dir)) stop(paste0("Output directory does not exist: ", out_dir))
 out_tex_path <- file.path(out_dir, "table_of_the_sim_rankings_for_the_paper_in_LaTeX.txt")
 
