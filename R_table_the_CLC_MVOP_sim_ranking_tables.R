@@ -327,7 +327,8 @@ for (idx_spec in seq_along(table_specs)) {
         pr_lab <- if (pr == "clin") "clinical" else "weak"
         sub500 <- d_main[d_main$DGM == g & d_main$N == 500L & d_main$V == vv & d_main$prior == pr, , drop = FALSE]
         c500 <- fn_make_cell_multiline(sub500)
-        sub7500 <- d_main[d_main$DGM == g & d_main$N == 7500L & d_main$V == vv & d_main$prior == pr, , drop = FALSE]
+        sub7500 <- d_main[d_main$DGM == g & d_main$N == 7500L & d_main$V == vv & d_main$prior == pr, ,
+                          drop = FALSE]
         c7500 <- fn_make_cell_multiline(sub7500)
         t_lines <- c(t_lines, sprintf("%s & %s & %s & %s \\\\", v_lab, pr_lab, c500, c7500))
         if (row_i < 4L) t_lines <- c(t_lines, "%%%%", "\\hline", "%%%%")
