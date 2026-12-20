@@ -487,3 +487,147 @@ for (measure in names(measures_of_the_paper_tables)) {
 RMSE_and_bias_tex_path <- file.path(out_dir, "table_of_the_RMSE_and_bias_of_the_sim_for_the_paper_in_LaTeX.txt")
 writeLines(RMSE_and_bias_tex, con = RMSE_and_bias_tex_path, useBytes = TRUE)
 message(sprintf("Wrote the rows of the 8 RMSE and bias tables to %s", RMSE_and_bias_tex_path))
+##
+## ---- the rows of the paper's 2 tables of DGM 1 against the models that take the reference tests as binary:
+##      CLC-MVOP-BinRef (BRdep, imperfect references) and the 2 perfect-reference models (GSdep, GSCI). Each table is
+##      on the estimands its first binary-reference model shares with the other models (its middle-band Se and Sp and
+##      the 5 prevalences). Each model's values are from its metrics file (the file of the RDS above); the MCSE of each
+##      mean RMSE is the jackknife over its kept fits (each seed once, pooled as in
+##      sim_study_CLC_MVOP_locked_baseline/write_the_live_head_to_head_of_the_locked_baseline_sim.R, whose
+##      fn_jackknife_MCSE_of_a_set and fn_in_the_middle_band are used here), and the MCSE of the mean absolute bias is
+##      the mean of its estimands' MCSEs, as in the CSV above. The kept fits are not on GitHub, so the values go to a
+##      CSV first (only where the kept fits are) and the rows are made from that CSV
+sim_folder_of_the_kept_fits <- file.path(dirname(script_dir_use), "Autism_BPD_paper", "sim_study_CLC_MVOP_LKJ3_3_final")
+file_of_the_live_writer <- file.path(dirname(script_dir_use), "Autism_BPD_paper", "sim_study_CLC_MVOP_locked_baseline",
+                                     "write_the_live_head_to_head_of_the_locked_baseline_sim.R")
+comparison_csv_path <- file.path(script_dir_use, "sim_study_CLC_MVOP_LKJ3_3_final",
+                                 "value_and_MCSE_of_the_DGM_1_comparisons_with_binary_references_for_the_paper_tables.csv")
+models_of_each_comparison <- list(BRdep = c(main_models[1:4], "BRdep", "2LCcorr", "2LCCI"),
+                                  GSdep = c(main_models[1:4], "BRdep", "2LCcorr", "2LCCI", "GSdep", "GSCI"))
+if (file.exists(file_of_the_live_writer)) {
+  source(file.path(script_dir_use, "R_locked_APMS_middle_bands.R"))
+  bands <- fn_get_locked_APMS_middle_bands()$by_index
+  for (e in parse(file = file_of_the_live_writer)) {
+    if (is.call(e) && identical(e[[1]], as.name("<-")) && is.name(e[[2]]) &&
+        (as.character(e[[2]]) %in% c("prev_names", "fn_in_the_middle_band", "fn_jackknife_MCSE_of_a_set"))) eval(e)
+  }
+  comparison_rows <- list()
+  for (special in names(models_of_each_comparison)) {
+    for (nn in c(500, 7500)) {
+      for (vv in c("V10", "V50")) {
+        for (pr in c("weak", "clin")) {
+          sub_d <- d[(d$DGM == "DGM_1") & (d$N == nn) & (d$V == vv) & (d$prior == pr), ]
+          m_s <- read.csv(file.path(sim_folder_of_the_kept_fits, basename(sub_d$file[sub_d$model == special])),
+                          stringsAsFactors = FALSE)
+          shared <- m_s$estimand[fn_in_the_middle_band(m_s$estimand) | (m_s$estimand %in% prev_names)]
+          for (model in models_of_each_comparison[[special]]) {
+            m <- read.csv(file.path(sim_folder_of_the_kept_fits, basename(sub_d$file[sub_d$model == model])),
+                          stringsAsFactors = FALSE)
+            if (!all(shared %in% m$estimand)) stop(paste(special, nn, vv, pr, model, "has not got every shared estimand"))
+            m <- m[match(shared, m$estimand), ]
+            ## (the kept fits of the cell, each seed once: its main fit before its pilot fit, then the most iterations,
+            ##  then the newest file, as the live writer pools them)
+            files_of_the_cell <- list.files(sim_folder_of_the_kept_fits,
+                                            pattern = paste0("^seed_[0-9]+_(pilot_)?DGM_1_N", nn, "_", vv, "_", model, "_",
+                                                             pr, "_it[0-9]+_.*_results_list[.]RDS$"), full.names = TRUE)
+            is_pilot_file <- grepl("^seed_[0-9]+_pilot_", basename(files_of_the_cell))
+            iterations_of_the_file <- as.integer(sub("^.*_it([0-9]+)_AD.*$", "\\1", basename(files_of_the_cell)))
+            files_of_the_cell <- files_of_the_cell[order(is_pilot_file, -iterations_of_the_file,
+                                                         -as.numeric(file.mtime(files_of_the_cell)))]
+            seeds_included <- integer(0)
+            est <- NULL
+            for (f in files_of_the_cell) {
+              seed_of_the_file <- as.integer(sub("^seed_([0-9]+)_.*$", "\\1", basename(f)))
+              if (seed_of_the_file %in% seeds_included) next
+              x <- readRDS(f)
+              if (is.null(x$gate) || is.null(x$estimates)) next
+              if (x$gate$kept[nrow(x$gate)]) {
+                est <- rbind(est, x$estimates)
+                seeds_included <- c(seeds_included, seed_of_the_file)
+              }
+            }
+            if (length(seeds_included) != max(m$n)) stop(paste(special, nn, vv, pr, model,
+                                                               "has not got the kept fits of its metrics file"))
+            Se_m <- grepl("^Se_overall_ord", m$estimand)
+            Sp_m <- grepl("^Sp_overall_ord", m$estimand)
+            prev_m <- m$estimand %in% prev_names
+            Se_est <- grepl("^Se_overall_ord", est$estimand) & (est$estimand %in% shared)
+            Sp_est <- grepl("^Sp_overall_ord", est$estimand) & (est$estimand %in% shared)
+            prev_est <- est$estimand %in% prev_names
+            SCID_II_at_5 <- grepl("^Se_overall_ord\\[[0-9]+,2,5\\]$", m$estimand)
+            comparison_rows[[length(comparison_rows) + 1]] <- data.frame(comparison = special,
+                                                                         N = nn,
+                                                                         V = vv,
+                                                                         prior = pr,
+                                                                         model = model,
+                                                                         n = max(m$n),
+                                                                         RMSE_overall = mean(c(mean(m$RMSE[Se_m]), mean(m$RMSE[Sp_m]), mean(m$RMSE[prev_m]))),
+                                                                         MCSE_RMSE_overall = fn_jackknife_MCSE_of_a_set(est, list(Se_est, Sp_est, prev_est)),
+                                                                         RMSE_Se = mean(m$RMSE[Se_m]),
+                                                                         MCSE_RMSE_Se = fn_jackknife_MCSE_of_a_set(est, Se_est),
+                                                                         RMSE_prev = mean(m$RMSE[prev_m]),
+                                                                         MCSE_RMSE_prev = fn_jackknife_MCSE_of_a_set(est, prev_est),
+                                                                         abs_bias_overall = mean(c(mean(abs(m$bias[Se_m])), mean(abs(m$bias[Sp_m])), mean(abs(m$bias[prev_m])))),
+                                                                         MCSE_abs_bias_overall = mean(c(mean(m$MCSE_bias[Se_m]), mean(m$MCSE_bias[Sp_m]), mean(m$MCSE_bias[prev_m]))),
+                                                                         coverage_overall = mean(c(mean(m$coverage[Se_m]), mean(m$coverage[Sp_m]), mean(m$coverage[prev_m]))),
+                                                                         width_overall = mean(m$width),
+                                                                         RMSE_Se_of_the_SCID_II_at_5 = if (any(SCID_II_at_5)) m$RMSE[SCID_II_at_5] else NA,
+                                                                         stringsAsFactors = FALSE)
+          }
+        }
+      }
+    }
+  }
+  write.csv(do.call(rbind, comparison_rows), comparison_csv_path, row.names = FALSE)
+}
+comparison_values <- read.csv(comparison_csv_path, stringsAsFactors = FALSE)
+panels_of_each_comparison <- list(BRdep = c(RMSE_overall = "Panel A: Mean RMSE (overall, mean of the three matched sets)",
+                                            RMSE_Se = "Panel B: Mean RMSE of the sensitivities (19 shared cut-offs)",
+                                            RMSE_prev = "Panel C: Mean RMSE of the prevalences (five estimands)",
+                                            abs_bias_overall = "Panel D: Mean absolute bias (overall, mean of the three matched sets)",
+                                            coverage_overall = "Panel E: Mean 95\\% credible-interval coverage (\\%, overall across the three matched sets)",
+                                            width_overall = "Panel F: Mean width of the 95\\% credible intervals (overall)",
+                                            RMSE_Se_of_the_SCID_II_at_5 = "Panel G: RMSE of the sensitivity of the SCID-II at $\\geq 5$"),
+                                  GSdep = c(RMSE_overall = "Panel A: Mean RMSE (overall, mean of the three matched sets)",
+                                            RMSE_Se = "Panel B: Mean RMSE of the index-test sensitivities (17 cut-offs)",
+                                            RMSE_prev = "Panel C: Mean RMSE of the prevalences (five estimands)"))
+comparison_tex <- c()
+for (special in names(panels_of_each_comparison)) {
+  if (length(comparison_tex) > 0) comparison_tex <- c(comparison_tex, "", "")
+  comparison_tex <- c(comparison_tex, paste0("%%%% DGM 1 against the binary-reference models, columns: ",
+                                             paste(models_of_each_comparison[[special]], collapse = ", ")))
+  for (panel in names(panels_of_each_comparison[[special]])) {
+    comparison_tex <- c(comparison_tex, "%%%%", "\\hline", "%%%%",
+                        paste0("\\multicolumn{", 3 + length(models_of_each_comparison[[special]]), "}{l}{",
+                               panels_of_each_comparison[[special]][[panel]], "} \\\\"))
+    for (nn in c(500, 7500)) {
+      for (vv in c("V10", "V50")) {
+        for (pr in c("weak", "clin")) {
+          r <- comparison_values[(comparison_values$comparison == special) & (comparison_values$N == nn) &
+                                   (comparison_values$V == vv) & (comparison_values$prior == pr), ]
+          r <- r[match(models_of_each_comparison[[special]], r$model), ]
+          values <- r[[panel]]
+          if (paste0("MCSE_", panel) %in% names(r)) {
+            ## (the star and the crosses of the live writer: the best, and every model within noise of it by the
+            ##  summed squared MCSEs; the crosses by the gap to the best)
+            mcses <- r[[paste0("MCSE_", panel)]]
+            i_best <- which.min(values)
+            gap <- values - values[i_best]
+            within <- (gap < 1.96 * sqrt(mcses^2 + mcses[i_best]^2)) | (seq_along(values) == i_best)
+            marks <- paste0(ifelse(within, "*", ""), ifelse(gap <= 0.5, "\\dagger\\dagger", ifelse(gap <= 1, "\\dagger", "")))
+            cells <- paste0(sprintf("%.2f", values), ifelse(marks != "", paste0("$^{", marks, "}$"), ""),
+                            " (", sprintf("%.2f", mcses), ")")
+          } else {
+            cells <- sprintf(if (panel == "coverage_overall") "%.1f" else "%.2f", values)
+          }
+          comparison_tex <- c(comparison_tex, paste0(nn, " & ", sub("^V", "", vv), "\\% & ",
+                                                     if (pr == "clin") "clinical" else "weak", " & ",
+                                                     paste(cells, collapse = " & "), " \\\\"))
+        }
+      }
+    }
+  }
+}
+comparison_tex_path <- file.path(out_dir, "table_of_the_DGM_1_comparisons_with_binary_references_for_the_paper_in_LaTeX.txt")
+writeLines(comparison_tex, con = comparison_tex_path, useBytes = TRUE)
+message(sprintf("Wrote the rows of the 2 tables of DGM 1 against the binary-reference models to %s", comparison_tex_path))
