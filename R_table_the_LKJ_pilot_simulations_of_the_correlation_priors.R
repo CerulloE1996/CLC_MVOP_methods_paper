@@ -77,8 +77,9 @@ for (LKJ_pilot_index in seq_len(nrow(LKJ_pilot_table))) {
 LKJ_pilot_K <- 4
 LKJ_pilot_upper_4 <- formatC(2 * stats::qbeta(0.975, 4 - 1 + LKJ_pilot_K / 2, 4 - 1 + LKJ_pilot_K / 2) - 1, format = "f", digits = 2)
 LKJ_pilot_upper_6 <- formatC(2 * stats::qbeta(0.975, 6 - 1 + LKJ_pilot_K / 2, 6 - 1 + LKJ_pilot_K / 2) - 1, format = "f", digits = 2)
-LKJ_pilot_note <- c(paste0("DGM 2, $N = 7500$, $10\\%$ verified, $\\text{Beta}(2, 3)$ weights ($",
-                           min(LKJ_pilot_table$n_kept), "$ to $", max(LKJ_pilot_table$n_kept), "$ kept fits each);"),
+LKJ_pilot_kept <- if (min(LKJ_pilot_table$n_kept) == max(LKJ_pilot_table$n_kept)) paste0("$", min(LKJ_pilot_table$n_kept), "$") else
+                    paste0("$", min(LKJ_pilot_table$n_kept), "$ to $", max(LKJ_pilot_table$n_kept), "$")
+LKJ_pilot_note <- c(paste0("DGM 2, $N = 7500$, $10\\%$ verified, $\\text{Beta}(2, 3)$ weights (", LKJ_pilot_kept, " kept fits each);"),
                     "RMSE (percentage points) and $95\\%$ coverage. Best per set of true values in bold.",
                     paste0("With four tests, LKJ$(\\eta)$ gives each correlation the marginal prior ",
                            "$2\\,\\text{Beta}(\\eta + 1, \\eta + 1) - 1$:"),

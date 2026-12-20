@@ -30,7 +30,7 @@ Free, medians & (3) & \textbf{5.05} & \textbf{0.36} & \textbf{2.37} & \textbf{1.
   \textbf{95.5} & \textbf{94.5} & \textbf{90.0} & \textbf{52} & \textbf{93.3} \\
 %%%%
 %% Note
-DGM 2, $N = 7500$, $10\%$ verified, $\text{Beta}(2, 3)$ weights ($50$ to $50$ kept fits each);
+DGM 2, $N = 7500$, $10\%$ verified, $\text{Beta}(2, 3)$ weights ($50$ kept fits each);
 RMSE (percentage points) and $95\%$ coverage. Best per set of true values in bold.
 With four tests, LKJ$(\eta)$ gives each correlation the marginal prior $2\,\text{Beta}(\eta + 1, \eta + 1) - 1$:
 $95\%$ interval $(-0.58, 0.58)$ for LKJ$(4)$ and $(-0.50, 0.50)$ for LKJ$(6)$.
