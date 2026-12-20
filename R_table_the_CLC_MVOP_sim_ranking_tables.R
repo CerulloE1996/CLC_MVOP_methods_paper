@@ -84,7 +84,8 @@ if (nrow(d_main) != 288L) {
 
 ## Anchor assertion against published table_simulation_RMSE_overall and table_simulation_bias_overall
 ## (DGM 1, N = 500, V = 10%, weak prior).
-chk <- d_main[d_main$DGM == "DGM_1" & d_main$N == 500 & d_main$V == "V10" & d_main$prior == "weak", , drop = FALSE]
+chk <- d_main[d_main$DGM == "DGM_1" & d_main$N == 500 & d_main$V == "V10" & d_main$prior == "weak", ,
+              drop = FALSE]
 chk <- chk[match(main_models, chk$model), , drop = FALSE]
 exp_rmse <- c(3.95, 3.94, 3.87, 3.93, 5.00, 4.99)
 exp_bias <- c(2.75, 2.76, 2.75, 2.74, 4.20, 4.15)
