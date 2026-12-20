@@ -477,31 +477,5 @@ if ((if (exists("inputs") && !is.null(inputs[["CLC_SIM_MAKE_FIGURES"]])) inputs[
   cat(sprintf("  Figures: %s (3 PNG + 3 PDF)\n", fig_dir))
 }
 ##
-## ---- the gap of the 2 2LC models to the best model of each scenario (the overall RMSE, the RMSE of the prevalences and their
-##      mean absolute bias, in percentage points), averaged over the 8 scenarios of each DGM (N x V x prior set), from the
-##      table file the paper's RMSE and bias tables are made from; then the largest gap of each measure
-paper_table_values <- read.csv("sim_study_CLC_MVOP_LKJ3_3_final/value_MCSE_star_and_crosses_of_every_cell_for_the_paper_tables.csv")
-paper_table_values$scenario <- paste(paper_table_values$measure, paper_table_values$DGM, paper_table_values$N, paper_table_values$V, paper_table_values$prior)
-paper_table_values$gap <- paper_table_values$value - ave(paper_table_values$value, paper_table_values$scenario, FUN = min)
-gap_rows <- c()
-for (dgm in sort(unique(paper_table_values$DGM))) {
-  cells <- c()
-  for (measure in c("overall", "prev", "prev_abs_bias")) {
-    for (model in c("2LCcorr", "2LCCI")) {
-      g <- paper_table_values[(paper_table_values$DGM == dgm) & (paper_table_values$measure == measure) & (paper_table_values$model == model), ]
-      if (nrow(g) != 8) stop(paste0(dgm, " ", measure, " ", model, " has not got exactly 8 scenarios"))
-      cells <- c(cells, sprintf("$%.2f$", mean(g$gap)))
-    }
-  }
-  gap_rows <- c(gap_rows, paste0("DGM ", sub("DGM_", "", dgm), " & ", paste(cells, collapse = " & "), " \\\\"))
-}
-largest <- c()
-for (measure in c("overall", "prev", "prev_abs_bias")) {
-  for (model in c("2LCcorr", "2LCCI")) {
-    g <- paper_table_values[(paper_table_values$measure == measure) & (paper_table_values$model == model), ]
-    largest <- c(largest, sprintf("$%.2f$", max(g$gap)))
-  }
-}
-gap_rows <- c(gap_rows, "\\hline", paste0("Largest, any scenario & ", paste(largest, collapse = " & "), " \\\\"))
-cat("==== ROWS FOR THE PAPER: THE GAP OF THE 2LC MODELS TO THE BEST MODEL ====\n")
-cat(gap_rows, sep = "\n")
+## The rows of the paper's table of the gap of each model to the best model are written by
+## R_table_the_CLC_MVOP_sim_ranking_tables.R, which reads the same CSV.

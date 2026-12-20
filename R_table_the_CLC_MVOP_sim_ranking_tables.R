@@ -343,3 +343,63 @@ for (idx_spec in seq_along(table_specs)) {
 
 writeLines(all_tex, con = out_tex_path, useBytes = TRUE)
 message(sprintf("Wrote %d lines (%d tables) to %s", length(all_tex), length(table_specs), out_tex_path))
+##
+## ---- the rows of the paper's table of the gap of each model to the best model (this script reads the same CSV)
+##
+## Panel A: the gap of the 2 2LC models to the best model of each scenario (the overall RMSE, the RMSE of the prevalences and
+##      their mean absolute bias, in percentage points), averaged over the 8 scenarios of each DGM (N x V x prior set), from the
+##      table file the paper's RMSE and bias tables are made from; then the largest gap of each measure
+paper_table_values <- read.csv(star_csv_path)
+paper_table_values$scenario <- paste(paper_table_values$measure, paper_table_values$DGM, paper_table_values$N, paper_table_values$V, paper_table_values$prior)
+paper_table_values$gap <- paper_table_values$value - ave(paper_table_values$value, paper_table_values$scenario, FUN = min)
+gap_rows <- c()
+for (dgm in sort(unique(paper_table_values$DGM))) {
+  cells <- c()
+  for (measure in c("overall", "prev", "prev_abs_bias")) {
+    for (model in c("2LCcorr", "2LCCI")) {
+      g <- paper_table_values[(paper_table_values$DGM == dgm) & (paper_table_values$measure == measure) & (paper_table_values$model == model), ]
+      if (nrow(g) != 8) stop(paste0(dgm, " ", measure, " ", model, " has not got exactly 8 scenarios"))
+      cells <- c(cells, sprintf("$%.2f$", mean(g$gap)))
+    }
+  }
+  gap_rows <- c(gap_rows, paste0("DGM ", sub("DGM_", "", dgm), " & ", paste(cells, collapse = " & "), " \\\\"))
+}
+largest <- c()
+for (measure in c("overall", "prev", "prev_abs_bias")) {
+  for (model in c("2LCcorr", "2LCCI")) {
+    g <- paper_table_values[(paper_table_values$measure == measure) & (paper_table_values$model == model), ]
+    largest <- c(largest, sprintf("$%.2f$", max(g$gap)))
+  }
+}
+gap_rows <- c(gap_rows, "%%%%", "\\hline", "%%%%",
+              paste0("Largest, any scenario & ", paste(largest, collapse = " & "), " \\\\"))
+##
+## Panel B: the same gap, worked out the same way (averaged over the 8 scenarios of each DGM), for the 4 CLC-MVOP models in
+##      DGMs 5 and 6 (the two DGMs with independent conditions), so that the gap quoted for them in the abstract and the
+##      conclusions is printed in a table; columns: each measure, then DGM 5 and DGM 6
+CLC_models_in_the_column_order_of_the_paper_tables <- c("CLC_sepCorr_poolCut", "CLC_poolCorr_poolCut", "CLC_poolCorr_sepCut", "CLC_sepCorr_sepCut")
+CLC_gap_rows <- c()
+for (model in CLC_models_in_the_column_order_of_the_paper_tables) {
+  cells <- c()
+  for (measure in c("overall", "prev", "prev_abs_bias")) {
+    for (dgm in c("DGM_5", "DGM_6")) {
+      g <- paper_table_values[(paper_table_values$DGM == dgm) & (paper_table_values$measure == measure) & (paper_table_values$model == model), ]
+      if (nrow(g) != 8) stop(paste0(dgm, " ", measure, " ", model, " has not got exactly 8 scenarios"))
+      cells <- c(cells, sprintf("$%.2f$", mean(g$gap)))
+    }
+  }
+  CLC_gap_rows <- c(CLC_gap_rows, paste0(sub("^CLC_(.*)_(.*)$", "\\1/\\2", model), " & ", paste(cells, collapse = " & "), " \\\\"))
+}
+largest <- c()
+for (measure in c("overall", "prev", "prev_abs_bias")) {
+  for (dgm in c("DGM_5", "DGM_6")) {
+    g <- paper_table_values[(paper_table_values$DGM == dgm) & (paper_table_values$measure == measure) & (paper_table_values$model %in% CLC_models_in_the_column_order_of_the_paper_tables), ]
+    largest <- c(largest, sprintf("$%.2f$", max(g$gap)))
+  }
+}
+CLC_gap_rows <- c(CLC_gap_rows, "%%%%", "\\hline", "%%%%",
+                  paste0("Largest, any scenario & ", paste(largest, collapse = " & "), " \\\\"))
+gap_tex_path <- file.path(out_dir, "table_of_the_gap_to_the_best_model_for_the_paper_in_LaTeX.txt")
+writeLines(c("%%%% Panel A: the 2 2LC-MVOP models, every DGM", gap_rows, "%%%%",
+             "%%%% Panel B: the 4 CLC-MVOP models, DGMs 5 and 6", CLC_gap_rows), con = gap_tex_path, useBytes = TRUE)
+message(sprintf("Wrote the rows of both panels of the gap table to %s", gap_tex_path))
