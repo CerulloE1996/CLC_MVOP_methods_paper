@@ -1,0 +1,362 @@
+## DGM-pair ranking tables for the CLC-MVOP simulation study (Paper 1),
+## matching the Best/Worse statistical-equivalence ranking layout of Cerullo (2025, arXiv:2509.18489)
+## while ordering rows N = 500 then 7500 (columns), V = 10% then 50%, and weak then clinical.
+##
+## Reads:
+##   RMSE_and_bias_of_every_cell_and_model_for_the_paper_tables.rds
+##   (override via env var CLC_SIM_RDS_PATH)
+## Optional cross-check:
+##   value_MCSE_star_and_crosses_of_every_cell_for_the_paper_tables.csv
+##   (override via env var CLC_SIM_STAR_CSV_PATH)
+## Writes:
+##   table_of_the_sim_rankings_for_the_paper_in_LaTeX.txt
+##   (output directory override via env var CLC_SIM_RANKING_OUT_DIR)
+##
+## Run:
+##   Rscript R_table_the_CLC_MVOP_sim_ranking_tables.R
+
+script_dir_use <- Sys.getenv("CLC_SIM_SCRIPT_DIR", unset = getwd())
+
+rds_candidates <- c(
+  Sys.getenv("CLC_SIM_RDS_PATH", unset = ""),
+  file.path(script_dir_use, "sim_study_CLC_MVOP_LKJ3_3_final", "RMSE_and_bias_of_every_cell_and_model_for_the_paper_tables.rds"),
+  file.path(dirname(script_dir_use), "Autism_BPD_paper", "sim_study_CLC_MVOP_LKJ3_3_final", "RMSE_and_bias_of_every_cell_and_model_for_the_paper_tables.rds")
+)
+rds_candidates <- rds_candidates[nzchar(rds_candidates)]
+rds_path <- rds_candidates[file.exists(rds_candidates)][1L]
+if (is.na(rds_path) || !file.exists(rds_path)) {
+  stop("Could not locate RMSE_and_bias_of_every_cell_and_model_for_the_paper_tables.rds. Set CLC_SIM_RDS_PATH.")
+}
+
+csv_candidates <- c(
+  Sys.getenv("CLC_SIM_STAR_CSV_PATH", unset = ""),
+  file.path(script_dir_use, "sim_study_CLC_MVOP_LKJ3_3_final", "value_MCSE_star_and_crosses_of_every_cell_for_the_paper_tables.csv"),
+  file.path(dirname(script_dir_use), "Autism_BPD_paper", "sim_study_CLC_MVOP_LKJ3_3_final", "value_MCSE_star_and_crosses_of_every_cell_for_the_paper_tables.csv")
+)
+csv_candidates <- csv_candidates[nzchar(csv_candidates)]
+star_csv_path <- csv_candidates[file.exists(csv_candidates)][1L]
+
+out_dir <- Sys.getenv("CLC_SIM_RANKING_OUT_DIR", unset = script_dir_use)
+if (!dir.exists(out_dir)) stop(paste0("Output directory does not exist: ", out_dir))
+out_tex_path <- file.path(out_dir, "table_of_the_sim_rankings_for_the_paper_in_LaTeX.txt")
+
+d <- readRDS(rds_path)
+if (!is.data.frame(d)) stop("Expected a data.frame in RDS.")
+
+required_cols <- c("DGM", "N", "V", "prior", "model", "overall", "MCSE_overall", "overall_abs_bias")
+missing_cols <- setdiff(required_cols, names(d))
+if (length(missing_cols) > 0L) stop(paste0("Missing RDS columns: ", paste(missing_cols, collapse = ", ")))
+
+main_models <- c(
+  "CLC_sepCorr_poolCut",
+  "CLC_poolCorr_poolCut",
+  "CLC_poolCorr_sepCut",
+  "CLC_sepCorr_sepCut",
+  "2LCcorr",
+  "2LCCI"
+)
+
+d_main <- d[d$model %in% main_models, , drop = FALSE]
+if (nrow(d_main) != 288L) {
+  stop(sprintf("Expected 288 main factorial cells, found %d.", nrow(d_main)))
+}
+
+## Anchor assertion against published table_simulation_RMSE_overall and table_simulation_bias_overall
+## (DGM 1, N = 500, V = 10%, weak prior).
+chk <- d_main[d_main$DGM == "DGM_1" & d_main$N == 500 & d_main$V == "V10" & d_main$prior == "weak", , drop = FALSE]
+chk <- chk[match(main_models, chk$model), , drop = FALSE]
+exp_rmse <- c(3.95, 3.94, 3.87, 3.93, 5.00, 4.99)
+exp_bias <- c(2.75, 2.76, 2.75, 2.74, 4.20, 4.15)
+if (!identical(round(chk$overall, 2), exp_rmse)) {
+  stop(sprintf("Anchor RMSE mismatch on DGM_1/500/V10/weak: got %s", paste(sprintf("%.2f", chk$overall), collapse = ", ")))
+}
+if (!identical(round(chk$overall_abs_bias, 2), exp_bias)) {
+  stop(sprintf("Anchor bias mismatch on DGM_1/500/V10/weak: got %s", paste(sprintf("%.2f", chk$overall_abs_bias), collapse = ", ")))
+}
+
+## Optional 288-cell cross-check against value_MCSE_star_and_crosses_of_every_cell_for_the_paper_tables.csv
+fn_is_best_group <- function(sub_df) {
+  sub_df <- sub_df[order(sub_df$overall, sub_df$overall_abs_bias, sub_df$model), , drop = FALSE]
+  best_val <- sub_df$overall[1L]
+  best_mcse <- sub_df$MCSE_overall[1L]
+  sub_df$in_best <- (sub_df$overall - best_val) <= 1.96 * sqrt(sub_df$MCSE_overall^2 + best_mcse^2)
+  sub_df
+}
+
+if (!is.na(star_csv_path) && file.exists(star_csv_path)) {
+  sc <- utils::read.csv(star_csv_path, stringsAsFactors = FALSE)
+  sc_ov <- sc[sc$measure == "overall", , drop = FALSE]
+  if (nrow(sc_ov) != 288L) stop(sprintf("Expected 288 overall rows in star CSV, found %d.", nrow(sc_ov)))
+  n_mism <- 0L
+  for (g in sort(unique(d_main$DGM))) {
+    for (nn in c(500L, 7500L)) {
+      for (vv in c("V10", "V50")) {
+        for (pr in c("weak", "clin")) {
+          s <- fn_is_best_group(d_main[d_main$DGM == g & d_main$N == nn & d_main$V == vv & d_main$prior == pr, , drop = FALSE])
+          for (k in seq_len(nrow(s))) {
+            rc <- sc_ov[sc_ov$DGM == g & sc_ov$N == nn & sc_ov$V == vv & sc_ov$prior == pr & sc_ov$model == s$model[k], , drop = FALSE]
+            if (nrow(rc) != 1L) stop(sprintf("Missing star CSV row for %s %d %s %s %s", g, nn, vv, pr, s$model[k]))
+            st_b <- isTRUE(rc$star[1L] == TRUE || rc$star[1L] == "*" || rc$star[1L] == "TRUE")
+            if (s$in_best[k] != st_b) {
+              n_mism <- n_mism + 1L
+              message(sprintf("Star mismatch: %s %d %s %s %s (computed=%s, csv=%s)", g, nn, vv, pr, s$model[k], s$in_best[k], st_b))
+            }
+          }
+        }
+      }
+    }
+  }
+  if (n_mism > 0L) stop(sprintf("Found %d star mismatches against CSV.", n_mism))
+  message("Verified 288/288 star equivalence flags against CSV (unrounded values).")
+}
+
+## Short labels with zero lone "CLC" and zero lone "2LC"
+short_model_label <- c(
+  CLC_sepCorr_poolCut  = "sepCorr/poolCut",
+  CLC_poolCorr_poolCut = "poolCorr/poolCut",
+  CLC_poolCorr_sepCut  = "poolCorr/sepCut",
+  CLC_sepCorr_sepCut   = "sepCorr/sepCut",
+  `2LCcorr`            = "2LC-MVOP corr",
+  `2LCCI`              = "2LC-MVOP CI"
+)
+
+fn_wrap_pairs_tex <- function(entries, sep_pair = ", ", suffix_end = ".") {
+  n <- length(entries)
+  if (n == 0L) return("")
+  lines <- character(0)
+  idx <- 1L
+  while (idx <= n) {
+    take <- min(2L, n - idx + 1L)
+    chunk <- entries[idx:(idx + take - 1L)]
+    line <- paste(chunk, collapse = sep_pair)
+    if (idx + take - 1L < n) {
+      line <- paste0(line, ",")
+    } else {
+      line <- paste0(line, suffix_end)
+    }
+    lines <- c(lines, line)
+    idx <- idx + take
+  }
+  lines
+}
+
+fn_format_cell_tex <- function(sub_df) {
+  s <- fn_is_best_group(sub_df)
+  mk_entry <- function(row_i) {
+    sprintf("%s [%.2f, %.2f]", short_model_label[[s$model[row_i]]], s$overall[row_i], s$overall_abs_bias[row_i])
+  }
+  best_idx <- which(s$in_best)
+  worse_idx <- which(!s$in_best)
+  best_rng <- if (length(best_idx) == 1L) {
+    sprintf("%.2f", s$overall[best_idx[1L]])
+  } else {
+    sprintf("%.2f--%.2f", min(s$overall[best_idx]), max(s$overall[best_idx]))
+  }
+  best_entries <- vapply(best_idx, mk_entry, character(1L))
+  out <- c(
+    sprintf("\\textbf{Best (%s):}", best_rng),
+    fn_wrap_pairs_tex(best_entries)
+  )
+  if (length(worse_idx) > 0L) {
+    worse_rng <- if (length(worse_idx) == 1L) {
+      sprintf("%.2f", s$overall[worse_idx[1L]])
+    } else {
+      sprintf("%.2f--%.2f", min(s$overall[worse_idx]), max(s$overall[worse_idx]))
+    }
+    worse_entries <- vapply(worse_idx, mk_entry, character(1L))
+    out <- c(
+      out,
+      sprintf("\\newline \\textit{Worse (%s):}", worse_rng),
+      fn_wrap_pairs_tex(worse_entries)
+    )
+  }
+  paste(out, collapse = " \\newline ")
+}
+
+fn_make_cell_multiline <- function(sub_df) {
+  s <- fn_is_best_group(sub_df)
+  mk_entry <- function(row_i) {
+    sprintf("%s [%.2f, %.2f]", short_model_label[[s$model[row_i]]], s$overall[row_i], s$overall_abs_bias[row_i])
+  }
+  best_idx <- which(s$in_best)
+  worse_idx <- which(!s$in_best)
+  best_rng <- if (length(best_idx) == 1L) {
+    sprintf("%.2f", s$overall[best_idx[1L]])
+  } else {
+    sprintf("%.2f--%.2f", min(s$overall[best_idx]), max(s$overall[best_idx]))
+  }
+  lines <- c(
+    sprintf("\\textbf{Best (%s):}", best_rng),
+    fn_wrap_pairs_tex(vapply(best_idx, mk_entry, character(1L)))
+  )
+  if (length(worse_idx) > 0L) {
+    worse_rng <- if (length(worse_idx) == 1L) {
+      sprintf("%.2f", s$overall[worse_idx[1L]])
+    } else {
+      sprintf("%.2f--%.2f", min(s$overall[worse_idx]), max(s$overall[worse_idx]))
+    }
+    lines <- c(
+      lines,
+      sprintf("\\\\[2pt] \\textit{Worse (%s):}", worse_rng),
+      fn_wrap_pairs_tex(vapply(worse_idx, mk_entry, character(1L)))
+    )
+  }
+  txt_out <- paste(lines, collapse = " \\\\ ")
+  txt_out <- gsub(" \\\\ \\\\[2pt]", " \\\\[2pt]", txt_out, fixed = TRUE)
+  paste0("\\makecell[tl]{", txt_out, "}")
+}
+
+fn_wrap_text <- function(txt, width = 108L, indent = "    ") {
+  words <- strsplit(gsub("\\s+", " ", trimws(txt)), " ", fixed = TRUE)[[1L]]
+  lines <- character(0)
+  cur <- ""
+  for (w in words) {
+    cand <- if (!nzchar(cur)) w else paste(cur, w)
+    if (nchar(cand) <= width || !nzchar(cur)) {
+      cur <- cand
+    } else {
+      lines <- c(lines, paste0(indent, cur))
+      cur <- w
+    }
+  }
+  if (nzchar(cur)) lines <- c(lines, paste0(indent, cur))
+  lines
+}
+
+table_specs <- list(
+  list(
+    dgms = c("DGM_1", "DGM_2"),
+    dgm_nums = c("1", "2"),
+    dgm_titles = c(
+      DGM_1 = "DGM 1: CLC-MVOP, pooled correlations, pooled cutpoints",
+      DGM_2 = "DGM 2: CLC-MVOP, separate correlations, pooled cutpoints"
+    ),
+    label = "table_sim_ranking_DGMs_1_2",
+    caption = "Simulation study: model rankings by overall RMSE for DGMs 1 and 2 (CLC-MVOP, pooled cutpoints).",
+    dgm_note = paste(
+      "DGM 1 generates data from CLC-MVOP with pooled correlations and pooled cutpoints;",
+      "DGM 2 uses separate correlations and pooled cutpoints."
+    )
+  ),
+  list(
+    dgms = c("DGM_3", "DGM_4"),
+    dgm_nums = c("3", "4"),
+    dgm_titles = c(
+      DGM_3 = "DGM 3: CLC-MVOP, pooled correlations, separate cutpoints",
+      DGM_4 = "DGM 4: CLC-MVOP, separate correlations, separate cutpoints"
+    ),
+    label = "table_sim_ranking_DGMs_3_4",
+    caption = "Simulation study: model rankings by overall RMSE for DGMs 3 and 4 (CLC-MVOP, separate cutpoints).",
+    dgm_note = paste(
+      "DGM 3 generates data from CLC-MVOP with pooled correlations and separate cutpoints;",
+      "DGM 4 uses separate correlations and separate cutpoints."
+    )
+  ),
+  list(
+    dgms = c("DGM_5", "DGM_6"),
+    dgm_nums = c("5", "6"),
+    dgm_titles = c(
+      DGM_5 = "DGM 5: 2LC-MVOP, correlated tests (independent conditions)",
+      DGM_6 = "DGM 6: 2LC-MVOP, conditionally independent tests (independent conditions)"
+    ),
+    label = "table_sim_ranking_DGMs_5_6",
+    caption = "Simulation study: model rankings by overall RMSE for DGMs 5 and 6 (2LC-MVOP, independent conditions).",
+    dgm_note = paste(
+      "DGM 5 generates data from two separate correlated 2LC-MVOP models (one per condition, independent given group);",
+      "DGM 6 sets all within-class correlations to zero."
+    )
+  )
+)
+
+common_note_tail <- paste(
+  "Entries show overall mean RMSE and overall mean absolute bias in brackets as [RMSE, $|$bias$|$],",
+  "in percentage points (pp), averaged equally over middle-band Se, Sp, and the five prevalences.",
+  "Within each scenario, Best lists the lowest-RMSE model together with every model within",
+  "$1.96\\sqrt{\\text{MCSE}_{1}^{2}+\\text{MCSE}_{2}^{2}}$ of it (using unrounded values);",
+  "Worse lists the remaining models. Models are ranked from lowest to highest overall RMSE.",
+  "Short labels denote the four CLC-MVOP specifications (poolCorr/poolCut, sepCorr/poolCut,",
+  "poolCorr/sepCut, sepCorr/sepCut, where poolCorr/sepCorr indicate pooled or class-specific correlations",
+  "and poolCut/sepCut indicate pooled or class-specific cutpoints) and the two separate two-class models",
+  "(2LC-MVOP corr and 2LC-MVOP CI).",
+  "$N$ = sample size; $V$ = verification fraction (share of individuals receiving a reference test);",
+  "weak = weakly informative priors (Se and Sp prior standard deviations multiplied by $1.5$);",
+  "clinical = clinically informed APMS 2007 priors;",
+  "MCSE = Monte Carlo standard error; Se = sensitivity; Sp = specificity."
+)
+
+all_tex <- character(0)
+for (idx_spec in seq_along(table_specs)) {
+  spec <- table_specs[[idx_spec]]
+  t_lines <- c(
+    "%%%%",
+    "%%%%",
+    "%%%%",
+    "%%%%",
+    "\\begin{table}[H]",
+    "%%%%",
+    "\\centering",
+    "%%%%",
+    "\\caption{\\footnotesize{",
+    fn_wrap_text(spec$caption, width = 104L, indent = "    "),
+    "}}",
+    sprintf("\\label{%s}", spec$label),
+    "%%%%",
+    "\\renewcommand{\\arraystretch}{1.15}",
+    "\\resizebox{\\textwidth}{!}{%",
+    "%%%%",
+    "\\begin{tabular}{ll|l|l}",
+    "%%%%",
+    "\\hline",
+    "\\hline",
+    "%%%%",
+    "$V$ & Prior & $N = 500$ & $N = 7500$ \\\\",
+    "%%%%",
+    "\\hline",
+    "\\hline"
+  )
+  for (g in spec$dgms) {
+    t_lines <- c(
+      t_lines,
+      sprintf("\\multicolumn{4}{l}{\\textit{%s}} \\\\", spec$dgm_titles[[g]]),
+      "\\hline",
+      "%%%%"
+    )
+    row_i <- 0L
+    for (vv in c("V10", "V50")) {
+      v_lab <- paste0(sub("^V", "", vv), "\\%")
+      for (pr in c("weak", "clin")) {
+        row_i <- row_i + 1L
+        pr_lab <- if (pr == "clin") "clinical" else "weak"
+        c500 <- fn_make_cell_multiline(d_main[d_main$DGM == g & d_main$N == 500L & d_main$V == vv & d_main$prior == pr, , drop = FALSE])
+        c7500 <- fn_make_cell_multiline(d_main[d_main$DGM == g & d_main$N == 7500L & d_main$V == vv & d_main$prior == pr, , drop = FALSE])
+        t_lines <- c(t_lines, sprintf("%s & %s & %s & %s \\\\", v_lab, pr_lab, c500, c7500))
+        if (row_i < 4L) t_lines <- c(t_lines, "\\hline")
+      }
+    }
+    t_lines <- c(t_lines, "%%%%", "\\hline")
+  }
+  # Replace trailing single \hline with double \hline closing the tabular cleanly
+  t_lines <- c(
+    t_lines,
+    "\\hline",
+    "%%%%",
+    "\\end{tabular}}",
+    "%%%%",
+    "\\par\\vspace{2pt}",
+    "%%%%",
+    "{\\raggedright\\scriptfootnotesize",
+    fn_wrap_text(paste(spec$dgm_note, common_note_tail), width = 108L, indent = "    "),
+    "\\par}",
+    "%%%%",
+    "\\end{table}",
+    "%%%%",
+    "%%%%",
+    "%%%%",
+    "%%%%"
+  )
+  if (idx_spec > 1L) all_tex <- c(all_tex, "", "")
+  all_tex <- c(all_tex, t_lines)
+}
+
+writeLines(all_tex, con = out_tex_path, useBytes = TRUE)
+message(sprintf("Wrote %d lines (%d tables) to %s", length(all_tex), length(table_specs), out_tex_path))
