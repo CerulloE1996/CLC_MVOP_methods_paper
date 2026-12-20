@@ -1,0 +1,36 @@
+%% Rows of table_LKJ_pilots_of_the_sim, written by R_table_the_LKJ_pilot_simulations_of_the_correlation_priors.R
+Free, one draw & (2) & 4.89 & 0.32 & 2.13 & 0.89 & 2.45 &
+  92.9 & 96.9 & 97.2 & 92 & \textbf{95.6} \\
+%%%%
+Free, one draw & (3) & \textbf{4.39} & \textbf{0.30} & \textbf{1.99} & \textbf{0.85} & \textbf{2.23} &
+  \textbf{94.8} & 96.3 & \textbf{96.4} & \textbf{94} & 95.8 \\
+%%%%
+Free, one draw & (4) & 4.89 & 0.34 & 2.41 & 1.38 & 2.55 &
+  94.6 & \textbf{94.8} & 92.4 & 78 & 93.9 \\
+%%%%
+%%%%
+\hline
+%%%%
+Bounded, one draw & (2) & 5.37 & \textbf{0.32} & 2.30 & 1.58 & 2.66 &
+  88.7 & 93.3 & 92.0 & 72 & 91.3 \\
+%%%%
+Bounded, one draw & (3) & \textbf{4.64} & 0.34 & \textbf{2.15} & 1.31 & \textbf{2.38} &
+  94.3 & \textbf{95.3} & \textbf{95.2} & \textbf{84} & \textbf{95.0} \\
+%%%%
+Bounded, one draw & (4) & 4.99 & 0.34 & 2.35 & \textbf{1.30} & 2.56 &
+  \textbf{94.6} & \textbf{94.7} & 93.2 & 80 & 94.2 \\
+%%%%
+%%%%
+\hline
+%%%%
+Free, medians & (2) & 5.24 & 0.37 & 2.46 & 1.88 & 2.69 &
+  93.3 & 92.7 & 88.4 & 50 & 91.4 \\
+%%%%
+Free, medians & (3) & \textbf{5.05} & \textbf{0.36} & \textbf{2.37} & \textbf{1.86} & \textbf{2.59} &
+  \textbf{95.5} & \textbf{94.5} & \textbf{90.0} & \textbf{52} & \textbf{93.3} \\
+%%%%
+%% Note
+DGM 2, $N = 7500$, $10\%$ verified, $\text{Beta}(2, 3)$ weights ($36$ to $50$ kept fits each);
+RMSE (percentage points) and $95\%$ coverage. Best per set of true values in bold.
+With four tests, LKJ$(\eta)$ gives each correlation the marginal prior $2\,\text{Beta}(\eta + 1, \eta + 1) - 1$:
+$95\%$ interval $(-0.58, 0.58)$ for LKJ$(4)$ and $(-0.50, 0.50)$ for LKJ$(6)$.
