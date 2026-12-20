@@ -8,7 +8,6 @@ Free, one draw & (3) & \textbf{4.39} & \textbf{0.30} & \textbf{1.99} & \textbf{0
 Free, one draw & (4) & 4.89 & 0.34 & 2.41 & 1.38 & 2.55 &
   94.6 & \textbf{94.8} & 92.4 & 78 & 93.9 \\
 %%%%
-%%%%
 \hline
 %%%%
 Bounded, one draw & (2) & 5.37 & \textbf{0.32} & 2.30 & 1.58 & 2.66 &
@@ -19,7 +18,6 @@ Bounded, one draw & (3) & \textbf{4.64} & 0.34 & \textbf{2.15} & 1.31 & \textbf{
 %%%%
 Bounded, one draw & (4) & 4.99 & 0.34 & 2.35 & \textbf{1.30} & 2.56 &
   \textbf{94.6} & \textbf{94.7} & 93.2 & 80 & 94.2 \\
-%%%%
 %%%%
 \hline
 %%%%

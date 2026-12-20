@@ -65,7 +65,7 @@ for (LKJ_pilot_col in 1:5) {
 LKJ_pilot_latex <- character(0)
 for (LKJ_pilot_index in seq_len(nrow(LKJ_pilot_table))) {
         if ((LKJ_pilot_index > 1) && (LKJ_pilot_table$label[LKJ_pilot_index] != LKJ_pilot_table$label[LKJ_pilot_index - 1])) {
-                LKJ_pilot_latex <- c(LKJ_pilot_latex, "%%%%", "\\hline", "%%%%")
+                LKJ_pilot_latex <- c(LKJ_pilot_latex, "\\hline", "%%%%")
         }
         LKJ_pilot_latex <- c(LKJ_pilot_latex,
                              paste0(LKJ_pilot_table$label[LKJ_pilot_index], " & (", LKJ_pilot_table$eta[LKJ_pilot_index], ") & ",
