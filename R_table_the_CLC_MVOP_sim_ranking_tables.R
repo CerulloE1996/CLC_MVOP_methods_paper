@@ -166,7 +166,7 @@ fn_format_cell_tex <- function(sub_df) {
     worse_entries <- vapply(worse_idx, mk_entry, character(1L))
     out <- c(
       out,
-      sprintf("\\newline \\textit{Worse (%s):}", worse_rng),
+      sprintf("\\newline \\textbf{Worse (%s):}", worse_rng),
       fn_wrap_pairs_tex(worse_entries)
     )
   }
@@ -197,7 +197,7 @@ fn_make_cell_multiline <- function(sub_df) {
     }
     lines <- c(
       lines,
-      sprintf("\\\\[2pt] \\textit{Worse (%s):}", worse_rng),
+      sprintf("\\\\[2pt] \\textbf{Worse (%s):}", worse_rng),
       fn_wrap_pairs_tex(vapply(worse_idx, mk_entry, character(1L)))
     )
   }
