@@ -6,9 +6,14 @@
 ## Writes table_of_the_LKJ_pilots_of_the_sim_in_LaTeX.txt (the rows and the note) and its CSV.
 ##
 ## ---- Settings ------------------------------------------------------------------------------------------------
-LKJ_pilot_script_dir <- "/home/enzocerullo/Documents/Work/PhD_work/CLC_MVOP_methods_paper"
-LKJ_pilot_runs_dir <- "/home/enzocerullo/Documents/Work/PhD_work/Autism_BPD_paper"
-LKJ_pilot_out_dir <- "/home/enzocerullo/Documents/Work/PhD_work/CLC_MVOP_methods_paper"
+LKJ_pilot_script_dir <- getwd()
+LKJ_pilot_runs_dir <- if (dir.exists(file.path(LKJ_pilot_script_dir,
+                                               "sim_study_CLC_MVOP_DGM_2_LKJ3_3_B23_one_draw"))) {
+        LKJ_pilot_script_dir
+} else {
+        file.path(dirname(LKJ_pilot_script_dir), "Autism_BPD_paper")
+}
+LKJ_pilot_out_dir <- LKJ_pilot_script_dir
 ##
 ## (one row a pilot folder, in the order of the table)
 LKJ_pilot_rows <- data.frame(folder = c("DGM_2_LKJ2_2_B23_one_draw", "DGM_2_LKJ3_3_B23_one_draw", "DGM_2_LKJ4_4_B23_one_draw",
