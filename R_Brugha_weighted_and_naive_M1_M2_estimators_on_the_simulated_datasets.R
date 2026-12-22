@@ -2,15 +2,15 @@
 #### R_Brugha_weighted_and_naive_M1_M2_estimators_on_the_simulated_datasets.R
 ####
 #### Brugha et al (2011)'s design-weighted estimator, and the naive estimators M1 and M2 (fn_eval_naive_M1_M2,
-#### R_fn_sim_CLC_v11_BayesMVP.R:135), on the simulated datasets of the CLC-MVOP simulation study, scored by fn_metrics
-#### (CLC_MVOP_sim_helpers.R:972) against the same population truth as the models: RMSE, bias and coverage at each DGM x N x V.
+#### R_fn_sim_CLC_v11_BayesMVP.R), on the simulated datasets of the CLC-MVOP simulation study, scored by fn_metrics
+#### (CLC_MVOP_sim_helpers.R) against the same population truth as the models: RMSE, bias and coverage at each DGM x N x V.
 ####
 #### Brugha: the ADOS-4 is taken as perfect, the phase-two cases are weighted back to the population by their probability of
 #### having the reference, and a consenting person the phase-two weights do not represent (probability of selection 0) is a
 #### non-case. The probability is the one fn_draw_the_APMS_2007_phase_two
-#### (R_fn_simulate_CLC_MVOP_data.R:490-530) used: consent x (pmin(1, k p) + (1 - pmin(1, k p)) u) x 630/849 x the share of the
+#### (R_fn_simulate_CLC_MVOP_data.R) used: consent x (pmin(1, k p) + (1 - pmin(1, k p)) u) x 630/849 x the share of the
 #### 630 interviews with that reference (604 + 13 = 617 ADOS-4, 604 + 2 = 606 SCID-II, 604 both), p from
-#### fn_APMS_2007_phase_two_probability_of_selection (R_fn_simulate_CLC_MVOP_data.R:447). As Brugha's weights also took account of
+#### fn_APMS_2007_phase_two_probability_of_selection (R_fn_simulate_CLC_MVOP_data.R). As Brugha's weights also took account of
 #### non-response, the people who did not consent to recontact are represented by those who did (one weighting class): the
 #### prevalences are over the phase-one weight of the consenting people. Interval: Wald, from the two-phase variance (Sarndal,
 #### Swensson and Wretman 1992, section 9.3), so that it covers the population truth: the phase-one draw of the N people from the
@@ -23,27 +23,26 @@
 #### references) is undefined. Every undefined estimate (of any estimator) is counted in n_undefined beside its metrics, and
 #### coverage_over_every_seed counts its interval as missing the truth.
 ####
-#### Cut-offs (category = score + 1, R_bridge_APMS_2007.R:24-30): ADOS-4 >= 7 and SCID-II >= 5, the binary references of the
-#### simulation fits (bin_cutoffs, CLC_MVOP_sim_helpers.R:634-650); AQ-20 >= 10 and BPD screen >= 5, the clinical cut-offs.
+#### Cut-offs (category = score + 1, R_bridge_APMS_2007.R): ADOS-4 >= 7 and SCID-II >= 5, the binary references of the
+#### simulation fits (bin_cutoffs, CLC_MVOP_sim_helpers.R); AQ-20 >= 10 and BPD screen >= 5, the clinical cut-offs.
 ####
 #### Datasets: the 24 DGM x N x V settings of the paper's tables (value_MCSE_star_and_crosses_of_every_cell_for_the_paper_tables.csv),
 #### and in each, every seed of a kept fit of the paper's models (main seeds from first_seed_of_the_main_run = 1001,
-#### settings_of_the_CLC_MVOP_sim_study_every_cell_on_the_local_HPC.R:104; passing pilot seeds from 1, pooled into the main
-#### settings as his table script pools them), found and kept as R_table_the_CLC_MVOP_sim_results_for_the_paper.R:21-83 finds and
-#### keeps them; each dataset made again by
-#### fn_make_the_dataset_of_a_seed (CLC_MVOP_sim_helpers.R:273, the seed streams of the fits) into estimators_dir.
+#### settings_of_the_CLC_MVOP_sim_study_every_cell_on_the_local_HPC.R; passing pilot seeds from 1, pooled into the main
+#### settings), found as R_table_the_CLC_MVOP_sim_results_for_the_paper.R finds and pools them, and
+#### kept by the strict three-ESS decision below (files_of_the_kept_fits); each dataset made again by
+#### fn_make_the_dataset_of_a_seed (CLC_MVOP_sim_helpers.R, the seed streams of the fits) into estimators_dir.
 #### -------------------------------------------------------------------------------------
 
-## ---- Script inputs (named R list): the folder of the scripts (by default the working folder, the repository), the final
-##      simulation folder (DGMs and results files, only read) and the folder of these estimators' datasets and results
-if (!exists("inputs")) {
-        inputs <- list( folder_of_the_scripts = NULL,
-                        folder_of_the_simulation_study = NULL,
-                        folder_of_the_estimators = NULL)
-}
-script_dir_use <- if (!is.null(inputs[["folder_of_the_scripts"]])) inputs[["folder_of_the_scripts"]] else getwd()
-output_dir <- if (!is.null(inputs[["folder_of_the_simulation_study"]])) inputs[["folder_of_the_simulation_study"]] else file.path(script_dir_use, "sim_study_CLC_MVOP_LKJ3_3_final")
-estimators_dir <- if (!is.null(inputs[["folder_of_the_estimators"]])) inputs[["folder_of_the_estimators"]] else file.path(script_dir_use, "Brugha_and_naive_estimators_on_the_CLC_sim_datasets")
+## ---- The inputs: run from the folder of the repository. The simulation folder (DGMs and results files) is only read
+inputs <- list(folder_of_the_scripts = getwd(),
+               folder_of_the_simulation_study = file.path(getwd(), "sim_study_CLC_MVOP_LKJ3_3_final"),
+               folder_of_the_estimators = file.path(getwd(), "Brugha_and_naive_estimators_on_the_CLC_sim_datasets"),
+               file_of_the_three_ESS_measures_of_the_sim_fits = file.path(getwd(), "sim_study_CLC_MVOP_LKJ3_3_final",
+                                                                          "three_ESS_measures_of_the_sim_fits.csv"))
+script_dir_use <- inputs$folder_of_the_scripts
+output_dir <- inputs$folder_of_the_simulation_study
+estimators_dir <- inputs$folder_of_the_estimators
 if (!dir.exists(paths = estimators_dir)) dir.create(path = estimators_dir)
 
 source( file = file.path(script_dir_use, "R_fn_simulate_CLC_MVOP_data.R"))
@@ -55,6 +54,26 @@ paper_tables <- read.csv(file = file.path(script_dir_use, "sim_study_CLC_MVOP_LK
 cells_of_the_paper_tables <- sort(unique(paste0(paper_tables$DGM, "_N", paper_tables$N, "_", paper_tables$V)))
 models_of_the_paper_tables <- unique(paper_tables$model)
 
+## ---- The strict saved decision of every fit, the same for pilot and main fits (it replaces the pilot-only rule of
+##      max_Rhat under 1.25): a verified_pass row of the three-ESS audit of the saved fits, kept TRUE, the smallest of its
+##      bulk ESS, tail ESS and ESS of the squared deviations above its threshold, that threshold the one of its N
+##      (min_ESS_aimed_at_of_each_N, settings_of_the_CLC_MVOP_sim_study_every_cell_on_the_local_HPC.R: 500 at N 500, 100 at
+##      N 7500), max_Rhat at most 1.05 and percent_divergent at most 1 (same file). The saved RDS gates hold the bulk
+##      minimum only, so the three minima come from the audit.
+three_ESS_file <- inputs[["file_of_the_three_ESS_measures_of_the_sim_fits"]]
+if (is.null(three_ESS_file) || !file.exists(three_ESS_file)) stop("inputs$file_of_the_three_ESS_measures_of_the_sim_fits must name the three-ESS audit of the saved sim fits")
+three_ESS <- read.csv(file = three_ESS_file, stringsAsFactors = FALSE)
+N_of_each_audit_row <- sub(pattern = "^.*_N([0-9]+)_V[0-9]+_.*$", replacement = "\\1", x = three_ESS$cell)
+threshold_of_each_N <- c("500" = 500, "7500" = 100)
+min_of_the_three_ESS <- pmin(three_ESS$bulk, three_ESS$tail, three_ESS$sd)
+fit_passes <- (three_ESS$status == "verified_pass") & (three_ESS$kept %in% TRUE) &
+              (three_ESS$threshold == threshold_of_each_N[N_of_each_audit_row]) &
+              is.finite(min_of_the_three_ESS) & (min_of_the_three_ESS > three_ESS$threshold) &
+              is.finite(three_ESS$max_Rhat) & (three_ESS$max_Rhat <= 1.05) &
+              is.finite(three_ESS$percent_divergent) & (three_ESS$percent_divergent <= 1)
+fit_passes[is.na(fit_passes)] <- FALSE
+files_of_the_kept_fits <- unique(three_ESS$file[fit_passes])
+
 ref_thr_cat <- c(7L, 5L) + 1L        ## (ADOS-4 >= 7, SCID-II >= 5; category = score + 1)
 clinical_thr_A <- 10L                ## (AQ-20 >= 10; fn_eval_naive_M1_M2 adds the 1)
 clinical_thr_B <- 5L                 ## (BPD screen >= 5)
@@ -63,7 +82,8 @@ n_bootstrap <- 1000L
 seed_of_the_bootstraps <- 90000000L
 
 #### -------------------------------------------------------------------------------------
-#### The kept fits of every cell: R_table_the_CLC_MVOP_sim_results_for_the_paper.R:21-83 line for line, its :21-23 settings
+#### The kept fits of every cell: R_table_the_CLC_MVOP_sim_results_for_the_paper.R line for line (its pilot-only 1.25 rule
+#### replaced by the strict saved decision above, files_of_the_kept_fits), its :21-23 settings
 #### (environment variables there, banned) given as an R list with its defaults; the seeds of its est_rds (the estimates of
 #### the kept fits) are then pooled by DGM x N x V
 #### -------------------------------------------------------------------------------------
@@ -90,7 +110,7 @@ for (stem in stem_list) {
   if ((length(allowed_Ns) > 0L) && !(as.integer(parts[3]) %in% allowed_Ns)) next
   rds_files <- sort(list.files(path = output_dir, pattern = paste0("^seed_[0-9]+_", gsub(pattern = "[.]", replacement = "[.]", x = stem), "_results_list[.]RDS$"), full.names = TRUE))
   if (!is_pilot_stem) {
-    ## (mirror check_MCSE_status_CLC in CLC_MVOP_sim_helpers.R:843-887 so realised/sample-expected truths pool the exact same
+    ## (mirror check_MCSE_status_CLC in CLC_MVOP_sim_helpers.R so realised/sample-expected truths pool the exact same
     ##  passing main + passing pilot + passing prior-iter main seeds as metrics_of_<stem>.csv, deduplicated by seed)
     cell_prefix <- sub(pattern = "_it[0-9]+_AD[0-9.]+_LR[0-9.]+$", replacement = "", x = stem)
     ad_lr_suffix <- sub(pattern = "^.*(_AD[0-9.]+_LR[0-9.]+)$", replacement = "\\1", x = stem)
@@ -106,21 +126,11 @@ for (stem in stem_list) {
   mtime_val <- if (file.exists(mf)) as.numeric(file.info(mf)$mtime) else if (length(rds_files) > 0L) max(as.numeric(file.info(rds_files)$mtime), na.rm = TRUE) else 0
   if (length(rds_files) > 0L) {
     res_list <- lapply(X = rds_files, FUN = function(f) try(readRDS(file = f), silent = TRUE))
+    names(res_list) <- basename(rds_files)
     res_list <- res_list[!sapply(X = res_list, FUN = function(x) inherits(x, "try-error"))]
     if (length(res_list) > 0L) {
-      ## (a pilot fit is kept exactly as the driver's pilot keeps it, CLC_MVOP_sim_helpers.R:1022-1024: fitted, max_Rhat under
-      ##  max(max_Rhat, 1.25) and percent_divergent at most max_percent_divergent; max_Rhat 1.05 and max_percent_divergent 1 from
-      ##  settings_of_the_CLC_MVOP_sim_study_every_cell_on_the_local_HPC.R:95-96)
-      keep_flag <- sapply(X = res_list, FUN = function(x) {
-        g <- x$gate
-        if (is_pilot_stem) {
-          rh <- as.numeric(g$max_Rhat)
-          dv <- as.numeric(g$percent_divergent)
-          grepl("^fitted", as.character(g$status)) && is.finite(rh) && (rh < max(1.05, 1.25)) && is.finite(dv) && (dv <= 1)
-        } else {
-          isTRUE(g$kept)
-        }
-      })
+      ## (a fit, pilot or main, is kept only by the strict saved decision above: its results file is in files_of_the_kept_fits)
+      keep_flag <- names(res_list) %in% files_of_the_kept_fits
       if (any(keep_flag)) {
         kept_list <- res_list[keep_flag]
         kept_seeds <- sapply(X = kept_list, FUN = function(x) as.integer(x$gate$seed[1]))

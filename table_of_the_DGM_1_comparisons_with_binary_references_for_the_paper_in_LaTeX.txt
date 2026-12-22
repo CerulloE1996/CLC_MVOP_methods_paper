@@ -3,86 +3,86 @@
 \hline
 %%%%
 \multicolumn{10}{l}{Panel A: Mean RMSE (overall, mean of the three matched sets)} \\
-500 & 10\% & weak & 3.62$^{*\dagger\dagger}$ (0.11) & 3.63$^{*\dagger\dagger}$ (0.10) & 3.52$^{*\dagger\dagger}$ (0.10) & 3.56$^{*\dagger\dagger}$ (0.11) & 3.43$^{*\dagger\dagger}$ (0.11) & 4.59 (0.09) & 4.62 (0.09) \\
-500 & 10\% & clinical & 3.75$^{*\dagger\dagger}$ (0.08) & 3.74$^{*\dagger\dagger}$ (0.09) & 3.69$^{*\dagger\dagger}$ (0.07) & 3.68$^{*\dagger\dagger}$ (0.07) & 3.67$^{*\dagger\dagger}$ (0.10) & 4.67 (0.07) & 4.71 (0.06) \\
-500 & 50\% & weak & 3.68$^{*\dagger\dagger}$ (0.12) & 3.56$^{*\dagger\dagger}$ (0.11) & 3.47$^{*\dagger\dagger}$ (0.12) & 3.53$^{*\dagger\dagger}$ (0.13) & 3.41$^{*\dagger\dagger}$ (0.08) & 4.64 (0.10) & 4.67 (0.10) \\
-500 & 50\% & clinical & 3.78$^{*\dagger\dagger}$ (0.10) & 3.61$^{*\dagger\dagger}$ (0.10) & 3.64$^{*\dagger\dagger}$ (0.08) & 3.65$^{*\dagger\dagger}$ (0.08) & 3.59$^{*\dagger\dagger}$ (0.06) & 4.74 (0.07) & 4.71 (0.07) \\
-7500 & 10\% & weak & 2.26$^{*\dagger\dagger}$ (0.09) & 2.24$^{*\dagger\dagger}$ (0.10) & 2.44$^{*\dagger\dagger}$ (0.09) & 2.55$^{\dagger\dagger}$ (0.12) & 2.25$^{*\dagger\dagger}$ (0.07) & 3.76 (0.09) & 3.80 (0.09) \\
-7500 & 10\% & clinical & 1.99$^{*\dagger\dagger}$ (0.07) & 1.90$^{*\dagger\dagger}$ (0.06) & 2.15$^{\dagger\dagger}$ (0.06) & 2.22$^{\dagger\dagger}$ (0.06) & 2.28$^{\dagger\dagger}$ (0.09) & 3.70 (0.07) & 3.73 (0.07) \\
-7500 & 50\% & weak & 1.75$^{*\dagger\dagger}$ (0.06) & 1.74$^{*\dagger\dagger}$ (0.07) & 1.94$^{\dagger\dagger}$ (0.07) & 1.99$^{\dagger\dagger}$ (0.07) & 2.22$^{\dagger\dagger}$ (0.08) & 3.39 (0.06) & 4.02 (0.08) \\
-7500 & 50\% & clinical & 1.60$^{*\dagger\dagger}$ (0.06) & 1.61$^{*\dagger\dagger}$ (0.06) & 1.73$^{*\dagger\dagger}$ (0.06) & 1.76$^{*\dagger\dagger}$ (0.06) & 2.06$^{\dagger\dagger}$ (0.09) & 3.40 (0.05) & 3.63 (0.06) \\
+500 & 10\% & weak & 3.61$^{\dagger\dagger}$ (0.13) & 3.62$^{\dagger\dagger}$ (0.13) & 3.57$^{\dagger\dagger}$ (0.12) & 3.59$^{\dagger\dagger}$ (0.13) & 3.24$^{*\dagger\dagger}$ (0.09) & 4.66 (0.10) & 4.81 (0.10) \\
+500 & 10\% & clinical & 3.72$^{*\dagger\dagger}$ (0.09) & 3.75$^{*\dagger\dagger}$ (0.07) & 3.74$^{*\dagger\dagger}$ (0.10) & 3.67$^{*\dagger\dagger}$ (0.10) & 3.65$^{*\dagger\dagger}$ (0.10) & 4.66 (0.06) & 4.79 (0.07) \\
+500 & 50\% & weak & 3.68$^{*\dagger\dagger}$ (0.12) & 3.57$^{*\dagger\dagger}$ (0.12) & 3.50$^{*\dagger\dagger}$ (0.12) & 3.48$^{*\dagger\dagger}$ (0.12) & 3.44$^{*\dagger\dagger}$ (0.08) & 4.71 (0.08) & 4.71 (0.10) \\
+500 & 50\% & clinical & 3.71$^{*\dagger\dagger}$ (0.09) & 3.53$^{*\dagger\dagger}$ (0.08) & 3.73$^{*\dagger\dagger}$ (0.09) & 3.59$^{*\dagger\dagger}$ (0.08) & 3.54$^{*\dagger\dagger}$ (0.06) & 4.73 (0.05) & 4.75 (0.07) \\
+7500 & 10\% & weak & 2.34$^{*\dagger\dagger}$ (0.10) & 2.31$^{*\dagger\dagger}$ (0.11) & 2.48$^{*\dagger\dagger}$ (0.11) & 2.56$^{*\dagger\dagger}$ (0.14) & 2.32$^{*\dagger\dagger}$ (0.08) & 3.85 (0.07) & 3.93 (0.07) \\
+7500 & 10\% & clinical & 2.05$^{*\dagger\dagger}$ (0.08) & 1.85$^{*\dagger\dagger}$ (0.10) & 2.26$^{\dagger\dagger}$ (0.07) & 2.28$^{\dagger\dagger}$ (0.07) & 2.29$^{\dagger\dagger}$ (0.08) & 3.77 (0.06) & 3.96 (0.08) \\
+7500 & 50\% & weak & 1.71$^{*\dagger\dagger}$ (0.06) & 1.70$^{*\dagger\dagger}$ (0.08) & 1.94$^{\dagger\dagger}$ (0.09) & 1.92$^{*\dagger\dagger}$ (0.08) & 2.21$^{\dagger}$ (0.09) & 3.38 (0.05) & 4.00 (0.08) \\
+7500 & 50\% & clinical & 1.66$^{*\dagger\dagger}$ (0.06) & 1.68$^{*\dagger\dagger}$ (0.06) & 1.70$^{*\dagger\dagger}$ (0.07) & 1.75$^{*\dagger\dagger}$ (0.07) & 2.05$^{\dagger\dagger}$ (0.08) & 3.40 (0.05) & 3.59 (0.05) \\
 %%%%
 \hline
 %%%%
 \multicolumn{10}{l}{Panel B: Mean RMSE of the sensitivities (19 shared cut-offs)} \\
-500 & 10\% & weak & 7.36$^{*\dagger\dagger}$ (0.26) & 7.36$^{*\dagger\dagger}$ (0.25) & 7.13$^{*\dagger\dagger}$ (0.26) & 7.17$^{*\dagger\dagger}$ (0.27) & 6.93$^{*\dagger\dagger}$ (0.23) & 7.66$^{\dagger}$ (0.29) & 7.82$^{\dagger}$ (0.29) \\
-500 & 10\% & clinical & 7.89$^{*\dagger\dagger}$ (0.17) & 7.73$^{*\dagger\dagger}$ (0.18) & 7.84$^{*\dagger\dagger}$ (0.16) & 7.81$^{*\dagger\dagger}$ (0.17) & 7.70$^{*\dagger\dagger}$ (0.17) & 8.07$^{*\dagger\dagger}$ (0.18) & 8.19$^{\dagger\dagger}$ (0.18) \\
-500 & 50\% & weak & 7.38$^{*\dagger}$ (0.27) & 7.08$^{*\dagger\dagger}$ (0.26) & 6.86$^{*\dagger\dagger}$ (0.35) & 7.00$^{*\dagger\dagger}$ (0.35) & 7.15$^{*\dagger\dagger}$ (0.24) & 7.53$^{*\dagger}$ (0.30) & 7.86$^{\dagger}$ (0.32) \\
-500 & 50\% & clinical & 7.70$^{*\dagger\dagger}$ (0.18) & 7.38$^{*\dagger\dagger}$ (0.16) & 7.50$^{*\dagger\dagger}$ (0.20) & 7.60$^{*\dagger\dagger}$ (0.21) & 7.73$^{*\dagger\dagger}$ (0.20) & 7.90$^{\dagger}$ (0.20) & 8.08$^{\dagger}$ (0.22) \\
-7500 & 10\% & weak & 3.79$^{*\dagger\dagger}$ (0.14) & 3.70$^{*\dagger\dagger}$ (0.15) & 4.25$^{\dagger}$ (0.17) & 4.56$^{\dagger}$ (0.23) & 4.31$^{\dagger}$ (0.14) & 5.57 (0.24) & 6.10 (0.26) \\
-7500 & 10\% & clinical & 3.54$^{*\dagger\dagger}$ (0.13) & 3.40$^{*\dagger\dagger}$ (0.10) & 3.95$^{\dagger}$ (0.13) & 4.08$^{\dagger}$ (0.13) & 3.71$^{\dagger\dagger}$ (0.11) & 5.49 (0.21) & 6.02 (0.21) \\
-7500 & 50\% & weak & 2.95$^{*\dagger\dagger}$ (0.10) & 2.87$^{*\dagger\dagger}$ (0.11) & 3.06$^{*\dagger\dagger}$ (0.11) & 3.13$^{*\dagger\dagger}$ (0.11) & 3.82$^{\dagger}$ (0.18) & 4.27 (0.15) & 6.30 (0.22) \\
-7500 & 50\% & clinical & 2.72$^{*\dagger\dagger}$ (0.09) & 2.71$^{*\dagger\dagger}$ (0.09) & 2.89$^{*\dagger\dagger}$ (0.10) & 2.98$^{\dagger\dagger}$ (0.10) & 3.40$^{\dagger}$ (0.18) & 4.19 (0.14) & 5.14 (0.17) \\
+500 & 10\% & weak & 7.36$^{*\dagger}$ (0.29) & 7.25$^{*\dagger\dagger}$ (0.29) & 7.11$^{*\dagger\dagger}$ (0.30) & 7.06$^{*\dagger\dagger}$ (0.30) & 6.77$^{*\dagger\dagger}$ (0.24) & 7.90 (0.30) & 8.37 (0.31) \\
+500 & 10\% & clinical & 7.64$^{*\dagger\dagger}$ (0.14) & 7.85$^{*\dagger\dagger}$ (0.10) & 7.86$^{*\dagger\dagger}$ (0.22) & 7.71$^{*\dagger\dagger}$ (0.20) & 7.70$^{*\dagger\dagger}$ (0.16) & 8.09$^{\dagger\dagger}$ (0.17) & 8.47$^{\dagger}$ (0.21) \\
+500 & 50\% & weak & 7.67$^{*\dagger}$ (0.32) & 7.42$^{*\dagger\dagger}$ (0.34) & 7.11$^{*\dagger\dagger}$ (0.35) & 7.03$^{*\dagger\dagger}$ (0.35) & 7.16$^{*\dagger\dagger}$ (0.24) & 7.92$^{\dagger}$ (0.22) & 8.05 (0.31) \\
+500 & 50\% & clinical & 7.69$^{*\dagger\dagger}$ (0.19) & 7.50$^{*\dagger\dagger}$ (0.21) & 7.74$^{*\dagger\dagger}$ (0.27) & 7.58$^{*\dagger\dagger}$ (0.20) & 7.59$^{*\dagger\dagger}$ (0.19) & 8.09$^{\dagger}$ (0.14) & 8.27$^{\dagger}$ (0.21) \\
+7500 & 10\% & weak & 3.82$^{*\dagger\dagger}$ (0.16) & 3.79$^{*\dagger\dagger}$ (0.17) & 4.24$^{*\dagger\dagger}$ (0.19) & 4.65$^{\dagger}$ (0.27) & 4.42$^{\dagger}$ (0.15) & 5.81 (0.19) & 6.51 (0.21) \\
+7500 & 10\% & clinical & 3.63$^{*\dagger\dagger}$ (0.13) & 3.36$^{*\dagger\dagger}$ (0.21) & 4.23$^{\dagger}$ (0.15) & 4.24$^{\dagger}$ (0.16) & 3.76$^{*\dagger\dagger}$ (0.11) & 5.71 (0.19) & 6.68 (0.24) \\
+7500 & 50\% & weak & 2.96$^{*\dagger\dagger}$ (0.12) & 2.83$^{*\dagger\dagger}$ (0.12) & 3.04$^{*\dagger\dagger}$ (0.12) & 3.05$^{*\dagger\dagger}$ (0.12) & 3.83$^{\dagger}$ (0.20) & 4.23 (0.13) & 6.23 (0.21) \\
+7500 & 50\% & clinical & 2.85$^{*\dagger\dagger}$ (0.10) & 2.83$^{*\dagger\dagger}$ (0.10) & 2.88$^{*\dagger\dagger}$ (0.11) & 2.99$^{*\dagger\dagger}$ (0.11) & 3.35$^{\dagger}$ (0.14) & 4.17 (0.14) & 5.11 (0.15) \\
 %%%%
 \hline
 %%%%
 \multicolumn{10}{l}{Panel C: Mean RMSE of the prevalences (five estimands)} \\
-500 & 10\% & weak & 2.37$^{*\dagger\dagger}$ (0.23) & 2.37$^{*\dagger\dagger}$ (0.21) & 2.28$^{*\dagger\dagger}$ (0.18) & 2.34$^{*\dagger\dagger}$ (0.20) & 2.20$^{*\dagger\dagger}$ (0.23) & 4.94 (0.05) & 4.86 (0.06) \\
-500 & 10\% & clinical & 2.25$^{*\dagger\dagger}$ (0.20) & 2.38$^{*\dagger\dagger}$ (0.24) & 2.12$^{*\dagger\dagger}$ (0.11) & 2.14$^{*\dagger\dagger}$ (0.13) & 2.21$^{*\dagger\dagger}$ (0.25) & 4.84 (0.06) & 4.82 (0.06) \\
-500 & 50\% & weak & 2.52$^{\dagger}$ (0.25) & 2.46$^{\dagger}$ (0.24) & 2.36$^{\dagger\dagger}$ (0.15) & 2.40$^{\dagger}$ (0.19) & 1.90$^{*\dagger\dagger}$ (0.06) & 5.22 (0.05) & 4.97 (0.07) \\
-500 & 50\% & clinical & 2.54$^{\dagger}$ (0.25) & 2.35$^{*\dagger\dagger}$ (0.25) & 2.27$^{*\dagger\dagger}$ (0.16) & 2.24$^{*\dagger\dagger}$ (0.15) & 1.96$^{*\dagger\dagger}$ (0.06) & 5.20 (0.06) & 4.90 (0.07) \\
-7500 & 10\% & weak & 2.67$^{\dagger}$ (0.18) & 2.66$^{\dagger}$ (0.19) & 2.73$^{\dagger}$ (0.17) & 2.73$^{\dagger}$ (0.18) & 2.10$^{*\dagger\dagger}$ (0.15) & 5.29 (0.06) & 4.81 (0.08) \\
-7500 & 10\% & clinical & 2.10$^{*\dagger\dagger}$ (0.16) & 1.99$^{*\dagger\dagger}$ (0.15) & 2.17$^{*\dagger\dagger}$ (0.13) & 2.23$^{*\dagger\dagger}$ (0.12) & 2.79$^{\dagger}$ (0.23) & 5.25 (0.07) & 4.73 (0.08) \\
-7500 & 50\% & weak & 1.97$^{*\dagger\dagger}$ (0.15) & 2.01$^{*\dagger\dagger}$ (0.16) & 2.41$^{*\dagger\dagger}$ (0.17) & 2.50$^{\dagger}$ (0.18) & 2.51$^{\dagger}$ (0.21) & 5.52 (0.06) & 4.62 (0.06) \\
-7500 & 50\% & clinical & 1.75$^{*\dagger\dagger}$ (0.14) & 1.80$^{*\dagger\dagger}$ (0.14) & 1.97$^{*\dagger\dagger}$ (0.14) & 1.96$^{*\dagger\dagger}$ (0.15) & 2.45$^{\dagger}$ (0.24) & 5.67 (0.05) & 4.79 (0.07) \\
+500 & 10\% & weak & 2.38$^{\dagger}$ (0.25) & 2.48$^{\dagger}$ (0.24) & 2.43$^{\dagger}$ (0.23) & 2.51$^{\dagger}$ (0.24) & 1.77$^{*\dagger\dagger}$ (0.08) & 4.90 (0.05) & 4.84 (0.06) \\
+500 & 10\% & clinical & 2.38$^{*\dagger\dagger}$ (0.23) & 2.33$^{*\dagger\dagger}$ (0.20) & 2.22$^{*\dagger\dagger}$ (0.16) & 2.21$^{*\dagger\dagger}$ (0.16) & 2.21$^{*\dagger\dagger}$ (0.25) & 4.82 (0.06) & 4.76 (0.06) \\
+500 & 50\% & weak & 2.22$^{*\dagger\dagger}$ (0.13) & 2.09$^{*\dagger\dagger}$ (0.08) & 2.18$^{*\dagger\dagger}$ (0.08) & 2.26$^{\dagger\dagger}$ (0.07) & 1.97$^{*\dagger\dagger}$ (0.09) & 5.16 (0.04) & 4.89 (0.06) \\
+500 & 50\% & clinical & 2.31$^{\dagger\dagger}$ (0.17) & 1.98$^{*\dagger\dagger}$ (0.10) & 2.31$^{\dagger\dagger}$ (0.10) & 2.05$^{*\dagger\dagger}$ (0.09) & 1.88$^{*\dagger\dagger}$ (0.09) & 5.07 (0.05) & 4.83 (0.07) \\
+7500 & 10\% & weak & 2.86$^{\dagger}$ (0.21) & 2.79$^{\dagger}$ (0.21) & 2.87$^{\dagger}$ (0.20) & 2.67$^{*\dagger\dagger}$ (0.21) & 2.20$^{*\dagger\dagger}$ (0.16) & 5.32 (0.07) & 4.84 (0.07) \\
+7500 & 10\% & clinical & 2.18$^{*\dagger\dagger}$ (0.18) & 1.89$^{*\dagger\dagger}$ (0.17) & 2.19$^{*\dagger\dagger}$ (0.13) & 2.24$^{*\dagger\dagger}$ (0.12) & 2.75$^{\dagger}$ (0.21) & 5.20 (0.07) & 4.75 (0.09) \\
+7500 & 50\% & weak & 1.84$^{*\dagger\dagger}$ (0.13) & 1.94$^{*\dagger\dagger}$ (0.18) & 2.46$^{\dagger}$ (0.22) & 2.39$^{\dagger}$ (0.21) & 2.48$^{\dagger}$ (0.23) & 5.55 (0.06) & 4.57 (0.06) \\
+7500 & 50\% & clinical & 1.81$^{*\dagger\dagger}$ (0.14) & 1.89$^{*\dagger\dagger}$ (0.15) & 1.87$^{*\dagger\dagger}$ (0.17) & 1.91$^{*\dagger\dagger}$ (0.17) & 2.47$^{\dagger}$ (0.21) & 5.69 (0.06) & 4.68 (0.06) \\
 %%%%
 \hline
 %%%%
 \multicolumn{10}{l}{Panel D: Mean absolute bias (overall, mean of the three matched sets)} \\
-500 & 10\% & weak & 2.29$^{*\dagger\dagger}$ (0.36) & 2.34$^{*\dagger\dagger}$ (0.35) & 2.22$^{*\dagger\dagger}$ (0.35) & 2.17$^{*\dagger\dagger}$ (0.37) & 2.20$^{*\dagger\dagger}$ (0.33) & 3.58 (0.30) & 3.59 (0.31) \\
-500 & 10\% & clinical & 2.69$^{*\dagger\dagger}$ (0.29) & 2.60$^{*\dagger\dagger}$ (0.31) & 2.66$^{*\dagger\dagger}$ (0.29) & 2.66$^{*\dagger\dagger}$ (0.29) & 2.74$^{*\dagger\dagger}$ (0.27) & 3.99 (0.25) & 4.03 (0.25) \\
-500 & 50\% & weak & 2.29$^{*\dagger\dagger}$ (0.31) & 2.18$^{*\dagger\dagger}$ (0.30) & 2.13$^{*\dagger\dagger}$ (0.34) & 2.18$^{*\dagger\dagger}$ (0.34) & 2.28$^{*\dagger\dagger}$ (0.27) & 3.46 (0.33) & 3.46 (0.35) \\
-500 & 50\% & clinical & 2.63$^{*\dagger\dagger}$ (0.28) & 2.50$^{*\dagger\dagger}$ (0.26) & 2.66$^{*\dagger\dagger}$ (0.29) & 2.65$^{*\dagger\dagger}$ (0.30) & 2.79$^{*\dagger\dagger}$ (0.26) & 3.89 (0.28) & 3.82 (0.29) \\
-7500 & 10\% & weak & 0.77$^{*\dagger\dagger}$ (0.29) & 0.70$^{*\dagger\dagger}$ (0.29) & 0.84$^{*\dagger\dagger}$ (0.31) & 0.92$^{*\dagger\dagger}$ (0.32) & 0.85$^{*\dagger\dagger}$ (0.27) & 2.48 (0.28) & 2.84 (0.29) \\
-7500 & 10\% & clinical & 0.89$^{*\dagger\dagger}$ (0.24) & 0.85$^{*\dagger\dagger}$ (0.23) & 0.96$^{*\dagger\dagger}$ (0.26) & 1.03$^{*\dagger\dagger}$ (0.26) & 1.23$^{*\dagger\dagger}$ (0.25) & 2.78 (0.26) & 2.99 (0.25) \\
-7500 & 50\% & weak & 0.39$^{*\dagger\dagger}$ (0.24) & 0.32$^{*\dagger\dagger}$ (0.24) & 0.63$^{*\dagger\dagger}$ (0.25) & 0.68$^{*\dagger\dagger}$ (0.26) & 0.71$^{*\dagger\dagger}$ (0.29) & 2.37 (0.23) & 3.42 (0.25) \\
-7500 & 50\% & clinical & 0.54$^{*\dagger\dagger}$ (0.21) & 0.50$^{*\dagger\dagger}$ (0.21) & 0.53$^{*\dagger\dagger}$ (0.23) & 0.59$^{*\dagger\dagger}$ (0.23) & 1.00$^{*\dagger}$ (0.25) & 2.58 (0.21) & 3.09 (0.23) \\
+500 & 10\% & weak & 2.30$^{*\dagger\dagger}$ (0.37) & 2.31$^{*\dagger\dagger}$ (0.40) & 2.20$^{*\dagger\dagger}$ (0.43) & 2.13$^{*\dagger\dagger}$ (0.44) & 2.15$^{*\dagger\dagger}$ (0.33) & 3.60 (0.31) & 3.69 (0.31) \\
+500 & 10\% & clinical & 2.57$^{*\dagger\dagger}$ (0.30) & 2.71$^{*\dagger\dagger}$ (0.18) & 2.64$^{*\dagger\dagger}$ (0.40) & 2.61$^{*\dagger\dagger}$ (0.37) & 2.74$^{*\dagger\dagger}$ (0.25) & 3.98 (0.25) & 4.05 (0.25) \\
+500 & 50\% & weak & 2.39$^{*\dagger\dagger}$ (0.35) & 2.31$^{*\dagger\dagger}$ (0.35) & 2.12$^{*\dagger\dagger}$ (0.36) & 2.19$^{*\dagger\dagger}$ (0.33) & 2.38$^{*\dagger\dagger}$ (0.32) & 3.59 (0.32) & 3.49 (0.36) \\
+500 & 50\% & clinical & 2.63$^{*\dagger\dagger}$ (0.31) & 2.62$^{*\dagger\dagger}$ (0.30) & 2.88$^{*\dagger\dagger}$ (0.37) & 2.65$^{*\dagger\dagger}$ (0.30) & 2.76$^{*\dagger\dagger}$ (0.30) & 3.94 (0.26) & 3.88 (0.30) \\
+7500 & 10\% & weak & 0.86$^{*\dagger\dagger}$ (0.34) & 0.78$^{*\dagger\dagger}$ (0.33) & 0.79$^{*\dagger\dagger}$ (0.37) & 0.89$^{*\dagger\dagger}$ (0.37) & 0.86$^{*\dagger\dagger}$ (0.31) & 2.50 (0.28) & 3.03 (0.24) \\
+7500 & 10\% & clinical & 0.92$^{*\dagger\dagger}$ (0.28) & 1.05$^{*\dagger\dagger}$ (0.39) & 1.06$^{*\dagger\dagger}$ (0.27) & 1.02$^{*\dagger\dagger}$ (0.27) & 1.27$^{*\dagger\dagger}$ (0.26) & 2.84 (0.25) & 3.25 (0.28) \\
+7500 & 50\% & weak & 0.27$^{*\dagger\dagger}$ (0.27) & 0.44$^{*\dagger\dagger}$ (0.27) & 0.60$^{*\dagger\dagger}$ (0.30) & 0.51$^{*\dagger\dagger}$ (0.31) & 0.73$^{*\dagger\dagger}$ (0.31) & 2.41 (0.21) & 3.40 (0.24) \\
+7500 & 50\% & clinical & 0.59$^{*\dagger\dagger}$ (0.22) & 0.55$^{*\dagger\dagger}$ (0.22) & 0.51$^{*\dagger\dagger}$ (0.25) & 0.55$^{*\dagger\dagger}$ (0.25) & 0.99$^{*\dagger\dagger}$ (0.24) & 2.61 (0.20) & 3.07 (0.20) \\
 %%%%
 \hline
 %%%%
 \multicolumn{10}{l}{Panel E: Mean 95\% credible-interval coverage (\%, overall across the three matched sets)} \\
-500 & 10\% & weak & 98.1 & 98.1 & 97.2 & 97.1 & 98.3 & 82.1 & 82.4 \\
-500 & 10\% & clinical & 97.2 & 96.8 & 96.3 & 95.9 & 97.9 & 81.7 & 82.0 \\
-500 & 50\% & weak & 97.5 & 97.6 & 96.4 & 96.3 & 97.9 & 79.4 & 80.4 \\
-500 & 50\% & clinical & 96.8 & 97.2 & 95.8 & 95.6 & 97.7 & 78.5 & 79.0 \\
-7500 & 10\% & weak & 95.7 & 95.0 & 92.5 & 91.4 & 96.8 & 75.8 & 75.5 \\
-7500 & 10\% & clinical & 95.7 & 96.4 & 93.2 & 92.5 & 96.7 & 75.2 & 74.4 \\
-7500 & 50\% & weak & 96.0 & 96.0 & 92.9 & 92.1 & 96.3 & 74.5 & 44.5 \\
-7500 & 50\% & clinical & 95.8 & 95.6 & 93.7 & 93.0 & 95.7 & 72.7 & 50.4 \\
+500 & 10\% & weak & 97.9 & 97.9 & 96.8 & 96.6 & 98.0 & 81.9 & 83.6 \\
+500 & 10\% & clinical & 96.8 & 96.8 & 95.7 & 95.2 & 98.1 & 81.6 & 82.0 \\
+500 & 50\% & weak & 97.6 & 97.5 & 96.5 & 96.5 & 97.8 & 79.8 & 80.7 \\
+500 & 50\% & clinical & 96.7 & 97.0 & 95.7 & 95.9 & 97.7 & 78.3 & 79.3 \\
+7500 & 10\% & weak & 94.9 & 94.7 & 92.5 & 91.1 & 96.5 & 74.8 & 74.9 \\
+7500 & 10\% & clinical & 95.3 & 97.2 & 91.3 & 91.6 & 96.2 & 74.3 & 72.7 \\
+7500 & 50\% & weak & 96.1 & 96.5 & 92.8 & 92.9 & 96.7 & 75.2 & 45.4 \\
+7500 & 50\% & clinical & 95.8 & 95.2 & 93.7 & 93.3 & 96.1 & 73.2 & 50.1 \\
 %%%%
 \hline
 %%%%
 \multicolumn{10}{l}{Panel F: Mean width of the 95\% credible intervals (overall)} \\
-500 & 10\% & weak & 21.31 & 21.50 & 22.09 & 21.94 & 22.55 & 21.89 & 21.65 \\
-500 & 10\% & clinical & 17.53 & 17.67 & 18.55 & 18.51 & 18.29 & 18.39 & 18.31 \\
-500 & 50\% & weak & 19.86 & 19.94 & 20.70 & 20.79 & 21.28 & 20.09 & 19.07 \\
-500 & 50\% & clinical & 16.73 & 16.64 & 17.78 & 17.84 & 17.56 & 17.31 & 16.61 \\
-7500 & 10\% & weak & 9.29 & 9.14 & 9.54 & 9.60 & 10.13 & 12.08 & 11.24 \\
-7500 & 10\% & clinical & 8.43 & 8.36 & 8.89 & 8.92 & 9.22 & 10.97 & 10.26 \\
-7500 & 50\% & weak & 7.13 & 7.07 & 7.25 & 7.32 & 8.65 & 7.93 & 6.58 \\
-7500 & 50\% & clinical & 6.72 & 6.74 & 6.94 & 6.99 & 8.11 & 7.62 & 6.38 \\
+500 & 10\% & weak & 21.27 & 21.47 & 22.01 & 21.86 & 22.50 & 21.75 & 21.30 \\
+500 & 10\% & clinical & 17.64 & 17.68 & 18.44 & 18.49 & 18.36 & 18.36 & 18.15 \\
+500 & 50\% & weak & 19.77 & 19.98 & 20.64 & 20.66 & 21.17 & 20.06 & 18.99 \\
+500 & 50\% & clinical & 16.63 & 16.61 & 17.73 & 17.62 & 17.47 & 17.27 & 16.65 \\
+7500 & 10\% & weak & 9.26 & 9.11 & 9.54 & 9.53 & 10.15 & 12.29 & 11.37 \\
+7500 & 10\% & clinical & 8.33 & 8.44 & 8.80 & 8.93 & 9.24 & 11.08 & 10.31 \\
+7500 & 50\% & weak & 7.09 & 6.99 & 7.14 & 7.22 & 8.65 & 8.07 & 6.59 \\
+7500 & 50\% & clinical & 6.73 & 6.75 & 6.91 & 6.94 & 8.11 & 7.67 & 6.45 \\
 %%%%
 \hline
 %%%%
 \multicolumn{10}{l}{Panel G: RMSE of the sensitivity of the SCID-II at $\geq 5$} \\
-500 & 10\% & weak & 8.15 & 8.41 & 7.88 & 7.67 & 7.71 & 6.46 & 7.01 \\
-500 & 10\% & clinical & 4.32 & 4.12 & 4.46 & 4.37 & 4.77 & 4.53 & 4.51 \\
-500 & 50\% & weak & 9.44 & 8.60 & 8.60 & 8.63 & 7.50 & 9.11 & 10.32 \\
-500 & 50\% & clinical & 5.10 & 5.09 & 4.98 & 4.74 & 4.94 & 5.35 & 5.84 \\
-7500 & 10\% & weak & 7.31 & 8.02 & 8.37 & 8.76 & 11.08 & 7.51 & 8.41 \\
-7500 & 10\% & clinical & 6.32 & 6.35 & 6.27 & 6.53 & 7.51 & 7.55 & 6.03 \\
-7500 & 50\% & weak & 5.71 & 6.30 & 6.24 & 6.46 & 10.06 & 6.20 & 21.91 \\
-7500 & 50\% & clinical & 5.06 & 5.13 & 5.18 & 5.17 & 6.03 & 5.88 & 13.31 \\
+500 & 10\% & weak & 7.85 & 8.00 & 8.38 & 7.92 & 7.75 & 7.34 & 8.83 \\
+500 & 10\% & clinical & 4.30 & 4.51 & 4.59 & 4.34 & 4.58 & 4.43 & 5.26 \\
+500 & 50\% & weak & 9.42 & 8.31 & 7.97 & 7.35 & 7.67 & 8.42 & 10.30 \\
+500 & 50\% & clinical & 5.14 & 5.09 & 5.07 & 4.63 & 5.50 & 4.93 & 5.83 \\
+7500 & 10\% & weak & 7.01 & 8.00 & 9.24 & 9.07 & 11.40 & 7.37 & 9.24 \\
+7500 & 10\% & clinical & 5.54 & 5.99 & 6.26 & 6.40 & 7.53 & 7.61 & 7.27 \\
+7500 & 50\% & weak & 5.90 & 6.90 & 6.83 & 6.88 & 10.76 & 7.33 & 22.65 \\
+7500 & 50\% & clinical & 4.88 & 5.09 & 5.53 & 5.41 & 5.73 & 6.06 & 13.53 \\
 
 
 %%%% DGM 1 against the binary-reference models, columns: CLC_sepCorr_poolCut, CLC_poolCorr_poolCut, CLC_poolCorr_sepCut, CLC_sepCorr_sepCut, BRdep, 2LCcorr, 2LCCI, GSdep, GSCI
@@ -90,35 +90,35 @@
 \hline
 %%%%
 \multicolumn{12}{l}{Panel A: Mean RMSE (overall, mean of the three matched sets)} \\
-500 & 10\% & weak & 3.45$^{*\dagger\dagger}$ (0.12) & 3.44$^{*\dagger\dagger}$ (0.11) & 3.35$^{*\dagger\dagger}$ (0.11) & 3.39$^{*\dagger\dagger}$ (0.12) & 3.29$^{*\dagger\dagger}$ (0.11) & 4.45 (0.11) & 4.48 (0.11) & 3.32$^{*\dagger\dagger}$ (0.09) & 3.41$^{*\dagger\dagger}$ (0.09) \\
-500 & 10\% & clinical & 3.67$^{*\dagger\dagger}$ (0.09) & 3.62$^{*\dagger\dagger}$ (0.09) & 3.60$^{*\dagger\dagger}$ (0.08) & 3.58$^{*\dagger\dagger}$ (0.08) & 3.60$^{*\dagger\dagger}$ (0.10) & 4.56 (0.07) & 4.61 (0.07) & 3.58$^{*\dagger\dagger}$ (0.09) & 3.52$^{*\dagger\dagger}$ (0.09) \\
-500 & 50\% & weak & 3.56$^{*\dagger\dagger}$ (0.12) & 3.44$^{*\dagger\dagger}$ (0.12) & 3.32$^{*\dagger\dagger}$ (0.13) & 3.38$^{*\dagger\dagger}$ (0.13) & 3.33$^{*\dagger\dagger}$ (0.09) & 4.52 (0.10) & 4.58 (0.11) & 3.91$^{\dagger}$ (0.09) & 4.02$^{\dagger}$ (0.09) \\
-500 & 50\% & clinical & 3.72$^{*\dagger\dagger}$ (0.10) & 3.54$^{*\dagger\dagger}$ (0.10) & 3.56$^{*\dagger\dagger}$ (0.08) & 3.58$^{*\dagger\dagger}$ (0.09) & 3.57$^{*\dagger\dagger}$ (0.07) & 4.66 (0.07) & 4.66 (0.08) & 3.85$^{\dagger\dagger}$ (0.09) & 3.95$^{\dagger\dagger}$ (0.08) \\
-7500 & 10\% & weak & 2.19$^{*\dagger\dagger}$ (0.09) & 2.13$^{*\dagger\dagger}$ (0.10) & 2.34$^{\dagger\dagger}$ (0.09) & 2.44$^{\dagger\dagger}$ (0.13) & 2.09$^{*\dagger\dagger}$ (0.07) & 3.65 (0.09) & 3.72 (0.09) & 3.31 (0.09) & 3.03$^{\dagger}$ (0.08) \\
-7500 & 10\% & clinical & 1.86$^{*\dagger\dagger}$ (0.07) & 1.76$^{*\dagger\dagger}$ (0.07) & 2.02$^{\dagger\dagger}$ (0.07) & 2.07$^{\dagger\dagger}$ (0.07) & 2.18$^{\dagger\dagger}$ (0.09) & 3.54 (0.07) & 3.65 (0.08) & 3.02 (0.08) & 2.93 (0.08) \\
-7500 & 50\% & weak & 1.70$^{*\dagger\dagger}$ (0.06) & 1.67$^{*\dagger\dagger}$ (0.07) & 1.89$^{\dagger\dagger}$ (0.07) & 1.93$^{\dagger\dagger}$ (0.08) & 2.11$^{\dagger\dagger}$ (0.09) & 3.37 (0.06) & 3.75 (0.07) & 3.05 (0.06) & 3.09 (0.08) \\
-7500 & 50\% & clinical & 1.55$^{*\dagger\dagger}$ (0.06) & 1.56$^{*\dagger\dagger}$ (0.06) & 1.67$^{*\dagger\dagger}$ (0.07) & 1.70$^{*\dagger\dagger}$ (0.07) & 2.02$^{\dagger\dagger}$ (0.10) & 3.35 (0.06) & 3.52 (0.06) & 3.01 (0.07) & 3.13 (0.08) \\
+500 & 10\% & weak & 3.45$^{\dagger\dagger}$ (0.13) & 3.45$^{\dagger\dagger}$ (0.13) & 3.39$^{*\dagger\dagger}$ (0.13) & 3.41$^{*\dagger\dagger}$ (0.14) & 3.08$^{*\dagger\dagger}$ (0.10) & 4.51 (0.11) & 4.66 (0.11) & 3.32$^{*\dagger\dagger}$ (0.09) & 3.41$^{\dagger\dagger}$ (0.08) \\
+500 & 10\% & clinical & 3.60$^{*\dagger\dagger}$ (0.09) & 3.63$^{*\dagger\dagger}$ (0.08) & 3.65$^{*\dagger\dagger}$ (0.11) & 3.57$^{*\dagger\dagger}$ (0.11) & 3.57$^{*\dagger\dagger}$ (0.10) & 4.55 (0.07) & 4.69 (0.07) & 3.50$^{*\dagger\dagger}$ (0.08) & 3.57$^{*\dagger\dagger}$ (0.11) \\
+500 & 50\% & weak & 3.58$^{*\dagger\dagger}$ (0.12) & 3.47$^{*\dagger\dagger}$ (0.12) & 3.39$^{*\dagger\dagger}$ (0.12) & 3.37$^{*\dagger\dagger}$ (0.12) & 3.35$^{*\dagger\dagger}$ (0.09) & 4.59 (0.08) & 4.63 (0.11) & 3.88$^{\dagger}$ (0.09) & 3.99$^{\dagger}$ (0.09) \\
+500 & 50\% & clinical & 3.65$^{*\dagger\dagger}$ (0.10) & 3.48$^{*\dagger\dagger}$ (0.08) & 3.67$^{*\dagger\dagger}$ (0.10) & 3.54$^{*\dagger\dagger}$ (0.08) & 3.53$^{*\dagger\dagger}$ (0.07) & 4.65 (0.06) & 4.70 (0.08) & 3.86$^{\dagger\dagger}$ (0.09) & 3.90$^{\dagger\dagger}$ (0.08) \\
+7500 & 10\% & weak & 2.28$^{*\dagger\dagger}$ (0.11) & 2.21$^{*\dagger\dagger}$ (0.11) & 2.36$^{*\dagger\dagger}$ (0.11) & 2.45$^{*\dagger\dagger}$ (0.16) & 2.16$^{*\dagger\dagger}$ (0.08) & 3.75 (0.07) & 3.82 (0.07) & 3.34 (0.09) & 3.05$^{\dagger}$ (0.10) \\
+7500 & 10\% & clinical & 1.93$^{*\dagger\dagger}$ (0.08) & 1.75$^{*\dagger\dagger}$ (0.11) & 2.13$^{\dagger\dagger}$ (0.07) & 2.14$^{\dagger\dagger}$ (0.07) & 2.18$^{\dagger\dagger}$ (0.08) & 3.60 (0.07) & 3.86 (0.08) & 3.05 (0.08) & 2.92 (0.10) \\
+7500 & 50\% & weak & 1.66$^{*\dagger\dagger}$ (0.06) & 1.62$^{*\dagger\dagger}$ (0.09) & 1.88$^{\dagger\dagger}$ (0.09) & 1.85$^{*\dagger\dagger}$ (0.09) & 2.09$^{\dagger\dagger}$ (0.10) & 3.33 (0.05) & 3.70 (0.07) & 3.06 (0.07) & 3.03 (0.08) \\
+7500 & 50\% & clinical & 1.61$^{*\dagger\dagger}$ (0.06) & 1.63$^{*\dagger\dagger}$ (0.06) & 1.63$^{*\dagger\dagger}$ (0.07) & 1.68$^{*\dagger\dagger}$ (0.07) & 2.00$^{\dagger\dagger}$ (0.08) & 3.35 (0.06) & 3.47 (0.05) & 3.01 (0.07) & 3.13 (0.08) \\
 %%%%
 \hline
 %%%%
 \multicolumn{12}{l}{Panel B: Mean RMSE of the index-test sensitivities (17 cut-offs)} \\
-500 & 10\% & weak & 6.74$^{*\dagger\dagger}$ (0.29) & 6.71$^{*\dagger\dagger}$ (0.28) & 6.50$^{*\dagger\dagger}$ (0.29) & 6.53$^{*\dagger\dagger}$ (0.29) & 6.42$^{*\dagger\dagger}$ (0.23) & 7.13$^{\dagger}$ (0.33) & 7.31 (0.34) & 6.28$^{*\dagger\dagger}$ (0.25) & 6.58$^{*\dagger\dagger}$ (0.25) \\
-500 & 10\% & clinical & 7.52$^{\dagger}$ (0.19) & 7.31$^{*\dagger\dagger}$ (0.21) & 7.46$^{\dagger}$ (0.19) & 7.40$^{\dagger}$ (0.20) & 7.40$^{\dagger}$ (0.18) & 7.63$^{\dagger}$ (0.21) & 7.79$^{\dagger}$ (0.21) & 6.85$^{*\dagger\dagger}$ (0.16) & 6.91$^{*\dagger\dagger}$ (0.17) \\
-500 & 50\% & weak & 6.89$^{*\dagger}$ (0.28) & 6.61$^{*\dagger\dagger}$ (0.27) & 6.29$^{*\dagger\dagger}$ (0.37) & 6.44$^{*\dagger\dagger}$ (0.37) & 6.83$^{*\dagger}$ (0.27) & 7.07$^{*\dagger}$ (0.33) & 7.48 (0.36) & 7.32 (0.25) & 7.66 (0.25) \\
-500 & 50\% & clinical & 7.43$^{*\dagger\dagger}$ (0.20) & 7.07$^{*\dagger\dagger}$ (0.17) & 7.16$^{*\dagger\dagger}$ (0.22) & 7.28$^{*\dagger\dagger}$ (0.23) & 7.58$^{*\dagger}$ (0.23) & 7.54$^{*\dagger\dagger}$ (0.24) & 7.83$^{\dagger}$ (0.25) & 7.54$^{*\dagger\dagger}$ (0.25) & 7.93$^{\dagger}$ (0.25) \\
-7500 & 10\% & weak & 3.55$^{*\dagger\dagger}$ (0.15) & 3.38$^{*\dagger\dagger}$ (0.16) & 3.93$^{\dagger}$ (0.18) & 4.22$^{\dagger}$ (0.25) & 3.83$^{\dagger\dagger}$ (0.14) & 5.25 (0.25) & 5.88 (0.26) & 5.34 (0.25) & 5.37 (0.19) \\
-7500 & 10\% & clinical & 3.13$^{*\dagger\dagger}$ (0.13) & 2.97$^{*\dagger\dagger}$ (0.10) & 3.53$^{\dagger}$ (0.14) & 3.63$^{\dagger}$ (0.15) & 3.40$^{\dagger\dagger}$ (0.13) & 4.98 (0.22) & 5.78 (0.21) & 4.60 (0.19) & 5.08 (0.18) \\
-7500 & 50\% & weak & 2.79$^{*\dagger\dagger}$ (0.11) & 2.66$^{*\dagger\dagger}$ (0.10) & 2.88$^{*\dagger\dagger}$ (0.11) & 2.94$^{*\dagger\dagger}$ (0.11) & 3.48$^{\dagger}$ (0.20) & 4.18 (0.16) & 5.37 (0.21) & 4.27 (0.14) & 5.00 (0.19) \\
-7500 & 50\% & clinical & 2.54$^{*\dagger\dagger}$ (0.10) & 2.53$^{*\dagger\dagger}$ (0.09) & 2.70$^{*\dagger\dagger}$ (0.10) & 2.78$^{*\dagger\dagger}$ (0.10) & 3.25$^{\dagger}$ (0.19) & 3.99 (0.16) & 4.72 (0.16) & 4.39 (0.15) & 5.23 (0.18) \\
+500 & 10\% & weak & 6.77$^{*\dagger}$ (0.31) & 6.63$^{*\dagger\dagger}$ (0.32) & 6.46$^{*\dagger\dagger}$ (0.32) & 6.41$^{*\dagger\dagger}$ (0.32) & 6.22$^{*\dagger\dagger}$ (0.24) & 7.36 (0.33) & 7.82 (0.34) & 6.31$^{*\dagger\dagger}$ (0.25) & 6.49$^{*\dagger\dagger}$ (0.22) \\
+500 & 10\% & clinical & 7.18$^{*\dagger\dagger}$ (0.16) & 7.41$^{\dagger}$ (0.11) & 7.50$^{\dagger}$ (0.26) & 7.31$^{*\dagger}$ (0.24) & 7.40$^{\dagger}$ (0.17) & 7.65$^{\dagger}$ (0.20) & 8.07 (0.24) & 6.76$^{*\dagger\dagger}$ (0.19) & 6.94$^{*\dagger\dagger}$ (0.22) \\
+500 & 50\% & weak & 7.26$^{*\dagger}$ (0.33) & 7.02$^{*\dagger\dagger}$ (0.36) & 6.68$^{*\dagger\dagger}$ (0.37) & 6.60$^{*\dagger\dagger}$ (0.37) & 6.78$^{*\dagger\dagger}$ (0.26) & 7.48$^{\dagger}$ (0.24) & 7.71 (0.34) & 7.31$^{*\dagger}$ (0.25) & 7.66 (0.24) \\
+500 & 50\% & clinical & 7.43$^{*\dagger\dagger}$ (0.21) & 7.22$^{*\dagger\dagger}$ (0.23) & 7.44$^{*\dagger\dagger}$ (0.29) & 7.32$^{*\dagger\dagger}$ (0.22) & 7.47$^{*\dagger\dagger}$ (0.21) & 7.75$^{*\dagger}$ (0.16) & 8.04$^{\dagger}$ (0.25) & 7.61$^{*\dagger\dagger}$ (0.24) & 7.80$^{*\dagger}$ (0.23) \\
+7500 & 10\% & weak & 3.62$^{*\dagger\dagger}$ (0.17) & 3.47$^{*\dagger\dagger}$ (0.17) & 3.87$^{*\dagger\dagger}$ (0.21) & 4.30$^{\dagger}$ (0.30) & 3.95$^{\dagger\dagger}$ (0.16) & 5.50 (0.20) & 6.17 (0.20) & 5.45 (0.25) & 5.45 (0.22) \\
+7500 & 10\% & clinical & 3.26$^{*\dagger\dagger}$ (0.14) & 3.04$^{*\dagger\dagger}$ (0.22) & 3.83$^{\dagger}$ (0.17) & 3.79$^{\dagger}$ (0.18) & 3.45$^{*\dagger\dagger}$ (0.13) & 5.19 (0.20) & 6.39 (0.23) & 4.62 (0.18) & 4.95 (0.23) \\
+7500 & 50\% & weak & 2.79$^{*\dagger\dagger}$ (0.12) & 2.57$^{*\dagger\dagger}$ (0.11) & 2.83$^{*\dagger\dagger}$ (0.11) & 2.82$^{*\dagger\dagger}$ (0.11) & 3.45$^{\dagger}$ (0.22) & 4.07 (0.15) & 5.25 (0.20) & 4.31 (0.15) & 4.93 (0.20) \\
+7500 & 50\% & clinical & 2.68$^{*\dagger\dagger}$ (0.10) & 2.65$^{*\dagger\dagger}$ (0.10) & 2.66$^{*\dagger\dagger}$ (0.10) & 2.78$^{*\dagger\dagger}$ (0.11) & 3.20$^{\dagger}$ (0.14) & 3.98 (0.15) & 4.67 (0.14) & 4.38 (0.15) & 5.28 (0.17) \\
 %%%%
 \hline
 %%%%
 \multicolumn{12}{l}{Panel C: Mean RMSE of the prevalences (five estimands)} \\
-500 & 10\% & weak & 2.37$^{*\dagger\dagger}$ (0.23) & 2.37$^{*\dagger\dagger}$ (0.21) & 2.28$^{*\dagger\dagger}$ (0.18) & 2.34$^{*\dagger\dagger}$ (0.20) & 2.20$^{*\dagger\dagger}$ (0.23) & 4.94 (0.05) & 4.86 (0.06) & 2.45$^{*\dagger\dagger}$ (0.08) & 2.42$^{*\dagger\dagger}$ (0.08) \\
-500 & 10\% & clinical & 2.25$^{*\dagger\dagger}$ (0.20) & 2.38$^{*\dagger\dagger}$ (0.24) & 2.12$^{*\dagger\dagger}$ (0.11) & 2.14$^{*\dagger\dagger}$ (0.13) & 2.21$^{*\dagger\dagger}$ (0.25) & 4.84 (0.06) & 4.82 (0.06) & 2.63$^{\dagger}$ (0.17) & 2.45$^{*\dagger\dagger}$ (0.16) \\
-500 & 50\% & weak & 2.52$^{\dagger}$ (0.25) & 2.46$^{\dagger}$ (0.24) & 2.36$^{\dagger\dagger}$ (0.15) & 2.40$^{\dagger}$ (0.19) & 1.90$^{*\dagger\dagger}$ (0.06) & 5.22 (0.05) & 4.97 (0.07) & 3.02 (0.11) & 3.06 (0.12) \\
-500 & 50\% & clinical & 2.54$^{\dagger}$ (0.25) & 2.35$^{*\dagger\dagger}$ (0.25) & 2.27$^{*\dagger\dagger}$ (0.16) & 2.24$^{*\dagger\dagger}$ (0.15) & 1.96$^{*\dagger\dagger}$ (0.06) & 5.20 (0.06) & 4.90 (0.07) & 2.70$^{\dagger}$ (0.09) & 2.65$^{\dagger}$ (0.07) \\
-7500 & 10\% & weak & 2.67$^{\dagger}$ (0.18) & 2.66$^{\dagger}$ (0.19) & 2.73$^{\dagger}$ (0.17) & 2.73$^{\dagger}$ (0.18) & 2.10$^{*\dagger\dagger}$ (0.15) & 5.29 (0.06) & 4.81 (0.08) & 4.01 (0.11) & 3.29 (0.11) \\
-7500 & 10\% & clinical & 2.10$^{*\dagger\dagger}$ (0.16) & 1.99$^{*\dagger\dagger}$ (0.15) & 2.17$^{*\dagger\dagger}$ (0.13) & 2.23$^{*\dagger\dagger}$ (0.12) & 2.79$^{\dagger}$ (0.23) & 5.25 (0.07) & 4.73 (0.08) & 3.91 (0.10) & 3.27 (0.11) \\
-7500 & 50\% & weak & 1.97$^{*\dagger\dagger}$ (0.15) & 2.01$^{*\dagger\dagger}$ (0.16) & 2.41$^{*\dagger\dagger}$ (0.17) & 2.50$^{\dagger}$ (0.18) & 2.51$^{\dagger}$ (0.21) & 5.52 (0.06) & 4.62 (0.06) & 4.29 (0.10) & 3.83 (0.12) \\
-7500 & 50\% & clinical & 1.75$^{*\dagger\dagger}$ (0.14) & 1.80$^{*\dagger\dagger}$ (0.14) & 1.97$^{*\dagger\dagger}$ (0.14) & 1.96$^{*\dagger\dagger}$ (0.15) & 2.45$^{\dagger}$ (0.24) & 5.67 (0.05) & 4.79 (0.07) & 4.05 (0.10) & 3.70 (0.12) \\
+500 & 10\% & weak & 2.38$^{\dagger}$ (0.25) & 2.48$^{\dagger}$ (0.24) & 2.43$^{\dagger}$ (0.23) & 2.51$^{\dagger}$ (0.24) & 1.77$^{*\dagger\dagger}$ (0.08) & 4.90 (0.05) & 4.84 (0.06) & 2.40$^{\dagger}$ (0.11) & 2.50$^{\dagger}$ (0.12) \\
+500 & 10\% & clinical & 2.38$^{*\dagger\dagger}$ (0.23) & 2.33$^{*\dagger\dagger}$ (0.20) & 2.22$^{*\dagger\dagger}$ (0.16) & 2.21$^{*\dagger\dagger}$ (0.16) & 2.21$^{*\dagger\dagger}$ (0.25) & 4.82 (0.06) & 4.76 (0.06) & 2.51$^{*\dagger\dagger}$ (0.11) & 2.55$^{*\dagger\dagger}$ (0.23) \\
+500 & 50\% & weak & 2.22$^{*\dagger\dagger}$ (0.13) & 2.09$^{*\dagger\dagger}$ (0.08) & 2.18$^{*\dagger\dagger}$ (0.08) & 2.26$^{\dagger\dagger}$ (0.07) & 1.97$^{*\dagger\dagger}$ (0.09) & 5.16 (0.04) & 4.89 (0.06) & 2.98 (0.09) & 2.98 (0.10) \\
+500 & 50\% & clinical & 2.31$^{\dagger\dagger}$ (0.17) & 1.98$^{*\dagger\dagger}$ (0.10) & 2.31$^{\dagger\dagger}$ (0.10) & 2.05$^{*\dagger\dagger}$ (0.09) & 1.88$^{*\dagger\dagger}$ (0.09) & 5.07 (0.05) & 4.83 (0.07) & 2.67$^{\dagger}$ (0.09) & 2.66$^{\dagger}$ (0.07) \\
+7500 & 10\% & weak & 2.86$^{\dagger}$ (0.21) & 2.79$^{\dagger}$ (0.21) & 2.87$^{\dagger}$ (0.20) & 2.67$^{*\dagger\dagger}$ (0.21) & 2.20$^{*\dagger\dagger}$ (0.16) & 5.32 (0.07) & 4.84 (0.07) & 3.97 (0.10) & 3.26 (0.14) \\
+7500 & 10\% & clinical & 2.18$^{*\dagger\dagger}$ (0.18) & 1.89$^{*\dagger\dagger}$ (0.17) & 2.19$^{*\dagger\dagger}$ (0.13) & 2.24$^{*\dagger\dagger}$ (0.12) & 2.75$^{\dagger}$ (0.21) & 5.20 (0.07) & 4.75 (0.09) & 3.93 (0.11) & 3.39 (0.13) \\
+7500 & 50\% & weak & 1.84$^{*\dagger\dagger}$ (0.13) & 1.94$^{*\dagger\dagger}$ (0.18) & 2.46$^{\dagger}$ (0.22) & 2.39$^{\dagger}$ (0.21) & 2.48$^{\dagger}$ (0.23) & 5.55 (0.06) & 4.57 (0.06) & 4.26 (0.11) & 3.70 (0.13) \\
+7500 & 50\% & clinical & 1.81$^{*\dagger\dagger}$ (0.14) & 1.89$^{*\dagger\dagger}$ (0.15) & 1.87$^{*\dagger\dagger}$ (0.17) & 1.91$^{*\dagger\dagger}$ (0.17) & 2.47$^{\dagger}$ (0.21) & 5.69 (0.06) & 4.68 (0.06) & 4.04 (0.10) & 3.66 (0.13) \\

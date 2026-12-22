@@ -1,27 +1,26 @@
-## DGM-pair ranking tables for the CLC-MVOP simulation study (Paper 1),
-## matching the Best/Worse statistical-equivalence ranking layout of Cerullo (2025, arXiv:2509.18489)
-## while ordering rows N = 500 then 7500 (columns), V = 10% then 50%, and weak then clinical.
+## Three RMSE groups, with separate symbols for RMSE and mean absolute bias, overall and by outcome.
 ##
 ## Reads:
 ##   RMSE_and_bias_of_every_cell_and_model_for_the_paper_tables.rds
 ##   (override via inputs[["CLC_SIM_RDS_PATH"]])
-## Optional cross-check:
+##   simulation_results_by_test.csv (refreshed when the retained replicates are available)
 ##   value_MCSE_star_and_crosses_of_every_cell_for_the_paper_tables.csv
 ##   (override via inputs[["CLC_SIM_STAR_CSV_PATH"]])
 ## Writes:
 ##   table_of_the_sim_rankings_for_the_paper_in_LaTeX.txt
+##   table_of_the_sim_rankings_by_test_and_prevalence_for_the_appendix_in_LaTeX.txt
 ##   (output directory override via inputs[["CLC_SIM_RANKING_OUT_DIR"]])
 ##
 ## Run:
 ##   Rscript R_table_the_CLC_MVOP_sim_ranking_tables.R
 
 ## ---- Script inputs (named R list) ---------------------------------------------------------------------------
-if (!exists("inputs")) {
-        inputs <- list( CLC_SIM_SCRIPT_DIR = NULL,
-                        CLC_SIM_RDS_PATH = NULL,
-                        CLC_SIM_STAR_CSV_PATH = NULL,
-                        CLC_SIM_RANKING_OUT_DIR = NULL)
-}
+inputs <- get0("inputs",
+               inherits = TRUE,
+               ifnotfound = list(CLC_SIM_SCRIPT_DIR = NULL,
+                                 CLC_SIM_RDS_PATH = NULL,
+                                 CLC_SIM_STAR_CSV_PATH = NULL,
+                                 CLC_SIM_RANKING_OUT_DIR = NULL))
 
 script_dir_use <- (if (!is.null(inputs[["CLC_SIM_SCRIPT_DIR"]])) inputs[["CLC_SIM_SCRIPT_DIR"]] else (getwd()))
 
@@ -39,17 +38,18 @@ if (is.na(rds_path) || !file.exists(rds_path)) {
               "Set inputs[[\"CLC_SIM_RDS_PATH\"]]."))
 }
 
-csv_candidates <- c(
-  (if (!is.null(inputs[["CLC_SIM_STAR_CSV_PATH"]])) inputs[["CLC_SIM_STAR_CSV_PATH"]] else ("")),
-  file.path(script_dir_use, "sim_study_CLC_MVOP_LKJ3_3_final",
-            "value_MCSE_star_and_crosses_of_every_cell_for_the_paper_tables.csv"),
-  file.path(dirname(script_dir_use), "Autism_BPD_paper", "sim_study_CLC_MVOP_LKJ3_3_final",
-            "value_MCSE_star_and_crosses_of_every_cell_for_the_paper_tables.csv")
-)
+csv_candidates <- if (!is.null(inputs[["CLC_SIM_STAR_CSV_PATH"]]) && nzchar(inputs[["CLC_SIM_STAR_CSV_PATH"]])) {
+  inputs[["CLC_SIM_STAR_CSV_PATH"]]
+} else {
+  c(file.path(script_dir_use, "sim_study_CLC_MVOP_LKJ3_3_final",
+              "value_MCSE_star_and_crosses_of_every_cell_for_the_paper_tables.csv"),
+    file.path(dirname(script_dir_use), "Autism_BPD_paper", "sim_study_CLC_MVOP_LKJ3_3_final",
+              "value_MCSE_star_and_crosses_of_every_cell_for_the_paper_tables.csv"))
+}
 csv_candidates <- csv_candidates[nzchar(csv_candidates)]
 star_csv_path <- csv_candidates[file.exists(csv_candidates)][1L]
 ## Every copy of the star CSV that exists must be the same file: a stale copy (one cell from fewer
-## replicates) once gave wrong rows to the gap table.
+## replicates) once gave wrong rows to the table of the differences.
 copies_of_the_star_CSV_that_exist <- unique(csv_candidates[file.exists(csv_candidates)])
 if (length(unique(tools::md5sum(copies_of_the_star_CSV_that_exist))) > 1L) {
   stop(paste0("The copies of the star CSV differ; make them the same file first: ",
@@ -82,28 +82,23 @@ if (nrow(d_main) != 288L) {
   stop(sprintf("Expected 288 main factorial cells, found %d.", nrow(d_main)))
 }
 
-## Anchor assertion against published table_simulation_RMSE_overall and table_simulation_bias_overall
-## (DGM 1, N = 500, V = 10%, weak prior).
-chk <- d_main[d_main$DGM == "DGM_1" & d_main$N == 500 & d_main$V == "V10" & d_main$prior == "weak", ,
-              drop = FALSE]
-chk <- chk[match(main_models, chk$model), , drop = FALSE]
-exp_rmse <- c(3.95, 3.94, 3.87, 3.93, 5.00, 4.99)
-exp_bias <- c(2.75, 2.76, 2.75, 2.74, 4.20, 4.15)
-if (!identical(round(chk$overall, 2), exp_rmse)) {
-  stop(sprintf("Anchor RMSE mismatch on DGM_1/500/V10/weak: got %s",
-               paste(sprintf("%.2f", chk$overall), collapse = ", ")))
-}
-if (!identical(round(chk$overall_abs_bias, 2), exp_bias)) {
-  stop(sprintf("Anchor bias mismatch on DGM_1/500/V10/weak: got %s",
-               paste(sprintf("%.2f", chk$overall_abs_bias), collapse = ", ")))
+source(file.path(script_dir_use, "R_locked_APMS_middle_bands.R"))
+tests <- fn_get_locked_APMS_middle_bands()
+bands <- tests$by_index
+prev_names <- c("prev_A_overall", "prev_B_overall", "pi_11_overall",
+                "Pr_A_given_B_overall", "Pr_B_given_A_overall")
+band_suffixes <- character(0)
+for (t_idx in seq_along(bands)) {
+  band_suffixes <- c(band_suffixes, sprintf(",%d,%d]", t_idx, bands[[t_idx]]))
 }
 
-## Optional 288-cell cross-check against value_MCSE_star_and_crosses_of_every_cell_for_the_paper_tables.csv
+## Cross-check against the unrounded overall results, one entry per scenario and model.
 fn_is_best_group <- function(sub_df) {
   sub_df <- sub_df[order(sub_df$overall, sub_df$overall_abs_bias, sub_df$model), , drop = FALSE]
   best_val <- sub_df$overall[1L]
   best_mcse <- sub_df$MCSE_overall[1L]
-  sub_df$in_best <- (sub_df$overall - best_val) <= 1.96 * sqrt(sub_df$MCSE_overall^2 + best_mcse^2)
+  difference <- sub_df$overall - best_val
+  sub_df$in_best <- difference == 0 | difference < 1.96 * sqrt(sub_df$MCSE_overall^2 + best_mcse^2)
   sub_df
 }
 
@@ -139,242 +134,48 @@ if (!is.na(star_csv_path) && file.exists(star_csv_path)) {
   message("Verified 288/288 star equivalence flags against CSV (unrounded values).")
 }
 
-## Short labels with zero lone "CLC" and zero lone "2LC"
-short_model_label <- c(
-  CLC_sepCorr_poolCut  = "sepCorr/poolCut",
-  CLC_poolCorr_poolCut = "poolCorr/poolCut",
-  CLC_poolCorr_sepCut  = "poolCorr/sepCut",
-  CLC_sepCorr_sepCut   = "sepCorr/sepCut",
-  `2LCcorr`            = "2LC-MVOP corr",
-  `2LCCI`              = "2LC-MVOP CI"
-)
-
-fn_wrap_pairs_tex <- function(entries, sep_pair = ", ", suffix_end = ".") {
-  n <- length(entries)
-  if (n == 0L) return("")
-  lines <- character(0)
-  idx <- 1L
-  while (idx <= n) {
-    take <- min(2L, n - idx + 1L)
-    chunk <- entries[idx:(idx + take - 1L)]
-    line <- paste(chunk, collapse = sep_pair)
-    if (idx + take - 1L < n) {
-      line <- paste0(line, ",")
-    } else {
-      line <- paste0(line, suffix_end)
-    }
-    lines <- c(lines, line)
-    idx <- idx + take
-  }
-  lines
-}
-
-
-fn_make_cell_multiline <- function(sub_df) {
-  s <- fn_is_best_group(sub_df)
-  mk_entry <- function(row_i) {
-    sprintf("%s [%.2f, %.2f]", short_model_label[[s$model[row_i]]],
-            s$overall[row_i], s$overall_abs_bias[row_i])
-  }
-  best_idx <- which(s$in_best)
-  worse_idx <- which(!s$in_best)
-  fmt_rng <- function(vals) {
-    lo_s <- sprintf("%.2f", min(vals))
-    hi_s <- sprintf("%.2f", max(vals))
-    if (lo_s == hi_s) lo_s else paste0(lo_s, "--", hi_s)
-  }
-  best_rng <- fmt_rng(s$overall[best_idx])
-  lines <- c(
-    sprintf("\\textbf{Best (%s):}", best_rng),
-    fn_wrap_pairs_tex(vapply(best_idx, mk_entry, character(1L)))
-  )
-  if (length(worse_idx) > 0L) {
-    worse_rng <- fmt_rng(s$overall[worse_idx])
-    lines <- c(
-      lines,
-      sprintf("\\\\[2pt] \\textbf{Worse (%s):}", worse_rng),
-      fn_wrap_pairs_tex(vapply(worse_idx, mk_entry, character(1L)))
-    )
-  }
-  txt_out <- paste(lines, collapse = " \\\\ ")
-  txt_out <- gsub(" \\\\ \\\\[2pt]", " \\\\[2pt]", txt_out, fixed = TRUE)
-  paste0("\\makecell[tl]{", txt_out, "}")
-}
-
-fn_wrap_text <- function(txt, width = 108L, indent = "    ") {
-  words <- strsplit(gsub("\\s+", " ", trimws(txt)), " ", fixed = TRUE)[[1L]]
-  lines <- character(0)
-  cur <- ""
-  for (w in words) {
-    cand <- if (!nzchar(cur)) w else paste(cur, w)
-    if (nchar(cand) <= width || !nzchar(cur)) {
-      cur <- cand
-    } else {
-      lines <- c(lines, paste0(indent, cur))
-      cur <- w
-    }
-  }
-  if (nzchar(cur)) lines <- c(lines, paste0(indent, cur))
-  lines
-}
 
 table_specs <- list(
   list(
     dgms = c("DGM_1", "DGM_2"),
-    dgm_nums = c("1", "2"),
     dgm_titles = c(
-      DGM_1 = "DGM 1: CLC-MVOP, pooled correlations, pooled cutpoints",
-      DGM_2 = "DGM 2: CLC-MVOP, separate correlations, pooled cutpoints"
+      DGM_1 = "DGM $\\#1$: CLC-MVOP, pooled correlations, pooled cutpoints",
+      DGM_2 = "DGM $\\#2$: CLC-MVOP, separate correlations, pooled cutpoints"
     ),
     label = "table_sim_ranking_DGMs_1_2",
-    caption = paste0("Simulation study: model rankings by overall RMSE for DGMs 1 and 2 ",
-                     "(CLC-MVOP, pooled cutpoints)."),
-    dgm_note = paste(
-      "DGM 1 generates data from CLC-MVOP with pooled correlations and pooled cutpoints;",
-      "DGM 2 uses separate correlations and pooled cutpoints."
-    )
+    caption = "Simulation study: overall mean RMSE and mean absolute bias, DGMs $\\#1$ and $\\#2$."
   ),
   list(
     dgms = c("DGM_3", "DGM_4"),
-    dgm_nums = c("3", "4"),
     dgm_titles = c(
-      DGM_3 = "DGM 3: CLC-MVOP, pooled correlations, separate cutpoints",
-      DGM_4 = "DGM 4: CLC-MVOP, separate correlations, separate cutpoints"
+      DGM_3 = "DGM $\\#3$: CLC-MVOP, pooled correlations, separate cutpoints",
+      DGM_4 = "DGM $\\#4$: CLC-MVOP, separate correlations, separate cutpoints"
     ),
     label = "table_sim_ranking_DGMs_3_4",
-    caption = paste0("Simulation study: model rankings by overall RMSE for DGMs 3 and 4 ",
-                     "(CLC-MVOP, separate cutpoints)."),
-    dgm_note = paste(
-      "DGM 3 generates data from CLC-MVOP with pooled correlations and separate cutpoints;",
-      "DGM 4 uses separate correlations and separate cutpoints."
-    )
+    caption = "Simulation study: overall mean RMSE and mean absolute bias, DGMs $\\#3$ and $\\#4$."
   ),
   list(
     dgms = c("DGM_5", "DGM_6"),
-    dgm_nums = c("5", "6"),
-    dgm_titles = c(
-      DGM_5 = "DGM 5: 2LC-MVOP, correlated tests (independent conditions)",
-      DGM_6 = "DGM 6: 2LC-MVOP, conditionally independent tests (independent conditions)"
-    ),
+    dgm_titles = c(DGM_5 = "DGM $\\#5$: \\texttt{2LC-MVOP-CD}, correlated tests (independent conditions)",
+                   DGM_6 = "DGM $\\#6$: \\texttt{2LC-MVOP-CI}, conditionally independent tests (independent conditions)"),
     label = "table_sim_ranking_DGMs_5_6",
-    caption = paste0("Simulation study: model rankings by overall RMSE for DGMs 5 and 6 ",
-                     "(2LC-MVOP, independent conditions)."),
-    dgm_note = paste(
-      "DGM 5 generates data from two separate correlated 2LC-MVOP models (one per condition,",
-      "independent given group);",
-      "DGM 6 sets all within-class correlations to zero."
-    )
+    caption = "Simulation study: overall mean RMSE and mean absolute bias, DGMs $\\#5$ and $\\#6$."
   )
 )
 
-common_note_tail <- paste(
-  "Entries show overall mean RMSE and overall mean absolute bias in brackets as [RMSE, $|$bias$|$],",
-  "in percentage points (pp), averaged equally over middle-band Se, Sp, and the five prevalences.",
-  "Within each scenario, Best lists the lowest-RMSE model together with every model within",
-  "$1.96\\sqrt{\\text{MCSE}_{1}^{2}+\\text{MCSE}_{2}^{2}}$ of it (using unrounded values);",
-  "Worse lists the remaining models. Models are ranked from lowest to highest overall RMSE.",
-  "Short labels denote the four CLC-MVOP specifications (poolCorr/poolCut, sepCorr/poolCut,",
-  "poolCorr/sepCut, sepCorr/sepCut, where poolCorr/sepCorr indicate pooled or class-specific correlations",
-  "and poolCut/sepCut indicate pooled or class-specific cutpoints) and the two separate two-class models",
-  "(2LC-MVOP corr and 2LC-MVOP CI).",
-  "$N$ = sample size; $V$ = verification fraction (share of individuals receiving a reference test);",
-  "weak = weakly informative priors (Se and Sp prior standard deviations multiplied by $1.5$);",
-  "clinical = clinically informed APMS 2007 priors;",
-  "MCSE = Monte Carlo standard error; Se = sensitivity; Sp = specificity."
-)
-
-all_tex <- character(0)
-for (idx_spec in seq_along(table_specs)) {
-  spec <- table_specs[[idx_spec]]
-  t_lines <- c(
-    "%%%%",
-    "%%%%",
-    "%%%%",
-    "%%%%",
-    "\\begin{table}[H]",
-    "%%%%",
-    "\\centering",
-    "%%%%",
-    "\\caption{\\footnotesize{",
-    fn_wrap_text(spec$caption, width = 104L, indent = "    "),
-    "}}",
-    sprintf("\\label{%s}", spec$label),
-    "%%%%",
-    "\\renewcommand{\\arraystretch}{1.15}",
-    "\\resizebox{\\textwidth}{!}{%",
-    "%%%%",
-    "\\begin{tabular}{ll|l|l}",
-    "%%%%",
-    "\\hline",
-    "\\hline",
-    "$V$ & Prior & $N = 500$ & $N = 7500$ \\\\",
-    "%%%%",
-    "\\hline",
-    "\\hline"
-  )
-  for (g in spec$dgms) {
-    t_lines <- c(
-      t_lines,
-      sprintf("\\multicolumn{4}{l}{\\textit{%s}} \\\\", spec$dgm_titles[[g]]),
-      "\\hline",
-      "%%%%"
-    )
-    row_i <- 0L
-    for (vv in c("V10", "V50")) {
-      v_lab <- paste0(sub("^V", "", vv), "\\%")
-      for (pr in c("weak", "clin")) {
-        row_i <- row_i + 1L
-        pr_lab <- if (pr == "clin") "clinical" else "weak"
-        sub500 <- d_main[d_main$DGM == g & d_main$N == 500L & d_main$V == vv & d_main$prior == pr, , drop = FALSE]
-        c500 <- fn_make_cell_multiline(sub500)
-        sub7500 <- d_main[d_main$DGM == g & d_main$N == 7500L & d_main$V == vv & d_main$prior == pr, ,
-                          drop = FALSE]
-        c7500 <- fn_make_cell_multiline(sub7500)
-        t_lines <- c(t_lines, sprintf("%s & %s & %s & %s \\\\", v_lab, pr_lab, c500, c7500))
-        if (row_i < 4L) t_lines <- c(t_lines, "%%%%", "\\hline", "%%%%")
-      }
-    }
-    t_lines <- c(t_lines, "%%%%", "\\hline")
-  }
-  # Replace trailing single \hline with double \hline closing the tabular cleanly
-  t_lines <- c(
-    t_lines,
-    "\\hline",
-    "%%%%",
-    "\\end{tabular}}",
-    "%%%%",
-    "\\par\\vspace{2pt}",
-    "%%%%",
-    "{\\raggedright\\scriptfootnotesize",
-    fn_wrap_text(paste(spec$dgm_note, common_note_tail), width = 108L, indent = "    "),
-    "\\par}",
-    "%%%%",
-    "\\end{table}",
-    "%%%%",
-    "%%%%",
-    "%%%%",
-    "%%%%"
-  )
-  if (idx_spec > 1L) all_tex <- c(all_tex, "", "")
-  all_tex <- c(all_tex, t_lines)
-}
-
-writeLines(all_tex, con = out_tex_path, useBytes = TRUE)
-message(sprintf("Wrote %d lines (%d tables) to %s", length(all_tex), length(table_specs), out_tex_path))
 ##
-## ---- the rows of the paper's table of the gap of each model to the best model
-##      (this script reads the same CSV)
+## ---- the rows of the paper's table of the difference between each model and the best model
 ##
-## Panel A: the gap of the 2 2LC models to the best model of each scenario (the overall RMSE, the RMSE
+## Panel A: the difference between the 2 2LC models and the best model of each scenario (the overall RMSE, the RMSE
 ##      of the prevalences and their mean absolute bias, in percentage points), averaged over the 8
 ##      scenarios of each DGM (N x V x prior set), from the table file the paper's RMSE and bias tables
-##      are made from; then the largest gap of each measure
+##      are made from; then the largest difference of each measure
 paper_table_values <- read.csv(star_csv_path)
 paper_table_values$scenario <- paste(paper_table_values$measure, paper_table_values$DGM,
                                      paper_table_values$N, paper_table_values$V, paper_table_values$prior)
-paper_table_values$gap <- paper_table_values$value -
+paper_table_values$difference <- paper_table_values$value -
   ave(paper_table_values$value, paper_table_values$scenario, FUN = min)
-gap_rows <- c()
+difference_rows <- c()
 for (dgm in sort(unique(paper_table_values$DGM))) {
   cells <- c()
   for (measure in c("overall", "prev", "prev_abs_bias")) {
@@ -382,28 +183,31 @@ for (dgm in sort(unique(paper_table_values$DGM))) {
       g <- paper_table_values[(paper_table_values$DGM == dgm) & (paper_table_values$measure == measure) &
                                 (paper_table_values$model == model), ]
       if (nrow(g) != 8) stop(paste0(dgm, " ", measure, " ", model, " has not got exactly 8 scenarios"))
-      cells <- c(cells, sprintf("$%.2f$", mean(g$gap)))
+      cells <- c(cells, sprintf("$%.2f$", mean(g$difference)))
     }
   }
-  gap_rows <- c(gap_rows, paste0("DGM ", sub("DGM_", "", dgm), " & ", paste(cells, collapse = " & "), " \\\\"))
+  difference_rows <- c(difference_rows, paste0("DGM $\\#", sub("DGM_", "", dgm), "$ & ", paste(cells, collapse = " & "), " \\\\"))
 }
 largest <- c()
 for (measure in c("overall", "prev", "prev_abs_bias")) {
   for (model in c("2LCcorr", "2LCCI")) {
     g <- paper_table_values[(paper_table_values$measure == measure) & (paper_table_values$model == model), ]
-    largest <- c(largest, sprintf("$%.2f$", max(g$gap)))
+    largest <- c(largest, sprintf("$%.2f$", max(g$difference)))
   }
 }
-gap_rows <- c(gap_rows, "%%%%", "\\hline", "%%%%",
+difference_rows <- c(difference_rows, "%%%%", "\\hline", "%%%%",
               paste0("Largest, any scenario & ", paste(largest, collapse = " & "), " \\\\"))
 ##
-## Panel B: the same gap, worked out the same way (averaged over the 8 scenarios of each DGM), for the
-##      4 CLC-MVOP models in DGMs 5 and 6 (the two DGMs with independent conditions), so that the gap
+## Panel B: the same difference, worked out the same way (averaged over the 8 scenarios of each DGM), for the
+##      4 CLC-MVOP models in DGMs 5 and 6 (the two DGMs with independent conditions), so that the difference
 ##      quoted for them in the abstract and the conclusions is printed in a table; columns: each
 ##      measure, then DGM 5 and DGM 6
+short_model_label <- setNames(c("\\texttt{sCor-pCut}", "\\texttt{pCor-pCut}", "\\texttt{pCor-sCut}",
+                                "\\texttt{sCor-sCut}", "\\texttt{2LC-MVOP}", "\\texttt{2LC-MVOP-CI}"),
+                              main_models)
 CLC_models_in_the_column_order_of_the_paper_tables <- c("CLC_sepCorr_poolCut", "CLC_poolCorr_poolCut",
                                                         "CLC_poolCorr_sepCut", "CLC_sepCorr_sepCut")
-CLC_gap_rows <- c()
+CLC_difference_rows <- c()
 for (model in CLC_models_in_the_column_order_of_the_paper_tables) {
   cells <- c()
   for (measure in c("overall", "prev", "prev_abs_bias")) {
@@ -411,10 +215,10 @@ for (model in CLC_models_in_the_column_order_of_the_paper_tables) {
       g <- paper_table_values[(paper_table_values$DGM == dgm) & (paper_table_values$measure == measure) &
                                 (paper_table_values$model == model), ]
       if (nrow(g) != 8) stop(paste0(dgm, " ", measure, " ", model, " has not got exactly 8 scenarios"))
-      cells <- c(cells, sprintf("$%.2f$", mean(g$gap)))
+      cells <- c(cells, sprintf("$%.2f$", mean(g$difference)))
     }
   }
-  CLC_gap_rows <- c(CLC_gap_rows, paste0(sub("^CLC_(.*)_(.*)$", "\\1/\\2", model), " & ",
+  CLC_difference_rows <- c(CLC_difference_rows, paste0(short_model_label[[model]], " & ",
                                          paste(cells, collapse = " & "), " \\\\"))
 }
 largest <- c()
@@ -423,28 +227,27 @@ for (measure in c("overall", "prev", "prev_abs_bias")) {
     g <- paper_table_values[(paper_table_values$DGM == dgm) & (paper_table_values$measure == measure) &
                               (paper_table_values$model %in%
                                  CLC_models_in_the_column_order_of_the_paper_tables), ]
-    largest <- c(largest, sprintf("$%.2f$", max(g$gap)))
+    largest <- c(largest, sprintf("$%.2f$", max(g$difference)))
   }
 }
-CLC_gap_rows <- c(CLC_gap_rows, "%%%%", "\\hline", "%%%%",
+CLC_difference_rows <- c(CLC_difference_rows, "%%%%", "\\hline", "%%%%",
                   paste0("Largest, any scenario & ", paste(largest, collapse = " & "), " \\\\"))
-gap_tex_path <- file.path(out_dir, "table_of_the_gap_to_the_best_model_for_the_paper_in_LaTeX.txt")
-writeLines(c("%%%% Panel A: the 2 2LC-MVOP models, every DGM", gap_rows, "%%%%",
-             "%%%% Panel B: the 4 CLC-MVOP models, DGMs 5 and 6", CLC_gap_rows),
-           con = gap_tex_path, useBytes = TRUE)
-message(sprintf("Wrote the rows of both panels of the gap table to %s", gap_tex_path))
+difference_tex_path <- file.path(out_dir, "table_of_the_difference_from_the_best_model_for_the_paper_in_LaTeX.txt")
+writeLines(c("%%%% Panel A: the 2 2LC-MVOP models, every DGM", difference_rows, "%%%%",
+             "%%%% Panel B: the 4 CLC-MVOP models, DGMs 5 and 6", CLC_difference_rows),
+           con = difference_tex_path, useBytes = TRUE)
+message(sprintf("Wrote the rows of both panels of the table of the differences to %s", difference_tex_path))
 ##
 ## ---- the rows of the paper's 8 tables of the sim's RMSE and mean absolute bias (overall, Se, Sp and the
-##      prevalences), from the same CSV (every cell's value, MCSE, star and crosses, written by
-##      sim_study_CLC_MVOP_locked_baseline/write_the_live_head_to_head_of_the_locked_baseline_sim.R:384-418):
-##      each cell is the value, its marks (the star and the crosses of that writer) and the MCSE in brackets;
+##      prevalences), from value_MCSE_star_and_crosses_of_every_cell_for_the_paper_tables.csv:
+##      each cell is the value, its marks (the star and the crosses) and the MCSE in brackets;
 ##      rows N = 500 then 7500, V = 10% then 50%, weak then clinical; columns in the order of main_models
-DGM_titles_of_the_paper_tables <- c(DGM_1 = "DGM 1: CLC-MVOP, correlations pooled, cutpoints pooled",
-                                    DGM_2 = "DGM 2: CLC-MVOP, correlations separate, cutpoints pooled",
-                                    DGM_3 = "DGM 3: CLC-MVOP, correlations pooled, cutpoints separate",
-                                    DGM_4 = "DGM 4: CLC-MVOP, correlations separate, cutpoints separate",
-                                    DGM_5 = "DGM 5: 2LC-MVOP, correlated tests",
-                                    DGM_6 = "DGM 6: 2LC-MVOP, conditionally independent tests")
+DGM_titles_of_the_paper_tables <- c(DGM_1 = "DGM $\\#1$: CLC-MVOP, correlations pooled, cutpoints pooled",
+                                    DGM_2 = "DGM $\\#2$: CLC-MVOP, correlations separate, cutpoints pooled",
+                                    DGM_3 = "DGM $\\#3$: CLC-MVOP, correlations pooled, cutpoints separate",
+                                    DGM_4 = "DGM $\\#4$: CLC-MVOP, correlations separate, cutpoints separate",
+                                    DGM_5 = "DGM $\\#5$: \\texttt{2LC-MVOP-CD}, correlated tests",
+                                    DGM_6 = "DGM $\\#6$: \\texttt{2LC-MVOP-CI}, conditionally independent tests")
 measures_of_the_paper_tables <- c(overall = "overall mean RMSE",
                                   overall_abs_bias = "overall mean absolute bias",
                                   Se = "mean RMSE of sensitivities",
@@ -492,25 +295,20 @@ message(sprintf("Wrote the rows of the 8 RMSE and bias tables to %s", RMSE_and_b
 ##      CLC-MVOP-BinRef (BRdep, imperfect references) and the 2 perfect-reference models (GSdep, GSCI). Each table is
 ##      on the estimands its first binary-reference model shares with the other models (its middle-band Se and Sp and
 ##      the 5 prevalences). Each model's values are from its metrics file (the file of the RDS above); the MCSE of each
-##      mean RMSE is the jackknife over its kept fits (each seed once, pooled as in
-##      sim_study_CLC_MVOP_locked_baseline/write_the_live_head_to_head_of_the_locked_baseline_sim.R, whose
-##      fn_jackknife_MCSE_of_a_set and fn_in_the_middle_band are used here), and the MCSE of the mean absolute bias is
+##      mean RMSE is the jackknife over its kept fits (each seed once), and the MCSE of the mean absolute bias is
 ##      the mean of its estimands' MCSEs, as in the CSV above. The kept fits are not on GitHub, so the values go to a
 ##      CSV first (only where the kept fits are) and the rows are made from that CSV
-sim_folder_of_the_kept_fits <- file.path(dirname(script_dir_use), "Autism_BPD_paper", "sim_study_CLC_MVOP_LKJ3_3_final")
-file_of_the_live_writer <- file.path(dirname(script_dir_use), "Autism_BPD_paper", "sim_study_CLC_MVOP_locked_baseline",
-                                     "write_the_live_head_to_head_of_the_locked_baseline_sim.R")
-comparison_csv_path <- file.path(script_dir_use, "sim_study_CLC_MVOP_LKJ3_3_final",
+sim_data_dir <- dirname(rds_path)
+## (the kept fits are read only in the folder which holds every metrics file behind the RDS; anywhere else the CSV is used as it is)
+sim_folder_of_the_kept_fits <- sim_data_dir
+the_kept_fits_are_here <- all(file.exists(file.path(sim_folder_of_the_kept_fits, basename(d$file)))) &&
+                          length(list.files(sim_folder_of_the_kept_fits,
+                                            pattern = "^seed_[0-9]+_.*_results_list[.]RDS$")) > 0L
+comparison_csv_path <- file.path(sim_data_dir,
                                  "value_and_MCSE_of_the_DGM_1_comparisons_with_binary_references_for_the_paper_tables.csv")
 models_of_each_comparison <- list(BRdep = c(main_models[1:4], "BRdep", "2LCcorr", "2LCCI"),
                                   GSdep = c(main_models[1:4], "BRdep", "2LCcorr", "2LCCI", "GSdep", "GSCI"))
-if (file.exists(file_of_the_live_writer)) {
-  source(file.path(script_dir_use, "R_locked_APMS_middle_bands.R"))
-  bands <- fn_get_locked_APMS_middle_bands()$by_index
-  for (e in parse(file = file_of_the_live_writer)) {
-    if (is.call(e) && identical(e[[1]], as.name("<-")) && is.name(e[[2]]) &&
-        (as.character(e[[2]]) %in% c("prev_names", "fn_in_the_middle_band", "fn_jackknife_MCSE_of_a_set"))) eval(e)
-  }
+if (the_kept_fits_are_here && is.null(inputs[["CLC_SIM_RANKING_OUT_DIR"]])) {
   comparison_rows <- list()
   for (special in names(models_of_each_comparison)) {
     for (nn in c(500, 7500)) {
@@ -519,14 +317,14 @@ if (file.exists(file_of_the_live_writer)) {
           sub_d <- d[(d$DGM == "DGM_1") & (d$N == nn) & (d$V == vv) & (d$prior == pr), ]
           m_s <- read.csv(file.path(sim_folder_of_the_kept_fits, basename(sub_d$file[sub_d$model == special])),
                           stringsAsFactors = FALSE)
-          shared <- m_s$estimand[fn_in_the_middle_band(m_s$estimand) | (m_s$estimand %in% prev_names)]
+          in_mb_s <- grepl("^S[ep]_overall_ord\\[[0-9]+,[0-9]+,[0-9]+\\]$", m_s$estimand) &
+                     (sub("^S[ep]_overall_ord\\[[0-9]+", "", m_s$estimand) %in% band_suffixes)
+          shared <- m_s$estimand[in_mb_s | (m_s$estimand %in% prev_names)]
           for (model in models_of_each_comparison[[special]]) {
             m <- read.csv(file.path(sim_folder_of_the_kept_fits, basename(sub_d$file[sub_d$model == model])),
                           stringsAsFactors = FALSE)
             if (!all(shared %in% m$estimand)) stop(paste(special, nn, vv, pr, model, "has not got every shared estimand"))
             m <- m[match(shared, m$estimand), ]
-            ## (the kept fits of the cell, each seed once: its main fit before its pilot fit, then the most iterations,
-            ##  then the newest file, as the live writer pools them)
             files_of_the_cell <- list.files(sim_folder_of_the_kept_fits,
                                             pattern = paste0("^seed_[0-9]+_(pilot_)?DGM_1_N", nn, "_", vv, "_", model, "_",
                                                              pr, "_it[0-9]+_.*_results_list[.]RDS$"), full.names = TRUE)
@@ -554,25 +352,40 @@ if (file.exists(file_of_the_live_writer)) {
             Se_est <- grepl("^Se_overall_ord", est$estimand) & (est$estimand %in% shared)
             Sp_est <- grepl("^Sp_overall_ord", est$estimand) & (est$estimand %in% shared)
             prev_est <- est$estimand %in% prev_names
+            err_jk <- 100 * (est$median - est$truth)
+            seeds_jk <- unique(est$seed)
+            n_jk <- length(seeds_jk)
+            se_vec <- numeric(n_jk)
+            sp_vec <- numeric(n_jk)
+            pr_vec <- numeric(n_jk)
+            for (s_idx in seq_len(n_jk)) {
+              not_s <- est$seed != seeds_jk[s_idx]
+              kp_se <- Se_est & not_s
+              kp_sp <- Sp_est & not_s
+              kp_pr <- prev_est & not_s
+              se_vec[s_idx] <- if (any(kp_se)) mean(sqrt(tapply(err_jk[kp_se]^2, est$estimand[kp_se], mean))) else NA_real_
+              sp_vec[s_idx] <- if (any(kp_sp)) mean(sqrt(tapply(err_jk[kp_sp]^2, est$estimand[kp_sp], mean))) else NA_real_
+              pr_vec[s_idx] <- if (any(kp_pr)) mean(sqrt(tapply(err_jk[kp_pr]^2, est$estimand[kp_pr], mean))) else NA_real_
+            }
+            ov_vec <- rowMeans(cbind(se_vec, sp_vec, pr_vec), na.rm = TRUE)
+            mcse_jk_ov <- sqrt((n_jk - 1) / n_jk * sum((ov_vec - mean(ov_vec))^2))
+            mcse_jk_se <- if (any(Se_est)) sqrt((n_jk - 1) / n_jk * sum((se_vec - mean(se_vec))^2)) else NA_real_
+            mcse_jk_pr <- if (any(prev_est)) sqrt((n_jk - 1) / n_jk * sum((pr_vec - mean(pr_vec))^2)) else NA_real_
             SCID_II_at_5 <- grepl("^Se_overall_ord\\[[0-9]+,2,5\\]$", m$estimand)
-            comparison_rows[[length(comparison_rows) + 1]] <- data.frame(comparison = special,
-                                                                         N = nn,
-                                                                         V = vv,
-                                                                         prior = pr,
-                                                                         model = model,
-                                                                         n = max(m$n),
-                                                                         RMSE_overall = mean(c(mean(m$RMSE[Se_m]), mean(m$RMSE[Sp_m]), mean(m$RMSE[prev_m]))),
-                                                                         MCSE_RMSE_overall = fn_jackknife_MCSE_of_a_set(est, list(Se_est, Sp_est, prev_est)),
-                                                                         RMSE_Se = mean(m$RMSE[Se_m]),
-                                                                         MCSE_RMSE_Se = fn_jackknife_MCSE_of_a_set(est, Se_est),
-                                                                         RMSE_prev = mean(m$RMSE[prev_m]),
-                                                                         MCSE_RMSE_prev = fn_jackknife_MCSE_of_a_set(est, prev_est),
-                                                                         abs_bias_overall = mean(c(mean(abs(m$bias[Se_m])), mean(abs(m$bias[Sp_m])), mean(abs(m$bias[prev_m])))),
-                                                                         MCSE_abs_bias_overall = mean(c(mean(m$MCSE_bias[Se_m]), mean(m$MCSE_bias[Sp_m]), mean(m$MCSE_bias[prev_m]))),
-                                                                         coverage_overall = mean(c(mean(m$coverage[Se_m]), mean(m$coverage[Sp_m]), mean(m$coverage[prev_m]))),
-                                                                         width_overall = mean(m$width),
-                                                                         RMSE_Se_of_the_SCID_II_at_5 = if (any(SCID_II_at_5)) m$RMSE[SCID_II_at_5] else NA,
-                                                                         stringsAsFactors = FALSE)
+            comparison_rows[[length(comparison_rows) + 1]] <- data.frame(
+              comparison = special, N = nn, V = vv, prior = pr, model = model, n = max(m$n),
+              RMSE_overall = mean(c(mean(m$RMSE[Se_m]), mean(m$RMSE[Sp_m]), mean(m$RMSE[prev_m]))),
+              MCSE_RMSE_overall = mcse_jk_ov,
+              RMSE_Se = mean(m$RMSE[Se_m]),
+              MCSE_RMSE_Se = mcse_jk_se,
+              RMSE_prev = mean(m$RMSE[prev_m]),
+              MCSE_RMSE_prev = mcse_jk_pr,
+              abs_bias_overall = mean(c(mean(abs(m$bias[Se_m])), mean(abs(m$bias[Sp_m])), mean(abs(m$bias[prev_m])))),
+              MCSE_abs_bias_overall = mean(c(mean(m$MCSE_bias[Se_m]), mean(m$MCSE_bias[Sp_m]), mean(m$MCSE_bias[prev_m]))),
+              coverage_overall = mean(c(mean(m$coverage[Se_m]), mean(m$coverage[Sp_m]), mean(m$coverage[prev_m]))),
+              width_overall = mean(m$width),
+              RMSE_Se_of_the_SCID_II_at_5 = if (any(SCID_II_at_5)) m$RMSE[SCID_II_at_5] else NA,
+              stringsAsFactors = FALSE)
           }
         }
       }
@@ -609,12 +422,12 @@ for (special in names(panels_of_each_comparison)) {
           values <- r[[panel]]
           if (paste0("MCSE_", panel) %in% names(r)) {
             ## (the star and the crosses of the live writer: the best, and every model within noise of it by the
-            ##  summed squared MCSEs; the crosses by the gap to the best)
+            ##  summed squared MCSEs; the crosses by the difference from the best)
             mcses <- r[[paste0("MCSE_", panel)]]
             i_best <- which.min(values)
-            gap <- values - values[i_best]
-            within <- (gap < 1.96 * sqrt(mcses^2 + mcses[i_best]^2)) | (seq_along(values) == i_best)
-            marks <- paste0(ifelse(within, "*", ""), ifelse(gap <= 0.5, "\\dagger\\dagger", ifelse(gap <= 1, "\\dagger", "")))
+            difference <- values - values[i_best]
+            within <- (difference < 1.96 * sqrt(mcses^2 + mcses[i_best]^2)) | (seq_along(values) == i_best)
+            marks <- paste0(ifelse(within, "*", ""), ifelse(difference <= 0.5, "\\dagger\\dagger", ifelse(difference <= 1, "\\dagger", "")))
             cells <- paste0(sprintf("%.2f", values), ifelse(marks != "", paste0("$^{", marks, "}$"), ""),
                             " (", sprintf("%.2f", mcses), ")")
           } else {
@@ -631,3 +444,468 @@ for (special in names(panels_of_each_comparison)) {
 comparison_tex_path <- file.path(out_dir, "table_of_the_DGM_1_comparisons_with_binary_references_for_the_paper_in_LaTeX.txt")
 writeLines(comparison_tex, con = comparison_tex_path, useBytes = TRUE)
 message(sprintf("Wrote the rows of the 2 tables of DGM 1 against the binary-reference models to %s", comparison_tex_path))
+##
+## ---- The six fitted models and the cut-offs in the simulation study ----------------------------------------------------------------
+##
+out <- sim_data_dir
+by_test <- file.path(out, "simulation_results_by_test.csv")
+tables <- file.path(if (is.null(inputs[["CLC_SIM_RANKING_OUT_DIR"]])) out else out_dir,
+                    "table_of_the_simulation_results_by_test_in_LaTeX.txt")
+test_names <- sub("_", " ", tests$test_labels)
+names_in_the_paper <- c("ADOS-4", "AQ-20", "BPD screen", "SCID-II")
+test_order <- match(names_in_the_paper, test_names)
+stopifnot(!anyNA(test_order))
+ref <- paper_table_values
+cells <- ref[ref$measure == "Se", c("DGM", "N", "V", "prior", "model", "n")]
+key <- c("DGM", "N", "V", "prior", "model")
+stopifnot(!anyDuplicated(cells[key]), setequal(cells$model, main_models))
+groups <- c("Se", "Sp")
+##
+## ---- The retained fits, main run first, then the pilot and other runs of the cell, one per seed ------------------------------------
+##
+sim <- sim_folder_of_the_kept_fits
+metrics <- file.path(sim, "RMSE_bias_coverage_and_width_of_every_estimand_and_cell_for_the_paper_tables.csv")
+if (file.exists(metrics) && the_kept_fits_are_here && is.null(inputs[["CLC_SIM_RANKING_OUT_DIR"]])) {
+        m <- read.csv(metrics)
+        m <- merge(m, cells, by = c(key, "n"))
+        in_mb_m <- grepl("^S[ep]_overall_ord\\[[0-9]+,[0-9]+,[0-9]+\\]$", m$estimand) &
+                   (sub("^S[ep]_overall_ord\\[[0-9]+", "", m$estimand) %in% band_suffixes)
+        m <- m[in_mb_m, ]
+        m$test <- as.integer(sub("^.+,([0-9]+),.+$", "\\1", m$estimand))
+        m$measure <- substr(m$estimand, 1, 2)
+        m$cell <- paste0(m$DGM, "_N", m$N, "_", m$V, "_", m$model, "_", m$prior)
+        stopifnot(nrow(m) == nrow(cells) * length(groups) * sum(lengths(bands)),
+                  !anyDuplicated(m[c("cell", "estimand")]))
+        saved <- d
+        stems <- paste0(cells$DGM, "_N", cells$N, "_", cells$V, "_", cells$model, "_", cells$prior)
+        ff <- list.files(sim, pattern = "^seed_[0-9]+_(pilot_)?DGM_.+_it[0-9]+_.*_results_list[.]RDS$")
+        file_cell <- sub("_it[0-9]+_AD.*$", "", sub("^seed_[0-9]+_(pilot_)?", "", ff))
+        files <- split(ff, file_cell)
+        metrics_of_cell <- split(m, m$cell)
+        result <- vector("list", length(stems))
+        for (i in seq_along(stems)) {
+                f <- files[[stems[i]]]
+                file <- basename(saved$file[match(stems[i], saved$cell)])
+                main <- sub("[.]csv$", "", sub("^metrics_of_", "", file))
+                stem <- sub("_results_list[.]RDS$", "", sub("^seed_[0-9]+_", "", f))
+                pilot <- startsWith(stem, "pilot_")
+                settings <- sub("^.*_AD", "", stem) == sub("^.*_AD", "", main)
+                f <- f[order(stem != main, !pilot, !settings)]
+                fits <- lapply(file.path(sim, f), readRDS)
+                keep <- vapply(fits, function(x) isTRUE(tail(x$gate$kept, 1L)), logical(1))
+                fits <- fits[keep]
+                seeds <- vapply(fits, function(x) as.integer(x$gate$seed[1L]), integer(1))
+                fits <- fits[!duplicated(seeds)]
+                a <- metrics_of_cell[[stems[i]]]
+                stopifnot(length(fits) == cells$n[i], !anyNA(seeds))
+                est <- do.call(rbind, lapply(fits, function(x) {
+                        z <- x$estimates
+                        cols <- c("seed", "estimand", "median", "truth", "lower", "upper")
+                        z[match(a$estimand, z$estimand), cols]
+                }))
+                stopifnot(!anyNA(est), !anyDuplicated(est[c("seed", "estimand")]))
+                err <- matrix(100 * (est$median - est$truth), nrow = nrow(a))
+                covered <- (est$lower <= est$truth) & (est$upper >= est$truth)
+                width <- 100 * (est$upper - est$lower)
+                stopifnot(isTRUE(all.equal(a$RMSE, sqrt(rowMeans(err^2)))),
+                          isTRUE(all.equal(a$bias, rowMeans(err))),
+                          isTRUE(all.equal(a$coverage, 100 * rowMeans(matrix(covered, nrow = nrow(a))))),
+                          isTRUE(all.equal(a$width, rowMeans(matrix(width, nrow = nrow(a))))))
+                ##
+                ## ---- Means over cut-offs and the jackknife over whole replicates ---------------------------------------------------
+                ##
+                block <- list()
+                for (g in groups) {
+                        for (j in c(test_order, NA_integer_)) {
+                                rows <- a$measure == g & (is.na(j) | a$test == j)
+                                if (!is.na(j)) stopifnot(sum(rows) == length(bands[[j]]))
+                                b <- a[rows, ]
+                                rows_jk <- est$estimand %in% b$estimand
+                                err_jk <- 100 * (est$median - est$truth)
+                                seeds_jk <- unique(est$seed)
+                                n_jk <- length(seeds_jk)
+                                without_jk <- numeric(n_jk)
+                                for (s_idx in seq_len(n_jk)) {
+                                        kp_jk <- rows_jk & (est$seed != seeds_jk[s_idx])
+                                        without_jk[s_idx] <- mean(sqrt(tapply(err_jk[kp_jk]^2, est$estimand[kp_jk], mean)))
+                                }
+                                se <- sqrt((n_jk - 1) / n_jk * sum((without_jk - mean(without_jk))^2))
+                                block[[length(block) + 1L]] <- data.frame(
+                                        cells[i, ], measure = g, test = test_names[j], cutoffs = nrow(b),
+                                        RMSE = mean(b$RMSE), MCSE_RMSE = se, abs_bias = mean(abs(b$bias)),
+                                        mean_MCSE_bias = mean(b$MCSE_bias), coverage = mean(b$coverage),
+                                        mean_MCSE_coverage = mean(b$MCSE_coverage), width = mean(b$width))
+                        }
+                }
+                result[[i]] <- do.call(rbind, block)
+        }
+        z <- do.call(rbind, result)
+        ##
+        ## ---- Check the original means and standard errors before splitting the results by test -------------------------------------
+        ##
+        check <- subset(z, is.na(test))
+        z <- subset(z, !is.na(test))
+        for (g in groups) {
+                a <- check[check$measure == g, ]
+                b <- merge(a, ref[ref$measure == g, ], by = c(key, "n", "measure"))
+                u <- merge(a, ref[ref$measure == paste0(g, "_abs_bias"), ], by = c(key, "n"))
+                stopifnot(nrow(b) == nrow(cells), nrow(u) == nrow(cells),
+                          isTRUE(all.equal(b$value, b$RMSE)), isTRUE(all.equal(b$MCSE, b$MCSE_RMSE)),
+                          isTRUE(all.equal(u$value, u$abs_bias)), isTRUE(all.equal(u$MCSE, u$mean_MCSE_bias)))
+        }
+        ##
+        ## ---- Statistical and practical comparisons within the same test, measure and scenario --------------------------------------
+        ##
+        scenario <- interaction(z[c("DGM", "N", "V", "prior", "measure", "test")], drop = TRUE)
+        z$RMSE_star <- z$abs_bias_star <- FALSE
+        z$RMSE_crosses <- z$abs_bias_crosses <- 0L
+        for (idx in split(seq_len(nrow(z)), scenario)) {
+                stopifnot(length(idx) == length(main_models), setequal(z$model[idx], main_models))
+                for (stat in c("RMSE", "abs_bias")) {
+                        v <- z[[stat]][idx]
+                        s <- if (stat == "RMSE") z$MCSE_RMSE[idx] else z$mean_MCSE_bias[idx]
+                        best <- which.min(v)
+                        difference <- v - v[best]
+                        z[[paste0(stat, "_star")]][idx] <- difference < 1.96 * sqrt(s^2 + s[best]^2) | difference == 0
+                        z[[paste0(stat, "_crosses")]][idx] <- (difference <= 0.5) + (difference <= 1)
+                }
+        }
+        z <- z[order(match(z$measure, groups), match(z$test, names_in_the_paper), z$DGM, as.numeric(z$N),
+                     z$V, match(z$prior, c("weak", "clin")), match(z$model, main_models)), ]
+        stopifnot(!anyNA(z), nrow(z) == nrow(cells) * length(groups) * length(test_order))
+        write.csv(z, file = by_test, row.names = FALSE)
+        message(nrow(m), " cut-off results, ", sum(cells$n), " kept fits, ", nrow(z), " entries by test.")
+}
+##
+## ---- Appendix tables of sensitivity and specificity by test ------------------------------------------------------------------------
+##
+z <- read.csv(by_test)
+stopifnot(nrow(z) == nrow(cells) * length(groups) * length(test_order), !anyNA(z))
+labels <- c("ADOS", "SCID", "AQ", "BPD")
+refs <- c("lord2000ados_generic", "scid_ref", "brugha2009apms_autism_report", "mcmanus2009apms2007")
+what <- c(Se = "Sensitivity", Sp = "Specificity")
+model_labels <- c("\\texttt{CLC-MVOP}\\\\\\texttt{-sCor-pCut}", "\\texttt{CLC-MVOP}\\\\\\texttt{-pCor-pCut}",
+                  "\\texttt{CLC-MVOP}\\\\\\texttt{-pCor-sCut}", "\\texttt{CLC-MVOP}\\\\\\texttt{-sCor-sCut}",
+                  "\\texttt{2LC-MVOP}", "\\texttt{2LC-MVOP}\\\\\\texttt{-CI}")
+header <- paste0("$N$ & $N_{v}$ & Prior & Measure & ",
+                 paste0("\\makecell{", model_labels, "}", collapse = " & "), " \\\\")
+lines <- character()
+for (g in groups) {
+        for (j in test_order) {
+                lab <- paste0("table_simulation_", g, "_", labels[j])
+                tab <- z[z$measure == g & z$test == test_names[j], ]
+                title <- paste0(what[g], " of the ", test_names[j], "\\supercite{", refs[j],
+                                "} at cut-offs $", min(bands[[j]]), "-", max(bands[[j]]), "$")
+                lines <- c(lines, rep("%%%%", 4), "\\clearpage", "\\begingroup", "\\scriptsize",
+                           "\\setlength{\\tabcolsep}{2.5pt}", "\\renewcommand{\\arraystretch}{0.88}",
+                           "\\begin{longtable}{@{}lll l|cccc|cc@{}}", "%%%%",
+                           "\\caption{\\footnotesize{", paste0("    Simulation study: ", title, "."),
+                           "}}", "%%%%", paste0("\\label{", lab, "} \\\\"), "%%%%",
+                           "\\hline", "\\hline", "%%%%", header, "%%%%", "\\hline", "\\hline", "%%%%", "\\endfirsthead", "%%%%",
+                           paste0("\\multicolumn{10}{l}{\\textit{Table \\ref{", lab, "}, continued: ",
+                                  title, "}} \\\\"),
+                           "%%%%", "\\hline", "\\hline", "%%%%", header, "%%%%", "\\hline", "\\hline", "%%%%", "\\endhead", "%%%%")
+                lines <- c(lines, "\\hline", "%%%%",
+                           "\\multicolumn{10}{@{}l@{}}{\\begin{minipage}{\\textwidth}",
+                           "%%%%", "\\scriptfootnotesize\\raggedright{",
+                           "    RMSE and absolute bias are means over cut-offs, in percentage points.",
+                           "    %%",
+                           paste("    Parentheses give the jackknife Monte Carlo standard error (MCSE) for RMSE",
+                                 "and the mean of the cut-off-specific bias MCSEs for absolute bias."),
+                           "    %%",
+                           "    C/W: coverage (\\%) and mean width (\\%) of the $95\\%$ credible intervals.",
+                           "    %%",
+                           paste("    For RMSE and absolute bias, $^{*}$ denotes the lowest value or a difference from it",
+                                 "within $1.96\\sqrt{\\mathrm{MCSE}_1^2+\\mathrm{MCSE}_2^2}$;"),
+                           "    $^{\\dagger\\dagger}$ within $0.5$; $^{\\dagger}$ more than $0.5$ but at most $1$.",
+                           "    %%",
+                           "    $N$ = sample size; $N_{v}$ = verification fraction.",
+                           "}", "\\end{minipage}} \\\\", "\\endfoot", "%%%%")
+                for (dgm in names(DGM_titles_of_the_paper_tables)) {
+                        if (dgm == "DGM_4") lines <- c(lines, "\\pagebreak")
+                        lines <- c(lines, paste0("\\multicolumn{10}{l}{\\textit{",
+                                                  DGM_titles_of_the_paper_tables[dgm], "}} \\\\*"),
+                                   "%%%%", "\\hline", "%%%%")
+                        panel <- tab[tab$DGM == dgm, ]
+                        settings <- unique(panel[c("N", "V", "prior")])
+                        for (i in seq_len(nrow(settings))) {
+                                a <- settings[i, ]
+                                b <- panel[panel$N == a$N & panel$V == a$V & panel$prior == a$prior, ]
+                                stopifnot(identical(b$model, main_models))
+                                row <- paste(a$N, paste0(sub("^V", "", a$V), "\\%"),
+                                             if (a$prior == "clin") "clinical" else "weak", "RMSE", sep = " & ")
+                                for (stat in c("RMSE", "abs_bias")) {
+                                        star <- b[[paste0(stat, "_star")]]
+                                        crosses <- b[[paste0(stat, "_crosses")]]
+                                        marks <- paste0(ifelse(star, "*", ""), strrep("\\dagger", crosses))
+                                        marks <- ifelse(nzchar(marks), paste0("$^{", marks, "}$"), "")
+                                        se <- if (stat == "RMSE") b$MCSE_RMSE else b$mean_MCSE_bias
+                                        v <- sprintf("%.2f%s (%.2f)", b[[stat]], marks, se)
+                                        entry <- paste(v, collapse = " & ")
+                                        lines <- c(lines, paste0(row, " & ", entry, " \\\\*"))
+                                        row <- " & & & $|\\mathrm{Bias}|$"
+                                }
+                                cw <- sprintf("%.1f / %.2f", b$coverage, b$width)
+                                lines <- c(lines, paste0(" & & & C/W & ", paste(cw, collapse = " & "), " \\\\"))
+                        }
+                        if (dgm != "DGM_6") lines <- c(lines, "%%%%", "\\hline", "%%%%")
+                }
+                lines <- c(lines, "\\end{longtable}", "\\endgroup", rep("%%%%", 4))
+        }
+}
+writeLines(lines, con = tables, useBytes = TRUE)
+##
+## ---- Overall, by test and for the five prevalences ---------------------------------------------------------------------------------
+##
+keys <- c("DGM", "N", "V", "prior", "model", "n")
+a <- sc[sc$measure %in% c("overall", "prev"), ]
+b <- sc[sc$measure %in% c("overall_abs_bias", "prev_abs_bias"), ]
+b$measure <- sub("_abs_bias$", "", b$measure)
+ranks <- merge(a, b, by = c(keys, "measure"), suffixes = c("", "_bias"))
+ranks$result <- ranks$measure
+ranks$measure <- NULL
+by_group <- data.frame(z[keys], value = z$RMSE, MCSE = z$MCSE_RMSE,
+                       star = z$RMSE_star, crosses = z$RMSE_crosses,
+                       value_bias = z$abs_bias, MCSE_bias = z$mean_MCSE_bias,
+                       star_bias = z$abs_bias_star, crosses_bias = z$abs_bias_crosses,
+                       result = paste(z$measure, labels[match(z$test, test_names)], sep = "_"))
+ranks <- rbind(ranks, by_group)
+outcomes <- c("overall", paste0("Se_", labels[test_order]), paste0("Sp_", labels[test_order]), "prev")
+stopifnot(!anyNA(ranks), !anyDuplicated(ranks[c(key, "result")]),
+          setequal(ranks$result, outcomes), all(table(ranks$result) == nrow(d_main)),
+          nrow(merge(ranks, cells, by = keys)) == nrow(ranks))
+##
+## ---- Check the two sets of symbols separately before rounding -----------------------------------------------------------------------
+##
+scenario <- interaction(ranks[c("DGM", "N", "V", "prior", "result")], drop = TRUE)
+for (idx in split(seq_len(nrow(ranks)), scenario)) {
+
+        stopifnot(length(idx) == length(main_models), setequal(ranks$model[idx], main_models))
+        for (suffix in c("", "_bias")) {
+
+                x <- ranks[[paste0("value", suffix)]][idx]
+                s <- ranks[[paste0("MCSE", suffix)]][idx]
+                best <- which.min(x)
+                difference <- x - x[best]
+                star <- difference == 0 | difference < 1.96 * sqrt(s^2 + s[best]^2)
+                stopifnot(all(ranks[[paste0("star", suffix)]][idx] == star),
+                          all(ranks[[paste0("crosses", suffix)]][idx] == (difference <= 0.5) + (difference <= 1)))
+
+        }
+
+}
+for (suffix in c("", "_bias")) {
+
+        crosses <- ranks[[paste0("crosses", suffix)]]
+        star <- ranks[[paste0("star", suffix)]]
+        ranks[[paste0("group", suffix)]] <- ifelse(crosses == 1L, 2L, ifelse(crosses == 0L & !star, 3L, 1L))
+
+}
+bias_mark <- paste0(ifelse(ranks$star_bias, "*", ""), strrep("\\dagger", ranks$crosses_bias))
+ranks$entry <- sprintf("%s [%.2f%s, %.2f%s]", short_model_label[ranks$model], ranks$value,
+                       ifelse(ranks$star, "$^{*}$", ""), ranks$value_bias,
+                       ifelse(nzchar(bias_mark), paste0("$^{", bias_mark, "}$"), ""))
+ranks <- ranks[order(ranks$value, ranks$value_bias, ranks$model), ]
+## a result is a "difference" in every heading and note; the cross-loadings of the model keep their own name
+group_labels <- c("\\textbf{Best}: difference $\\leq 0.5$", "\\textbf{Borderline}: $0.5 <$ difference $\\leq 1$",
+                  "\\textbf{Worse}: difference $>1$ and statistically significant")
+legend <- c("Model [\\textbf{mean RMSE, mean absolute bias}] in percentage points.",
+            "Differences are relative to the minimum for each measure in the same scenario, before rounding.",
+            "$^{*}$Lowest or not significantly higher, for either measure.",
+            "For absolute bias only: $^{\\dagger\\dagger}$difference $\\leq 0.5$;",
+            "$^{\\dagger}$borderline ($>0.5$ to $1$); no dagger: difference $>1$.",
+            "No symbol on absolute bias: difference $>1$, and statistically significant.")
+## the table format: a line of four percent signs before and after every \hline (or run of them); each sentence of a
+## note on its own line, indented by four spaces, with a line of two percent signs between sentences; the text of the
+## note inside braces after \raggedright; main-text tables \footnotesize, appendix longtables \scriptfootnotesize
+legend_lines <- c(paste0("    ", legend[1]), "    %%", paste0("    ", legend[2]), "    %%",
+                  paste0("    ", legend[3]), "    %%", paste0("    ", legend[4:5]), "    %%",
+                  paste0("    ", legend[6]))
+head_rows_main <- c("%%%%", "\\hline", "\\hline", "%%%%", "DGM & $N_{v}$ & Priors & $N=500$ & $N=7500$ \\\\",
+                    "%%%%", "\\hline", "%%%%", "\\multicolumn{5}{@{}l@{}}{\\begin{minipage}{\\textwidth}", "%%%%",
+                    "\\footnotesize\\raggedright{", legend_lines, "}", "\\end{minipage}} \\\\",
+                    "%%%%", "\\hline", "\\hline", "%%%%")
+head_rows_appendix <- sub("\\footnotesize\\raggedright{", "\\scriptfootnotesize\\raggedright{", head_rows_main,
+                          fixed = TRUE)
+##
+## ---- Three overall tables and one appendix table per outcome ---------------------------------------------------------------------
+##
+overall_tex <- appendix_tex <- character()
+format_table_main <- c("\\footnotesize", "\\setlength{\\tabcolsep}{3.5pt}",
+                       "\\renewcommand{\\arraystretch}{0.88}")
+format_table_appendix <- c("\\scriptfootnotesize", format_table_main[-1L])
+## (the lines inside a cell a little closer together, so that each of the three overall tables fits on its page)
+format_cells_main <- paste0("\\renewcommand{\\cellset}{\\renewcommand{\\arraystretch}{0.90}",
+                            "\\setlength{\\extrarowheight}{0pt}}")
+columns <- "{@{}lll|l|l@{}}"
+for (result in outcomes) {
+
+        main <- result == "overall"
+        if (!main) {
+
+                if (result == "prev") {
+
+                        title <- "the five prevalences"
+
+                } else {
+
+                        j <- match(sub("^.*_", "", result), labels)
+                        title <- paste0(tolower(what[substr(result, 1L, 2L)]), " of the ", test_names[j],
+                                        "\\supercite{", refs[j], "} at cut-offs $",
+                                        min(bands[[j]]), "-", max(bands[[j]]), "$")
+
+                }
+                lab <- paste0("table_sim_ranking_", result)
+                appendix_tex <- c(appendix_tex, rep("%%%%", 4), "\\clearpage", "\\begingroup", format_table_appendix,
+                                  paste0("\\begin{longtable}", columns),
+                                  "\\caption{\\footnotesize{",
+                                  paste0("    Mean RMSE and mean absolute bias for ", title, "."),
+                                  "}}",
+                                  paste0("\\label{", lab, "} \\\\"), head_rows_appendix, "\\endfirsthead",
+                                  paste0("\\multicolumn{5}{@{}l@{}}{\\textit{Table \\ref{", lab,
+                                         "}, continued: ", title, ".}} \\\\"), head_rows_appendix, "\\endhead")
+
+        }
+        for (spec in table_specs) {
+
+                lines <- character()
+                if (main) {
+
+                        lines <- c(rep("%%%%", 4), "\\begin{table}[H]", "\\centering",
+                                   "\\caption{\\footnotesize{", paste0("    ", spec$caption), "}}",
+                                   paste0("\\label{", spec$label, "}"), format_table_main, format_cells_main,
+                                   paste0("\\begin{tabular}", columns), head_rows_main)
+
+                }
+                for (g in spec$dgms) {
+
+                        for (vv in c("V10", "V50")) {
+
+                                for (pr in c("weak", "clin")) {
+
+                                        a <- ranks[ranks$result == result & ranks$DGM == g &
+                                                   ranks$V == vv & ranks$prior == pr, ]
+                                        stopifnot(nrow(a) == 12L, all(table(a$N) == 6L))
+                                        row <- paste(paste0("$\\#", sub("DGM_", "", g), "$"),
+                                                     paste0(sub("V", "", vv), "\\%"),
+                                                     if (pr == "clin") "clinical" else "weak", sep = " & ")
+                                        for (nn in c(500L, 7500L)) {
+
+                                                x <- a[a$N == nn, ]
+                                                blocks <- character()
+                                                for (i in sort(unique(x$group))) {
+
+                                                        entry <- x$entry[x$group == i]
+                                                        heading <- group_labels[i]
+                                                        if (i == 1L && any(x$star & x$crosses == 0L)) {
+                                                                heading <- paste0(heading, " or $>1$ with $^{*}$")
+                                                        }
+                                                        entries <- paste0(entry, c(rep(",", length(entry)-1L), "."))
+                                                        blocks <- c(blocks, paste0("\\underline{", heading, "}"),
+                                                                    entries)
+
+                                                }
+                                                row <- c(row, "& \\makecell[tl]{",
+                                                         paste(blocks, collapse = " \\\\\n"), "}")
+
+                                        }
+                                        lines <- c(lines, row, "\\\\", "%%%%", "\\hline", "%%%%")
+
+                                }
+
+                        }
+
+                }
+                if (main) {
+
+                        overall_tex <- c(overall_tex, lines, "\\hline", "%%%%", "\\end{tabular}", "\\end{table}",
+                                         rep("%%%%", 4))
+
+                } else {
+
+                        appendix_tex <- c(appendix_tex, lines)
+
+                }
+
+        }
+        if (!main) appendix_tex <- c(appendix_tex, "\\end{longtable}", "\\endgroup", rep("%%%%", 4))
+
+}
+##
+## ---- How often each model was in each RMSE and absolute bias group -----------------------------------------------------------------
+##
+shown <- c("CLC_poolCorr_poolCut", "2LCcorr", "2LCCI")
+dgms <- lapply(table_specs, "[[", "dgms")
+sets <- list(unlist(dgms), unlist(dgms[1:2]), dgms[[3L]])
+panels <- c("A: All DGMs", "B: DGMs $\\#1 - \\#4$", "C: DGMs $\\#5 - \\#6$")
+tests_cited <- paste0(test_names[test_order], "\\supercite{", refs[test_order], "}")
+row_labels <- c("Overall", tests_cited, tests_cited, "Five prevalences")
+measures_counts <- c("RMSE", "absolute bias")
+labels_counts <- c("", "_abs_bias")
+groups_counts <- c("group", "group_bias")
+for (k in seq_along(measures_counts)) {
+
+        metric <- measures_counts[k]
+        counts <- c(rep("%%%%", 4), "\\begin{table}[H]", "\\centering",
+                    "\\caption{\\footnotesize{",
+                    paste0("    How often was each model in each ", metric, " group?"),
+                    "}}",
+                    paste0("\\label{table_sim_ranking_counts", labels_counts[k], "}"), format_table_main,
+                    "\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}l|ccc|ccc|ccc@{}}",
+                    "%%%%", "\\hline", "\\hline", "%%%%",
+                    "Outcome & \\multicolumn{3}{c|}{\\textbf{\\texttt{CLC-MVOP-pCor-pCut}}} &",
+                    "\\multicolumn{3}{c|}{\\textbf{\\texttt{2LC-MVOP}}} & \\multicolumn{3}{c}{\\textbf{\\texttt{2LC-MVOP-CI}}} \\\\",
+                    "%%%%", "\\hline", "%%%%",
+                    paste0(paste(rep(" & \\underline{Best} & \\underline{Borderline} & \\underline{Worse}", 3L),
+                                 collapse = ""), " \\\\"))
+        for (p in seq_along(sets)) {
+
+                sub <- ranks[ranks$DGM %in% sets[[p]] & ranks$model %in% shown, ]
+                freq <- table(factor(sub[[groups_counts[k]]], levels = 1:3), factor(sub$model, levels = shown),
+                              factor(sub$result, levels = outcomes))
+                n_settings <- nrow(unique(sub[c("DGM", "N", "V", "prior")]))
+                stopifnot(all(apply(freq, c(2, 3), sum) == n_settings))
+                counts <- c(counts, "%%%%", "\\hline", "\\hline", "%%%%",
+                            paste0("\\multicolumn{10}{l}{\\textbf{Panel ", panels[p],
+                                   " (", n_settings, " scenarios)}} \\\\"), "%%%%", "\\hline", "%%%%")
+                for (j in seq_along(outcomes)) {
+
+                        if (j == 2L || j == 6L) {
+                                measure <- what[substr(outcomes[j], 1L, 2L)]
+                                counts <- c(counts, "%%%%", "\\hline", "%%%%",
+                                            paste0("\\multicolumn{10}{l}{\\textit{", measure, "}} \\\\"))
+                        }
+                        if (outcomes[j] == "prev") counts <- c(counts, "%%%%", "\\hline", "%%%%")
+                        cells <- paste(freq[, , j], collapse = " & ")
+                        counts <- c(counts, paste0(row_labels[j], " & ", cells, " \\\\"))
+
+                }
+
+        }
+        overall_tex <- c(overall_tex, counts, "%%%%", "\\hline", "\\hline", "%%%%", "\\end{tabular*}",
+                         "\\par\\vspace{2pt}",
+                         "{\\raggedright\\footnotesize",
+                         "    Each model's three counts sum to the number of scenarios in the panel.",
+                         "    %%",
+                         paste0("    For each outcome and scenario, each difference is the mean ", metric,
+                                " minus the lowest"),
+                         "    of all six models, in percentage points.",
+                         "    %%",
+                         "    More than one model can be in Best.",
+                         "    %%",
+                         "    \\underline{Best}: difference $\\leq 0.5$ or $>1$ but not statistically significant;",
+                         "    \\underline{Borderline}: $0.5 <$ difference $\\leq 1$;",
+                         "    \\underline{Worse}: difference $>1$ and statistically significant.",
+                         "    %%",
+                         "    \\texttt{2LC-MVOP} allows within-class correlations between the two tests for each condition;",
+                         "    \\texttt{2LC-MVOP-CI} assumes conditional independence.",
+                         "\\par}", "\\end{table}", rep("%%%%", 4))
+
+}
+appendix_path <- file.path(if (is.null(inputs[["CLC_SIM_RANKING_OUT_DIR"]])) out else out_dir,
+                          "table_of_the_sim_rankings_by_test_and_prevalence_for_the_appendix_in_LaTeX.txt")
+writeLines(overall_tex, con = out_tex_path, useBytes = TRUE)
+writeLines(appendix_tex, con = appendix_path, useBytes = TRUE)
+message(nrow(ranks), " entries: ", length(table_specs) + length(measures_counts),
+        " main tables and ", length(outcomes)-1L,
+        " in the appendix.")

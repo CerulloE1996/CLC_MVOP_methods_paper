@@ -3,259 +3,1021 @@
 %%%%
 %%%%
 \begin{table}[H]
-%%%%
 \centering
-%%%%
 \caption{\footnotesize{
-    Simulation study: model rankings by overall RMSE for DGMs 1 and 2 (CLC-MVOP, pooled cutpoints).
+    Simulation study: overall mean RMSE and mean absolute bias, DGMs $\#1$ and $\#2$.
 }}
 \label{table_sim_ranking_DGMs_1_2}
-%%%%
-\renewcommand{\arraystretch}{1.15}
-\resizebox{\textwidth}{!}{%
-%%%%
-\begin{tabular}{ll|l|l}
-%%%%
-\hline
-\hline
-$V$ & Prior & $N = 500$ & $N = 7500$ \\
-%%%%
-\hline
-\hline
-\multicolumn{4}{l}{\textit{DGM 1: CLC-MVOP, pooled correlations, pooled cutpoints}} \\
-\hline
-%%%%
-10\% & weak & \makecell[tl]{\textbf{Best (3.87--3.95):} \\ poolCorr/sepCut [3.87, 2.75], sepCorr/sepCut [3.93, 2.74], \\ poolCorr/poolCut [3.94, 2.76], sepCorr/poolCut [3.95, 2.75]. \\[2pt] \textbf{Worse (4.99--5.00):} \\ 2LC-MVOP CI [4.99, 4.15], 2LC-MVOP corr [5.00, 4.20].} & \makecell[tl]{\textbf{Best (2.41--2.60):} \\ sepCorr/poolCut [2.41, 0.88], poolCorr/poolCut [2.41, 0.79], \\ poolCorr/sepCut [2.60, 0.87]. \\[2pt] \textbf{Worse (2.72--4.01):} \\ sepCorr/sepCut [2.72, 0.99], 2LC-MVOP CI [3.90, 2.83], \\ 2LC-MVOP corr [4.01, 2.80].} \\
-%%%%
-\hline
-%%%%
-10\% & clinical & \makecell[tl]{\textbf{Best (4.22--4.25):} \\ poolCorr/sepCut [4.22, 3.35], sepCorr/poolCut [4.24, 3.30], \\ sepCorr/sepCut [4.24, 3.39], poolCorr/poolCut [4.25, 3.23]. \\[2pt] \textbf{Worse (5.27--5.29):} \\ 2LC-MVOP corr [5.27, 4.75], 2LC-MVOP CI [5.29, 4.76].} & \makecell[tl]{\textbf{Best (2.23--2.31):} \\ poolCorr/poolCut [2.23, 1.17], sepCorr/poolCut [2.31, 1.22]. \\[2pt] \textbf{Worse (2.51--4.14):} \\ poolCorr/sepCut [2.51, 1.34], sepCorr/sepCut [2.61, 1.46], \\ 2LC-MVOP CI [3.94, 3.16], 2LC-MVOP corr [4.14, 3.33].} \\
-%%%%
-\hline
-%%%%
-50\% & weak & \makecell[tl]{\textbf{Best (3.78--3.86):} \\ poolCorr/poolCut [3.78, 2.45], poolCorr/sepCut [3.79, 2.58], \\ sepCorr/sepCut [3.82, 2.63], sepCorr/poolCut [3.86, 2.51]. \\[2pt] \textbf{Worse (4.78--4.93):} \\ 2LC-MVOP CI [4.78, 3.61], 2LC-MVOP corr [4.93, 3.89].} & \makecell[tl]{\textbf{Best (1.77--1.81):} \\ poolCorr/poolCut [1.77, 0.36], sepCorr/poolCut [1.81, 0.47]. \\[2pt] \textbf{Worse (1.97--4.32):} \\ poolCorr/sepCut [1.97, 0.64], sepCorr/sepCut [2.03, 0.70], \\ 2LC-MVOP corr [3.35, 2.29], 2LC-MVOP CI [4.32, 3.81].} \\
-%%%%
-\hline
-%%%%
-50\% & clinical & \makecell[tl]{\textbf{Best (4.02--4.15):} \\ poolCorr/poolCut [4.02, 3.00], sepCorr/sepCut [4.14, 3.30], \\ poolCorr/sepCut [4.14, 3.33], sepCorr/poolCut [4.15, 3.09]. \\[2pt] \textbf{Worse (5.08--5.28):} \\ 2LC-MVOP CI [5.08, 4.33], 2LC-MVOP corr [5.28, 4.60].} & \makecell[tl]{\textbf{Best (1.66--1.67):} \\ sepCorr/poolCut [1.66, 0.63], poolCorr/poolCut [1.67, 0.58]. \\[2pt] \textbf{Worse (1.83--3.59):} \\ poolCorr/sepCut [1.83, 0.69], sepCorr/sepCut [1.87, 0.77], \\ 2LC-MVOP corr [3.53, 2.79], 2LC-MVOP CI [3.59, 3.05].} \\
-%%%%
-\hline
-\multicolumn{4}{l}{\textit{DGM 2: CLC-MVOP, separate correlations, pooled cutpoints}} \\
-\hline
-%%%%
-10\% & weak & \makecell[tl]{\textbf{Best (3.74--3.91):} \\ sepCorr/poolCut [3.74, 2.59], poolCorr/poolCut [3.76, 2.61], \\ poolCorr/sepCut [3.81, 2.72], sepCorr/sepCut [3.91, 2.74]. \\[2pt] \textbf{Worse (4.94--4.95):} \\ 2LC-MVOP CI [4.94, 3.95], 2LC-MVOP corr [4.95, 4.03].} & \makecell[tl]{\textbf{Best (2.44--2.67):} \\ sepCorr/poolCut [2.44, 0.79], poolCorr/poolCut [2.52, 0.78], \\ poolCorr/sepCut [2.67, 1.39]. \\[2pt] \textbf{Worse (2.74--3.96):} \\ sepCorr/sepCut [2.74, 1.35], 2LC-MVOP CI [3.81, 2.77], \\ 2LC-MVOP corr [3.96, 2.84].} \\
-%%%%
-\hline
-%%%%
-10\% & clinical & \makecell[tl]{\textbf{Best (3.79--3.94):} \\ poolCorr/poolCut [3.79, 2.87], sepCorr/poolCut [3.80, 2.86], \\ poolCorr/sepCut [3.88, 3.04], sepCorr/sepCut [3.94, 3.02]. \\[2pt] \textbf{Worse (5.04--5.05):} \\ 2LC-MVOP CI [5.04, 4.32], 2LC-MVOP corr [5.05, 4.41].} & \makecell[tl]{\textbf{Best (2.24--2.25):} \\ poolCorr/poolCut [2.24, 0.92], sepCorr/poolCut [2.25, 0.91]. \\[2pt] \textbf{Worse (2.52--3.96):} \\ poolCorr/sepCut [2.52, 1.24], sepCorr/sepCut [2.60, 1.34], \\ 2LC-MVOP CI [3.74, 3.01], 2LC-MVOP corr [3.96, 3.09].} \\
-%%%%
-\hline
-%%%%
-50\% & weak & \makecell[tl]{\textbf{Best (3.68--3.78):} \\ sepCorr/poolCut [3.68, 2.41], poolCorr/poolCut [3.73, 2.43], \\ poolCorr/sepCut [3.74, 2.54], sepCorr/sepCut [3.78, 2.49]. \\[2pt] \textbf{Worse (4.79--4.89):} \\ 2LC-MVOP CI [4.79, 3.61], 2LC-MVOP corr [4.89, 3.80].} & \makecell[tl]{\textbf{Best (2.00--2.25):} \\ poolCorr/poolCut [2.00, 0.38], sepCorr/poolCut [2.01, 0.49], \\ poolCorr/sepCut [2.16, 0.67], sepCorr/sepCut [2.25, 0.77]. \\[2pt] \textbf{Worse (3.17--3.56):} \\ 2LC-MVOP corr [3.17, 2.19], 2LC-MVOP CI [3.56, 3.01].} \\
-%%%%
-\hline
-%%%%
-50\% & clinical & \makecell[tl]{\textbf{Best (3.66--3.79):} \\ poolCorr/poolCut [3.66, 2.71], sepCorr/poolCut [3.67, 2.68], \\ poolCorr/sepCut [3.74, 2.90], sepCorr/sepCut [3.79, 2.86]. \\[2pt] \textbf{Worse (4.89--5.04):} \\ 2LC-MVOP CI [4.89, 4.09], 2LC-MVOP corr [5.04, 4.30].} & \makecell[tl]{\textbf{Best (1.76--1.77):} \\ sepCorr/poolCut [1.76, 0.56], poolCorr/poolCut [1.77, 0.54]. \\[2pt] \textbf{Worse (2.02--3.26):} \\ sepCorr/sepCut [2.02, 0.71], poolCorr/sepCut [2.03, 0.67], \\ 2LC-MVOP CI [3.01, 2.35], 2LC-MVOP corr [3.26, 2.50].} \\
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{0.88}
+\renewcommand{\cellset}{\renewcommand{\arraystretch}{0.90}\setlength{\extrarowheight}{0pt}}
+\begin{tabular}{@{}lll|l|l@{}}
 %%%%
 \hline
 \hline
 %%%%
-\end{tabular}}
+DGM & $N_{v}$ & Priors & $N=500$ & $N=7500$ \\
 %%%%
-\par\vspace{2pt}
+\hline
 %%%%
-{\raggedright\scriptfootnotesize
-    DGM 1 generates data from CLC-MVOP with pooled correlations and pooled cutpoints; DGM 2 uses separate
-    correlations and pooled cutpoints. Entries show overall mean RMSE and overall mean absolute bias in brackets
-    as [RMSE, $|$bias$|$], in percentage points (pp), averaged equally over middle-band Se, Sp, and the five
-    prevalences. Within each scenario, Best lists the lowest-RMSE model together with every model within
-    $1.96\sqrt{\text{MCSE}_{1}^{2}+\text{MCSE}_{2}^{2}}$ of it (using unrounded values); Worse lists the
-    remaining models. Models are ranked from lowest to highest overall RMSE. Short labels denote the four
-    CLC-MVOP specifications (poolCorr/poolCut, sepCorr/poolCut, poolCorr/sepCut, sepCorr/sepCut, where
-    poolCorr/sepCorr indicate pooled or class-specific correlations and poolCut/sepCut indicate pooled or
-    class-specific cutpoints) and the two separate two-class models (2LC-MVOP corr and 2LC-MVOP CI). $N$ =
-    sample size; $V$ = verification fraction (share of individuals receiving a reference test); weak = weakly
-    informative priors (Se and Sp prior standard deviations multiplied by $1.5$); clinical = clinically informed
-    APMS 2007 priors; MCSE = Monte Carlo standard error; Se = sensitivity; Sp = specificity.
-\par}
+\multicolumn{5}{@{}l@{}}{\begin{minipage}{\textwidth}
 %%%%
+\footnotesize\raggedright{
+    Model [\textbf{mean RMSE, mean absolute bias}] in percentage points.
+    %%
+    Differences are relative to the minimum for each measure in the same scenario, before rounding.
+    %%
+    $^{*}$Lowest or not significantly higher, for either measure.
+    %%
+    For absolute bias only: $^{\dagger\dagger}$difference $\leq 0.5$;
+    $^{\dagger}$borderline ($>0.5$ to $1$); no dagger: difference $>1$.
+    %%
+    No symbol on absolute bias: difference $>1$, and statistically significant.
+}
+\end{minipage}} \\
+%%%%
+\hline
+\hline
+%%%%
+$\#1$ & 10\% & weak
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{pCor-sCut} [3.94$^{*}$, 2.76$^{*\dagger\dagger}$], \\
+\texttt{sCor-pCut} [3.98$^{*}$, 2.82$^{*\dagger\dagger}$], \\
+\texttt{pCor-pCut} [3.98$^{*}$, 2.80$^{*\dagger\dagger}$], \\
+\texttt{sCor-sCut} [3.98$^{*}$, 2.73$^{*\dagger\dagger}$]. \\
+\underline{\textbf{Worse}: difference $>1$ and statistically significant} \\
+\texttt{2LC-MVOP} [4.99, 4.15], \\
+\texttt{2LC-MVOP-CI} [5.14, 4.20].
+}
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{sCor-pCut} [2.47$^{*}$, 0.97$^{*\dagger\dagger}$], \\
+\texttt{pCor-pCut} [2.48$^{*}$, 0.88$^{*\dagger\dagger}$], \\
+\texttt{pCor-sCut} [2.65$^{*}$, 0.83$^{*\dagger\dagger}$], \\
+\texttt{sCor-sCut} [2.72$^{*}$, 1.01$^{*\dagger\dagger}$]. \\
+\underline{\textbf{Worse}: difference $>1$ and statistically significant} \\
+\texttt{2LC-MVOP} [4.03, 2.80], \\
+\texttt{2LC-MVOP-CI} [4.07, 3.03].
+}
+\\
+%%%%
+\hline
+%%%%
+$\#1$ & 10\% & clinical
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{sCor-sCut} [4.25$^{*}$, 3.36$^{*\dagger\dagger}$], \\
+\texttt{sCor-pCut} [4.26$^{*}$, 3.23$^{*\dagger\dagger}$], \\
+\texttt{pCor-sCut} [4.27$^{*}$, 3.34$^{*\dagger\dagger}$], \\
+\texttt{pCor-pCut} [4.32$^{*}$, 3.37$^{*\dagger\dagger}$]. \\
+\underline{\textbf{Worse}: difference $>1$ and statistically significant} \\
+\texttt{2LC-MVOP} [5.27, 4.75], \\
+\texttt{2LC-MVOP-CI} [5.31, 4.72].
+}
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{pCor-pCut} [2.04$^{*}$, 1.24$^{*\dagger\dagger}$], \\
+\texttt{sCor-pCut} [2.35, 1.27$^{*\dagger\dagger}$]. \\
+\underline{\textbf{Borderline}: $0.5 <$ difference $\leq 1$} \\
+\texttt{pCor-sCut} [2.60, 1.44$^{*\dagger\dagger}$], \\
+\texttt{sCor-sCut} [2.66, 1.46$^{*\dagger\dagger}$]. \\
+\underline{\textbf{Worse}: difference $>1$ and statistically significant} \\
+\texttt{2LC-MVOP-CI} [4.13, 3.33], \\
+\texttt{2LC-MVOP} [4.19, 3.38].
+}
+\\
+%%%%
+\hline
+%%%%
+$\#1$ & 50\% & weak
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{pCor-sCut} [3.73$^{*}$, 2.53$^{*\dagger\dagger}$], \\
+\texttt{pCor-pCut} [3.73$^{*}$, 2.56$^{*\dagger\dagger}$], \\
+\texttt{sCor-sCut} [3.75$^{*}$, 2.64$^{*\dagger\dagger}$], \\
+\texttt{sCor-pCut} [3.80$^{*}$, 2.55$^{*\dagger\dagger}$]. \\
+\underline{\textbf{Worse}: difference $>1$ and statistically significant} \\
+\texttt{2LC-MVOP-CI} [4.76, 3.58], \\
+\texttt{2LC-MVOP} [5.02, 4.05].
+}
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{pCor-pCut} [1.74$^{*}$, 0.48$^{*\dagger\dagger}$], \\
+\texttt{sCor-pCut} [1.78$^{*}$, 0.37$^{*\dagger\dagger}$], \\
+\texttt{pCor-sCut} [1.97, 0.62$^{*\dagger\dagger}$], \\
+\texttt{sCor-sCut} [1.98, 0.54$^{*\dagger\dagger}$]. \\
+\underline{\textbf{Worse}: difference $>1$ and statistically significant} \\
+\texttt{2LC-MVOP} [3.36, 2.37], \\
+\texttt{2LC-MVOP-CI} [4.34, 3.83].
+}
+\\
+%%%%
+\hline
+%%%%
+$\#1$ & 50\% & clinical
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{pCor-pCut} [3.91$^{*}$, 3.09$^{*\dagger\dagger}$], \\
+\texttt{sCor-sCut} [4.03$^{*}$, 3.26$^{*\dagger\dagger}$], \\
+\texttt{sCor-pCut} [4.04$^{*}$, 3.05$^{*\dagger\dagger}$], \\
+\texttt{pCor-sCut} [4.21, 3.52$^{*\dagger\dagger}$]. \\
+\underline{\textbf{Worse}: difference $>1$ and statistically significant} \\
+\texttt{2LC-MVOP-CI} [5.07, 4.33], \\
+\texttt{2LC-MVOP} [5.28, 4.64].
+}
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{pCor-pCut} [1.72$^{*}$, 0.61$^{*\dagger\dagger}$], \\
+\texttt{sCor-pCut} [1.72$^{*}$, 0.68$^{*\dagger\dagger}$], \\
+\texttt{pCor-sCut} [1.78$^{*}$, 0.66$^{*\dagger\dagger}$], \\
+\texttt{sCor-sCut} [1.85$^{*}$, 0.71$^{*\dagger\dagger}$]. \\
+\underline{\textbf{Worse}: difference $>1$ and statistically significant} \\
+\texttt{2LC-MVOP} [3.51, 2.79], \\
+\texttt{2LC-MVOP-CI} [3.57, 3.05].
+}
+\\
+%%%%
+\hline
+%%%%
+$\#2$ & 10\% & weak
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{sCor-pCut} [3.73$^{*}$, 2.62$^{*\dagger\dagger}$], \\
+\texttt{pCor-pCut} [3.83$^{*}$, 2.72$^{*\dagger\dagger}$], \\
+\texttt{pCor-sCut} [3.84$^{*}$, 2.75$^{*\dagger\dagger}$], \\
+\texttt{sCor-sCut} [3.95$^{*}$, 2.75$^{*\dagger\dagger}$]. \\
+\underline{\textbf{Worse}: difference $>1$ and statistically significant} \\
+\texttt{2LC-MVOP-CI} [5.06, 4.03], \\
+\texttt{2LC-MVOP} [5.06, 4.10].
+}
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{sCor-pCut} [2.39$^{*}$, 0.83$^{*\dagger\dagger}$], \\
+\texttt{pCor-pCut} [2.45$^{*}$, 0.91$^{*\dagger\dagger}$], \\
+\texttt{sCor-sCut} [2.73, 1.47$^{*\dagger}$], \\
+\texttt{pCor-sCut} [2.76, 1.42$^{*\dagger}$]. \\
+\underline{\textbf{Worse}: difference $>1$ and statistically significant} \\
+\texttt{2LC-MVOP-CI} [3.83, 2.81], \\
+\texttt{2LC-MVOP} [3.94, 2.86].
+}
+\\
+%%%%
+\hline
+%%%%
+$\#2$ & 10\% & clinical
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{pCor-pCut} [3.83$^{*}$, 2.92$^{*\dagger\dagger}$], \\
+\texttt{sCor-pCut} [3.85$^{*}$, 2.82$^{*\dagger\dagger}$], \\
+\texttt{pCor-sCut} [3.90$^{*}$, 3.23$^{*\dagger\dagger}$], \\
+\texttt{sCor-sCut} [3.92$^{*}$, 3.15$^{*\dagger\dagger}$]. \\
+\underline{\textbf{Worse}: difference $>1$ and statistically significant} \\
+\texttt{2LC-MVOP-CI} [5.09, 4.39], \\
+\texttt{2LC-MVOP} [5.14, 4.49].
+}
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{pCor-pCut} [2.19$^{*}$, 0.88$^{*\dagger\dagger}$], \\
+\texttt{sCor-pCut} [2.24$^{*}$, 0.92$^{*\dagger\dagger}$], \\
+\texttt{pCor-sCut} [2.50, 1.28$^{*\dagger\dagger}$], \\
+\texttt{sCor-sCut} [2.64, 1.45$^{*\dagger}$]. \\
+\underline{\textbf{Worse}: difference $>1$ and statistically significant} \\
+\texttt{2LC-MVOP-CI} [3.76, 2.99], \\
+\texttt{2LC-MVOP} [3.96, 3.10].
+}
+\\
+%%%%
+\hline
+%%%%
+$\#2$ & 50\% & weak
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{sCor-pCut} [3.72$^{*}$, 2.40$^{*\dagger\dagger}$], \\
+\texttt{pCor-sCut} [3.77$^{*}$, 2.67$^{*\dagger\dagger}$], \\
+\texttt{pCor-pCut} [3.80$^{*}$, 2.51$^{*\dagger\dagger}$], \\
+\texttt{sCor-sCut} [3.82$^{*}$, 2.62$^{*\dagger\dagger}$]. \\
+\underline{\textbf{Worse}: difference $>1$ and statistically significant} \\
+\texttt{2LC-MVOP-CI} [4.79, 3.55], \\
+\texttt{2LC-MVOP} [4.85, 3.75].
+}
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{sCor-pCut} [2.07$^{*}$, 0.49$^{*\dagger\dagger}$], \\
+\texttt{pCor-sCut} [2.12$^{*}$, 0.61$^{*\dagger\dagger}$], \\
+\texttt{pCor-pCut} [2.12$^{*}$, 0.47$^{*\dagger\dagger}$], \\
+\texttt{sCor-sCut} [2.20$^{*}$, 0.60$^{*\dagger\dagger}$]. \\
+\underline{\textbf{Worse}: difference $>1$ and statistically significant} \\
+\texttt{2LC-MVOP} [3.15, 2.15], \\
+\texttt{2LC-MVOP-CI} [3.60, 3.05].
+}
+\\
+%%%%
+\hline
+%%%%
+$\#2$ & 50\% & clinical
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{sCor-pCut} [3.63$^{*}$, 2.71$^{*\dagger\dagger}$], \\
+\texttt{pCor-pCut} [3.65$^{*}$, 2.82$^{*\dagger\dagger}$], \\
+\texttt{pCor-sCut} [3.86, 3.02$^{*\dagger\dagger}$], \\
+\texttt{sCor-sCut} [3.88, 3.00$^{*\dagger\dagger}$]. \\
+\underline{\textbf{Worse}: difference $>1$ and statistically significant} \\
+\texttt{2LC-MVOP-CI} [4.91, 4.08], \\
+\texttt{2LC-MVOP} [5.01, 4.27].
+}
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{sCor-pCut} [1.80$^{*}$, 0.58$^{*\dagger\dagger}$], \\
+\texttt{pCor-pCut} [1.84$^{*}$, 0.56$^{*\dagger\dagger}$], \\
+\texttt{pCor-sCut} [2.00$^{*}$, 0.50$^{*\dagger\dagger}$], \\
+\texttt{sCor-sCut} [2.02, 0.67$^{*\dagger\dagger}$]. \\
+\underline{\textbf{Worse}: difference $>1$ and statistically significant} \\
+\texttt{2LC-MVOP-CI} [3.00, 2.31], \\
+\texttt{2LC-MVOP} [3.25, 2.49].
+}
+\\
+%%%%
+\hline
+%%%%
+\hline
+%%%%
+\end{tabular}
 \end{table}
 %%%%
 %%%%
 %%%%
 %%%%
-
-
 %%%%
 %%%%
 %%%%
 %%%%
 \begin{table}[H]
-%%%%
 \centering
-%%%%
 \caption{\footnotesize{
-    Simulation study: model rankings by overall RMSE for DGMs 3 and 4 (CLC-MVOP, separate cutpoints).
+    Simulation study: overall mean RMSE and mean absolute bias, DGMs $\#3$ and $\#4$.
 }}
 \label{table_sim_ranking_DGMs_3_4}
-%%%%
-\renewcommand{\arraystretch}{1.15}
-\resizebox{\textwidth}{!}{%
-%%%%
-\begin{tabular}{ll|l|l}
-%%%%
-\hline
-\hline
-$V$ & Prior & $N = 500$ & $N = 7500$ \\
-%%%%
-\hline
-\hline
-\multicolumn{4}{l}{\textit{DGM 3: CLC-MVOP, pooled correlations, separate cutpoints}} \\
-\hline
-%%%%
-10\% & weak & \makecell[tl]{\textbf{Best (4.14--4.23):} \\ poolCorr/sepCut [4.14, 3.16], sepCorr/poolCut [4.18, 3.21], \\ poolCorr/poolCut [4.22, 3.28], sepCorr/sepCut [4.23, 3.20]. \\[2pt] \textbf{Worse (4.97--4.99):} \\ 2LC-MVOP corr [4.97, 4.24], 2LC-MVOP CI [4.99, 4.22].} & \makecell[tl]{\textbf{Best (2.61--2.67):} \\ poolCorr/sepCut [2.61, 1.45], poolCorr/poolCut [2.62, 1.44], \\ sepCorr/poolCut [2.63, 1.45], sepCorr/sepCut [2.67, 1.54]. \\[2pt] \textbf{Worse (3.61--3.90):} \\ 2LC-MVOP CI [3.61, 2.32], 2LC-MVOP corr [3.90, 2.88].} \\
-%%%%
-\hline
-%%%%
-10\% & clinical & \makecell[tl]{\textbf{Best (4.42--4.50):} \\ poolCorr/sepCut [4.42, 3.75], sepCorr/poolCut [4.48, 3.77], \\ poolCorr/poolCut [4.48, 3.78], sepCorr/sepCut [4.50, 3.78]. \\[2pt] \textbf{Worse (5.18--5.20):} \\ 2LC-MVOP CI [5.18, 4.70], 2LC-MVOP corr [5.20, 4.74].} & \makecell[tl]{\textbf{Best (2.61--2.69):} \\ poolCorr/poolCut [2.61, 1.70], poolCorr/sepCut [2.63, 1.72], \\ sepCorr/sepCut [2.68, 1.78], sepCorr/poolCut [2.69, 1.82]. \\[2pt] \textbf{Worse (3.63--4.03):} \\ 2LC-MVOP CI [3.63, 2.76], 2LC-MVOP corr [4.03, 3.23].} \\
-%%%%
-\hline
-%%%%
-50\% & weak & \makecell[tl]{\textbf{Best (4.06--4.10):} \\ sepCorr/sepCut [4.06, 2.84], sepCorr/poolCut [4.06, 2.90], \\ poolCorr/poolCut [4.06, 2.86], poolCorr/sepCut [4.10, 2.83]. \\[2pt] \textbf{Worse (4.72--4.81):} \\ 2LC-MVOP CI [4.72, 3.65], 2LC-MVOP corr [4.81, 3.84].} & \makecell[tl]{\textbf{Best (2.18--2.20):} \\ sepCorr/poolCut [2.18, 1.33], poolCorr/sepCut [2.18, 1.23], \\ sepCorr/sepCut [2.19, 1.24], poolCorr/poolCut [2.20, 1.32]. \\[2pt] \textbf{Worse (3.17--4.11):} \\ 2LC-MVOP corr [3.17, 2.20], 2LC-MVOP CI [4.11, 3.42].} \\
-%%%%
-\hline
-%%%%
-50\% & clinical & \makecell[tl]{\textbf{Best (4.19--4.35):} \\ poolCorr/poolCut [4.19, 3.43], sepCorr/sepCut [4.27, 3.45], \\ sepCorr/poolCut [4.27, 3.47], poolCorr/sepCut [4.35, 3.47]. \\[2pt] \textbf{Worse (5.04--5.14):} \\ 2LC-MVOP CI [5.04, 4.36], 2LC-MVOP corr [5.14, 4.47].} & \makecell[tl]{\textbf{Best (2.20--2.28):} \\ poolCorr/poolCut [2.20, 1.41], poolCorr/sepCut [2.23, 1.41], \\ sepCorr/poolCut [2.26, 1.46], sepCorr/sepCut [2.28, 1.47]. \\[2pt] \textbf{Worse (3.25--3.44):} \\ 2LC-MVOP CI [3.25, 2.52], 2LC-MVOP corr [3.44, 2.69].} \\
-%%%%
-\hline
-\multicolumn{4}{l}{\textit{DGM 4: CLC-MVOP, separate correlations, separate cutpoints}} \\
-\hline
-%%%%
-10\% & weak & \makecell[tl]{\textbf{Best (3.91--4.14):} \\ sepCorr/sepCut [3.91, 2.88], poolCorr/sepCut [3.97, 2.92], \\ poolCorr/poolCut [4.09, 2.97], sepCorr/poolCut [4.14, 2.95]. \\[2pt] \textbf{Worse (4.72--4.81):} \\ 2LC-MVOP corr [4.72, 3.89], 2LC-MVOP CI [4.81, 3.90].} & \makecell[tl]{\textbf{Best (2.71--2.87):} \\ poolCorr/sepCut [2.71, 1.17], poolCorr/poolCut [2.72, 1.13], \\ sepCorr/sepCut [2.75, 1.32], sepCorr/poolCut [2.87, 1.37]. \\[2pt] \textbf{Worse (3.76--3.92):} \\ 2LC-MVOP CI [3.76, 2.78], 2LC-MVOP corr [3.92, 2.70].} \\
-%%%%
-\hline
-%%%%
-10\% & clinical & \makecell[tl]{\textbf{Best (4.09--4.26):} \\ poolCorr/sepCut [4.09, 3.29], sepCorr/sepCut [4.13, 3.28], \\ poolCorr/poolCut [4.25, 3.33], sepCorr/poolCut [4.26, 3.31]. \\[2pt] \textbf{Worse (4.84--4.85):} \\ 2LC-MVOP CI [4.84, 4.26], 2LC-MVOP corr [4.85, 4.31].} & \makecell[tl]{\textbf{Best (2.72--2.87):} \\ sepCorr/sepCut [2.72, 1.47], poolCorr/sepCut [2.75, 1.40], \\ poolCorr/poolCut [2.80, 1.56], sepCorr/poolCut [2.87, 1.62]. \\[2pt] \textbf{Worse (3.66--3.87):} \\ 2LC-MVOP CI [3.66, 2.82], 2LC-MVOP corr [3.87, 2.94].} \\
-%%%%
-\hline
-%%%%
-50\% & weak & \makecell[tl]{\textbf{Best (3.98--4.05):} \\ poolCorr/sepCut [3.98, 2.61], sepCorr/sepCut [4.03, 2.65], \\ poolCorr/poolCut [4.04, 2.66], sepCorr/poolCut [4.05, 2.62]. \\[2pt] \textbf{Worse (4.51--4.69):} \\ 2LC-MVOP CI [4.51, 3.28], 2LC-MVOP corr [4.69, 3.47].} & \makecell[tl]{\textbf{Best (2.13--2.21):} \\ poolCorr/poolCut [2.13, 1.05], poolCorr/sepCut [2.13, 0.85], \\ sepCorr/sepCut [2.19, 0.93], sepCorr/poolCut [2.21, 1.07]. \\[2pt] \textbf{Worse (3.16--4.22):} \\ 2LC-MVOP corr [3.16, 2.19], 2LC-MVOP CI [4.22, 3.73].} \\
-%%%%
-\hline
-%%%%
-50\% & clinical & \makecell[tl]{\textbf{Best (4.03--4.15):} \\ sepCorr/poolCut [4.03, 2.98], poolCorr/poolCut [4.08, 2.96], \\ sepCorr/sepCut [4.14, 3.07], poolCorr/sepCut [4.15, 3.07]. \\[2pt] \textbf{Worse (4.59--4.76):} \\ 2LC-MVOP CI [4.59, 3.76], 2LC-MVOP corr [4.76, 3.99].} & \makecell[tl]{\textbf{Best (2.11--2.14):} \\ poolCorr/sepCut [2.11, 0.96], sepCorr/sepCut [2.12, 0.95], \\ poolCorr/poolCut [2.14, 1.07], sepCorr/poolCut [2.14, 1.07]. \\[2pt] \textbf{Worse (3.18--3.56):} \\ 2LC-MVOP corr [3.18, 2.39], 2LC-MVOP CI [3.56, 3.06].} \\
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{0.88}
+\renewcommand{\cellset}{\renewcommand{\arraystretch}{0.90}\setlength{\extrarowheight}{0pt}}
+\begin{tabular}{@{}lll|l|l@{}}
 %%%%
 \hline
 \hline
 %%%%
-\end{tabular}}
+DGM & $N_{v}$ & Priors & $N=500$ & $N=7500$ \\
 %%%%
-\par\vspace{2pt}
+\hline
 %%%%
-{\raggedright\scriptfootnotesize
-    DGM 3 generates data from CLC-MVOP with pooled correlations and separate cutpoints; DGM 4 uses separate
-    correlations and separate cutpoints. Entries show overall mean RMSE and overall mean absolute bias in
-    brackets as [RMSE, $|$bias$|$], in percentage points (pp), averaged equally over middle-band Se, Sp, and the
-    five prevalences. Within each scenario, Best lists the lowest-RMSE model together with every model within
-    $1.96\sqrt{\text{MCSE}_{1}^{2}+\text{MCSE}_{2}^{2}}$ of it (using unrounded values); Worse lists the
-    remaining models. Models are ranked from lowest to highest overall RMSE. Short labels denote the four
-    CLC-MVOP specifications (poolCorr/poolCut, sepCorr/poolCut, poolCorr/sepCut, sepCorr/sepCut, where
-    poolCorr/sepCorr indicate pooled or class-specific correlations and poolCut/sepCut indicate pooled or
-    class-specific cutpoints) and the two separate two-class models (2LC-MVOP corr and 2LC-MVOP CI). $N$ =
-    sample size; $V$ = verification fraction (share of individuals receiving a reference test); weak = weakly
-    informative priors (Se and Sp prior standard deviations multiplied by $1.5$); clinical = clinically informed
-    APMS 2007 priors; MCSE = Monte Carlo standard error; Se = sensitivity; Sp = specificity.
-\par}
+\multicolumn{5}{@{}l@{}}{\begin{minipage}{\textwidth}
 %%%%
+\footnotesize\raggedright{
+    Model [\textbf{mean RMSE, mean absolute bias}] in percentage points.
+    %%
+    Differences are relative to the minimum for each measure in the same scenario, before rounding.
+    %%
+    $^{*}$Lowest or not significantly higher, for either measure.
+    %%
+    For absolute bias only: $^{\dagger\dagger}$difference $\leq 0.5$;
+    $^{\dagger}$borderline ($>0.5$ to $1$); no dagger: difference $>1$.
+    %%
+    No symbol on absolute bias: difference $>1$, and statistically significant.
+}
+\end{minipage}} \\
+%%%%
+\hline
+\hline
+%%%%
+$\#3$ & 10\% & weak
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{pCor-sCut} [4.16$^{*}$, 3.22$^{*\dagger\dagger}$], \\
+\texttt{sCor-pCut} [4.17$^{*}$, 3.25$^{*\dagger\dagger}$], \\
+\texttt{pCor-pCut} [4.18$^{*}$, 3.36$^{*\dagger\dagger}$], \\
+\texttt{sCor-sCut} [4.21$^{*}$, 3.21$^{*\dagger\dagger}$]. \\
+\underline{\textbf{Borderline}: $0.5 <$ difference $\leq 1$} \\
+\texttt{2LC-MVOP-CI} [4.97, 4.07$^{*\dagger}$], \\
+\texttt{2LC-MVOP} [4.98, 4.10$^{\dagger}$].
+}
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{pCor-sCut} [2.55$^{*}$, 1.45$^{*\dagger\dagger}$], \\
+\texttt{sCor-sCut} [2.64$^{*}$, 1.60$^{*\dagger\dagger}$], \\
+\texttt{pCor-pCut} [2.69$^{*}$, 1.56$^{*\dagger\dagger}$], \\
+\texttt{sCor-pCut} [2.69$^{*}$, 1.54$^{*\dagger\dagger}$]. \\
+\underline{\textbf{Worse}: difference $>1$ and statistically significant} \\
+\texttt{2LC-MVOP-CI} [3.61, 2.29$^{\dagger}$], \\
+\texttt{2LC-MVOP} [3.94, 2.87].
+}
+\\
+%%%%
+\hline
+%%%%
+$\#3$ & 10\% & clinical
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{pCor-pCut} [4.43$^{*}$, 3.78$^{*\dagger\dagger}$], \\
+\texttt{sCor-pCut} [4.48$^{*}$, 3.79$^{*\dagger\dagger}$], \\
+\texttt{sCor-sCut} [4.49$^{*}$, 3.81$^{*\dagger\dagger}$], \\
+\texttt{pCor-sCut} [4.53$^{*}$, 3.85$^{*\dagger\dagger}$]. \\
+\underline{\textbf{Borderline}: $0.5 <$ difference $\leq 1$} \\
+\texttt{2LC-MVOP} [5.16, 4.59$^{\dagger}$], \\
+\texttt{2LC-MVOP-CI} [5.20, 4.66$^{\dagger}$].
+}
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{pCor-sCut} [2.60$^{*}$, 1.70$^{*\dagger\dagger}$], \\
+\texttt{pCor-pCut} [2.60$^{*}$, 1.78$^{*\dagger\dagger}$], \\
+\texttt{sCor-sCut} [2.65$^{*}$, 1.73$^{*\dagger\dagger}$], \\
+\texttt{sCor-pCut} [2.74$^{*}$, 1.87$^{*\dagger\dagger}$]. \\
+\underline{\textbf{Worse}: difference $>1$ and statistically significant} \\
+\texttt{2LC-MVOP-CI} [3.65, 2.73], \\
+\texttt{2LC-MVOP} [4.05, 3.21].
+}
+\\
+%%%%
+\hline
+%%%%
+$\#3$ & 50\% & weak
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{sCor-sCut} [4.02$^{*}$, 3.03$^{*\dagger\dagger}$], \\
+\texttt{pCor-sCut} [4.05$^{*}$, 2.95$^{*\dagger\dagger}$], \\
+\texttt{sCor-pCut} [4.13$^{*}$, 2.90$^{*\dagger\dagger}$], \\
+\texttt{pCor-pCut} [4.16$^{*}$, 2.96$^{*\dagger\dagger}$]. \\
+\underline{\textbf{Borderline}: $0.5 <$ difference $\leq 1$} \\
+\texttt{2LC-MVOP-CI} [4.69, 3.63$^{*\dagger}$], \\
+\texttt{2LC-MVOP} [4.82, 3.81$^{\dagger}$].
+}
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{sCor-sCut} [2.20$^{*}$, 1.29$^{*\dagger\dagger}$], \\
+\texttt{pCor-sCut} [2.21$^{*}$, 1.28$^{*\dagger\dagger}$], \\
+\texttt{sCor-pCut} [2.24$^{*}$, 1.37$^{*\dagger\dagger}$], \\
+\texttt{pCor-pCut} [2.27$^{*}$, 1.45$^{*\dagger\dagger}$]. \\
+\underline{\textbf{Borderline}: $0.5 <$ difference $\leq 1$} \\
+\texttt{2LC-MVOP} [3.05, 2.06$^{\dagger}$]. \\
+\underline{\textbf{Worse}: difference $>1$ and statistically significant} \\
+\texttt{2LC-MVOP-CI} [4.12, 3.45].
+}
+\\
+%%%%
+\hline
+%%%%
+$\#3$ & 50\% & clinical
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{sCor-pCut} [4.18$^{*}$, 3.48$^{*\dagger\dagger}$], \\
+\texttt{pCor-pCut} [4.31$^{*}$, 3.59$^{*\dagger\dagger}$], \\
+\texttt{pCor-sCut} [4.38$^{*}$, 3.64$^{*\dagger\dagger}$], \\
+\texttt{sCor-sCut} [4.42, 3.69$^{*\dagger\dagger}$]. \\
+\underline{\textbf{Borderline}: $0.5 <$ difference $\leq 1$} \\
+\texttt{2LC-MVOP-CI} [5.05, 4.34$^{\dagger}$], \\
+\texttt{2LC-MVOP} [5.13, 4.45$^{\dagger}$].
+}
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{pCor-sCut} [2.20$^{*}$, 1.44$^{*\dagger\dagger}$], \\
+\texttt{sCor-sCut} [2.26$^{*}$, 1.44$^{*\dagger\dagger}$], \\
+\texttt{pCor-pCut} [2.29$^{*}$, 1.52$^{*\dagger\dagger}$], \\
+\texttt{sCor-pCut} [2.34$^{*}$, 1.58$^{*\dagger\dagger}$]. \\
+\underline{\textbf{Worse}: difference $>1$ and statistically significant} \\
+\texttt{2LC-MVOP-CI} [3.27, 2.61], \\
+\texttt{2LC-MVOP} [3.39, 2.61].
+}
+\\
+%%%%
+\hline
+%%%%
+$\#4$ & 10\% & weak
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{sCor-sCut} [3.81$^{*}$, 2.87$^{*\dagger\dagger}$], \\
+\texttt{pCor-sCut} [3.95$^{*}$, 2.93$^{*\dagger\dagger}$], \\
+\texttt{pCor-pCut} [4.07, 2.97$^{*\dagger\dagger}$], \\
+\texttt{sCor-pCut} [4.09, 2.90$^{*\dagger\dagger}$]. \\
+\underline{\textbf{Borderline}: $0.5 <$ difference $\leq 1$} \\
+\texttt{2LC-MVOP} [4.71, 3.83$^{\dagger}$], \\
+\texttt{2LC-MVOP-CI} [4.76, 3.81$^{\dagger}$].
+}
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{pCor-pCut} [2.74$^{*}$, 1.15$^{*\dagger\dagger}$], \\
+\texttt{sCor-sCut} [2.76$^{*}$, 1.39$^{*\dagger\dagger}$], \\
+\texttt{pCor-sCut} [2.77$^{*}$, 1.22$^{*\dagger\dagger}$], \\
+\texttt{sCor-pCut} [2.90$^{*}$, 1.32$^{*\dagger\dagger}$]. \\
+\underline{\textbf{Borderline}: $0.5 <$ difference $\leq 1$} \\
+\texttt{2LC-MVOP-CI} [3.71, 2.68]. \\
+\underline{\textbf{Worse}: difference $>1$ and statistically significant} \\
+\texttt{2LC-MVOP} [3.78, 2.65].
+}
+\\
+%%%%
+\hline
+%%%%
+$\#4$ & 10\% & clinical
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{pCor-sCut} [3.98$^{*}$, 3.30$^{*\dagger\dagger}$], \\
+\texttt{sCor-sCut} [4.01$^{*}$, 3.31$^{*\dagger\dagger}$], \\
+\texttt{sCor-pCut} [4.18$^{*}$, 3.26$^{*\dagger\dagger}$], \\
+\texttt{pCor-pCut} [4.21, 3.26$^{*\dagger\dagger}$]. \\
+\underline{\textbf{Borderline}: $0.5 <$ difference $\leq 1$} \\
+\texttt{2LC-MVOP} [4.79, 4.22$^{\dagger}$], \\
+\texttt{2LC-MVOP-CI} [4.80, 4.19$^{\dagger}$].
+}
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{sCor-sCut} [2.75$^{*}$, 1.50$^{*\dagger\dagger}$], \\
+\texttt{pCor-sCut} [2.85$^{*}$, 1.49$^{*\dagger\dagger}$], \\
+\texttt{sCor-pCut} [2.87$^{*}$, 1.64$^{*\dagger\dagger}$], \\
+\texttt{pCor-pCut} [2.88$^{*}$, 1.56$^{*\dagger\dagger}$]. \\
+\underline{\textbf{Borderline}: $0.5 <$ difference $\leq 1$} \\
+\texttt{2LC-MVOP-CI} [3.65, 2.82], \\
+\texttt{2LC-MVOP} [3.75, 2.87].
+}
+\\
+%%%%
+\hline
+%%%%
+$\#4$ & 50\% & weak
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{pCor-sCut} [3.74$^{*}$, 2.60$^{*\dagger\dagger}$], \\
+\texttt{sCor-sCut} [3.80$^{*}$, 2.65$^{*\dagger\dagger}$], \\
+\texttt{pCor-pCut} [3.93$^{*}$, 2.67$^{*\dagger\dagger}$], \\
+\texttt{sCor-pCut} [3.96, 2.63$^{*\dagger\dagger}$]. \\
+\underline{\textbf{Borderline}: $0.5 <$ difference $\leq 1$} \\
+\texttt{2LC-MVOP-CI} [4.51, 3.32$^{*\dagger}$], \\
+\texttt{2LC-MVOP} [4.60, 3.41$^{*\dagger}$].
+}
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{pCor-sCut} [2.10$^{*}$, 0.84$^{*\dagger\dagger}$], \\
+\texttt{pCor-pCut} [2.11$^{*}$, 1.03$^{*\dagger\dagger}$], \\
+\texttt{sCor-sCut} [2.19$^{*}$, 0.97$^{*\dagger\dagger}$], \\
+\texttt{sCor-pCut} [2.20$^{*}$, 1.07$^{*\dagger\dagger}$]. \\
+\underline{\textbf{Worse}: difference $>1$ and statistically significant} \\
+\texttt{2LC-MVOP} [3.14, 2.14], \\
+\texttt{2LC-MVOP-CI} [4.32, 3.81].
+}
+\\
+%%%%
+\hline
+%%%%
+$\#4$ & 50\% & clinical
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{sCor-pCut} [3.79$^{*}$, 2.96$^{*\dagger\dagger}$], \\
+\texttt{pCor-sCut} [3.87$^{*}$, 3.08$^{*\dagger\dagger}$], \\
+\texttt{sCor-sCut} [3.94$^{*}$, 3.08$^{*\dagger\dagger}$], \\
+\texttt{pCor-pCut} [3.98$^{*}$, 3.04$^{*\dagger\dagger}$]. \\
+\underline{\textbf{Borderline}: $0.5 <$ difference $\leq 1$} \\
+\texttt{2LC-MVOP-CI} [4.60, 3.77$^{*\dagger}$], \\
+\texttt{2LC-MVOP} [4.68, 3.90$^{\dagger}$].
+}
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{pCor-sCut} [2.05$^{*}$, 0.92$^{*\dagger\dagger}$], \\
+\texttt{sCor-sCut} [2.06$^{*}$, 0.96$^{*\dagger\dagger}$], \\
+\texttt{pCor-pCut} [2.17$^{*}$, 1.09$^{*\dagger\dagger}$], \\
+\texttt{sCor-pCut} [2.18$^{*}$, 1.01$^{*\dagger\dagger}$]. \\
+\underline{\textbf{Worse}: difference $>1$ and statistically significant} \\
+\texttt{2LC-MVOP} [3.18, 2.38], \\
+\texttt{2LC-MVOP-CI} [3.55, 3.02].
+}
+\\
+%%%%
+\hline
+%%%%
+\hline
+%%%%
+\end{tabular}
 \end{table}
 %%%%
 %%%%
 %%%%
 %%%%
-
-
 %%%%
 %%%%
 %%%%
 %%%%
 \begin{table}[H]
-%%%%
 \centering
-%%%%
 \caption{\footnotesize{
-    Simulation study: model rankings by overall RMSE for DGMs 5 and 6 (2LC-MVOP, independent conditions).
+    Simulation study: overall mean RMSE and mean absolute bias, DGMs $\#5$ and $\#6$.
 }}
 \label{table_sim_ranking_DGMs_5_6}
-%%%%
-\renewcommand{\arraystretch}{1.15}
-\resizebox{\textwidth}{!}{%
-%%%%
-\begin{tabular}{ll|l|l}
-%%%%
-\hline
-\hline
-$V$ & Prior & $N = 500$ & $N = 7500$ \\
-%%%%
-\hline
-\hline
-\multicolumn{4}{l}{\textit{DGM 5: 2LC-MVOP, correlated tests (independent conditions)}} \\
-\hline
-%%%%
-10\% & weak & \makecell[tl]{\textbf{Best (3.05--3.13):} \\ 2LC-MVOP corr [3.05, 1.94], 2LC-MVOP CI [3.13, 2.00]. \\[2pt] \textbf{Worse (3.79--3.96):} \\ sepCorr/sepCut [3.79, 2.78], poolCorr/sepCut [3.83, 2.79], \\ poolCorr/poolCut [3.92, 2.86], sepCorr/poolCut [3.96, 2.91].} & \makecell[tl]{\textbf{Best (2.51):} \\ 2LC-MVOP corr [2.51, 1.20]. \\[2pt] \textbf{Worse (2.86--3.38):} \\ 2LC-MVOP CI [2.86, 1.85], poolCorr/poolCut [3.21, 2.01], \\ poolCorr/sepCut [3.24, 1.92], sepCorr/poolCut [3.30, 2.13], \\ sepCorr/sepCut [3.38, 2.08].} \\
-%%%%
-\hline
-%%%%
-10\% & clinical & \makecell[tl]{\textbf{Best (3.09--3.10):} \\ 2LC-MVOP CI [3.09, 2.42], 2LC-MVOP corr [3.10, 2.45]. \\[2pt] \textbf{Worse (3.81--3.85):} \\ sepCorr/sepCut [3.81, 3.15], poolCorr/sepCut [3.84, 3.16], \\ sepCorr/poolCut [3.85, 3.18], poolCorr/poolCut [3.85, 3.16].} & \makecell[tl]{\textbf{Best (2.38):} \\ 2LC-MVOP corr [2.38, 1.38]. \\[2pt] \textbf{Worse (2.56--3.03):} \\ 2LC-MVOP CI [2.56, 1.69], poolCorr/poolCut [2.83, 1.99], \\ sepCorr/poolCut [2.87, 2.06], poolCorr/sepCut [2.97, 2.09], \\ sepCorr/sepCut [3.03, 2.16].} \\
-%%%%
-\hline
-%%%%
-50\% & weak & \makecell[tl]{\textbf{Best (3.09--3.19):} \\ 2LC-MVOP corr [3.09, 1.65], 2LC-MVOP CI [3.19, 1.62]. \\[2pt] \textbf{Worse (3.87--4.01):} \\ sepCorr/sepCut [3.87, 2.65], poolCorr/sepCut [3.89, 2.59], \\ sepCorr/poolCut [3.93, 2.71], poolCorr/poolCut [4.01, 2.74].} & \makecell[tl]{\textbf{Best (1.87):} \\ 2LC-MVOP corr [1.87, 0.82]. \\[2pt] \textbf{Worse (2.40--3.77):} \\ poolCorr/poolCut [2.40, 1.33], poolCorr/sepCut [2.45, 1.45], \\ sepCorr/sepCut [2.47, 1.45], sepCorr/poolCut [2.49, 1.45], \\ 2LC-MVOP CI [3.77, 3.09].} \\
-%%%%
-\hline
-%%%%
-50\% & clinical & \makecell[tl]{\textbf{Best (3.06--3.12):} \\ 2LC-MVOP corr [3.06, 2.14], 2LC-MVOP CI [3.12, 2.12]. \\[2pt] \textbf{Worse (3.77--3.78):} \\ sepCorr/poolCut [3.77, 2.99], sepCorr/sepCut [3.77, 2.97], \\ poolCorr/poolCut [3.78, 2.98], poolCorr/sepCut [3.78, 2.96].} & \makecell[tl]{\textbf{Best (1.84):} \\ 2LC-MVOP corr [1.84, 1.04]. \\[2pt] \textbf{Worse (2.42--2.57):} \\ poolCorr/poolCut [2.42, 1.58], poolCorr/sepCut [2.43, 1.68], \\ sepCorr/poolCut [2.44, 1.62], sepCorr/sepCut [2.52, 1.81], \\ 2LC-MVOP CI [2.57, 1.88].} \\
-%%%%
-\hline
-\multicolumn{4}{l}{\textit{DGM 6: 2LC-MVOP, conditionally independent tests (independent conditions)}} \\
-\hline
-%%%%
-10\% & weak & \makecell[tl]{\textbf{Best (3.20--3.24):} \\ 2LC-MVOP CI [3.20, 1.90], 2LC-MVOP corr [3.24, 1.95]. \\[2pt] \textbf{Worse (3.57--3.77):} \\ sepCorr/poolCut [3.57, 2.34], poolCorr/poolCut [3.61, 2.34], \\ poolCorr/sepCut [3.67, 2.46], sepCorr/sepCut [3.77, 2.53].} & \makecell[tl]{\textbf{Best (2.23--2.37):} \\ 2LC-MVOP CI [2.23, 0.86], 2LC-MVOP corr [2.37, 1.10]. \\[2pt] \textbf{Worse (3.07--3.35):} \\ sepCorr/poolCut [3.07, 1.76], poolCorr/poolCut [3.14, 1.75], \\ sepCorr/sepCut [3.31, 1.87], poolCorr/sepCut [3.35, 1.86].} \\
-%%%%
-\hline
-%%%%
-10\% & clinical & \makecell[tl]{\textbf{Best (3.06):} \\ 2LC-MVOP corr [3.06, 2.19], 2LC-MVOP CI [3.06, 2.16]. \\[2pt] \textbf{Worse (3.35--3.46):} \\ sepCorr/poolCut [3.35, 2.53], poolCorr/poolCut [3.41, 2.58], \\ sepCorr/sepCut [3.45, 2.63], poolCorr/sepCut [3.46, 2.63].} & \makecell[tl]{\textbf{Best (2.14--2.21):} \\ 2LC-MVOP CI [2.14, 1.12], 2LC-MVOP corr [2.21, 1.29]. \\[2pt] \textbf{Worse (2.74--3.09):} \\ poolCorr/poolCut [2.74, 1.83], sepCorr/poolCut [2.75, 1.84], \\ poolCorr/sepCut [3.08, 2.09], sepCorr/sepCut [3.09, 2.14].} \\
-%%%%
-\hline
-%%%%
-50\% & weak & \makecell[tl]{\textbf{Best (3.35--3.60):} \\ 2LC-MVOP CI [3.35, 1.71], 2LC-MVOP corr [3.37, 1.78], \\ poolCorr/poolCut [3.60, 2.00]. \\[2pt] \textbf{Worse (3.70--3.73):} \\ sepCorr/poolCut [3.70, 2.13], sepCorr/sepCut [3.71, 2.16], \\ poolCorr/sepCut [3.73, 2.19].} & \makecell[tl]{\textbf{Best (1.65--1.70):} \\ 2LC-MVOP CI [1.65, 0.44], 2LC-MVOP corr [1.70, 0.56]. \\[2pt] \textbf{Worse (2.42--2.69):} \\ poolCorr/poolCut [2.42, 1.19], poolCorr/sepCut [2.58, 1.34], \\ sepCorr/poolCut [2.65, 1.37], sepCorr/sepCut [2.69, 1.42].} \\
-%%%%
-\hline
-%%%%
-50\% & clinical & \makecell[tl]{\textbf{Best (3.16--3.19):} \\ 2LC-MVOP CI [3.16, 2.12], 2LC-MVOP corr [3.19, 2.17]. \\[2pt] \textbf{Worse (3.50--3.60):} \\ poolCorr/poolCut [3.50, 2.55], sepCorr/poolCut [3.57, 2.54], \\ sepCorr/sepCut [3.59, 2.61], poolCorr/sepCut [3.60, 2.61].} & \makecell[tl]{\textbf{Best (1.62--1.64):} \\ 2LC-MVOP CI [1.62, 0.64], 2LC-MVOP corr [1.64, 0.69]. \\[2pt] \textbf{Worse (2.21--2.45):} \\ poolCorr/poolCut [2.21, 1.28], sepCorr/poolCut [2.25, 1.31], \\ poolCorr/sepCut [2.33, 1.41], sepCorr/sepCut [2.45, 1.52].} \\
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{0.88}
+\renewcommand{\cellset}{\renewcommand{\arraystretch}{0.90}\setlength{\extrarowheight}{0pt}}
+\begin{tabular}{@{}lll|l|l@{}}
 %%%%
 \hline
 \hline
 %%%%
-\end{tabular}}
+DGM & $N_{v}$ & Priors & $N=500$ & $N=7500$ \\
 %%%%
+\hline
+%%%%
+\multicolumn{5}{@{}l@{}}{\begin{minipage}{\textwidth}
+%%%%
+\footnotesize\raggedright{
+    Model [\textbf{mean RMSE, mean absolute bias}] in percentage points.
+    %%
+    Differences are relative to the minimum for each measure in the same scenario, before rounding.
+    %%
+    $^{*}$Lowest or not significantly higher, for either measure.
+    %%
+    For absolute bias only: $^{\dagger\dagger}$difference $\leq 0.5$;
+    $^{\dagger}$borderline ($>0.5$ to $1$); no dagger: difference $>1$.
+    %%
+    No symbol on absolute bias: difference $>1$, and statistically significant.
+}
+\end{minipage}} \\
+%%%%
+\hline
+\hline
+%%%%
+$\#5$ & 10\% & weak
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{2LC-MVOP} [3.09$^{*}$, 1.87$^{*\dagger\dagger}$], \\
+\texttt{2LC-MVOP-CI} [3.13$^{*}$, 1.90$^{*\dagger\dagger}$]. \\
+\underline{\textbf{Borderline}: $0.5 <$ difference $\leq 1$} \\
+\texttt{pCor-sCut} [3.78, 2.76$^{*\dagger}$], \\
+\texttt{sCor-sCut} [3.82, 2.79$^{*\dagger}$], \\
+\texttt{pCor-pCut} [3.93, 2.91], \\
+\texttt{sCor-pCut} [4.08, 3.00].
+}
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{2LC-MVOP} [2.47$^{*}$, 1.24$^{*\dagger\dagger}$], \\
+\texttt{2LC-MVOP-CI} [2.91, 1.92$^{*\dagger}$]. \\
+\underline{\textbf{Borderline}: $0.5 <$ difference $\leq 1$} \\
+\texttt{pCor-sCut} [3.19, 2.02$^{*\dagger}$], \\
+\texttt{pCor-pCut} [3.20, 1.92$^{*\dagger}$], \\
+\texttt{sCor-pCut} [3.27, 2.09$^{\dagger}$], \\
+\texttt{sCor-sCut} [3.36, 2.04$^{\dagger}$].
+}
+\\
+%%%%
+\hline
+%%%%
+$\#5$ & 10\% & clinical
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{2LC-MVOP} [3.06$^{*}$, 2.32$^{*\dagger\dagger}$], \\
+\texttt{2LC-MVOP-CI} [3.07$^{*}$, 2.33$^{*\dagger\dagger}$]. \\
+\underline{\textbf{Borderline}: $0.5 <$ difference $\leq 1$} \\
+\texttt{sCor-pCut} [3.76, 3.11$^{\dagger}$], \\
+\texttt{pCor-sCut} [3.76, 3.14$^{\dagger}$], \\
+\texttt{sCor-sCut} [3.78, 3.15$^{\dagger}$], \\
+\texttt{pCor-pCut} [3.85, 3.17$^{\dagger}$].
+}
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{2LC-MVOP} [2.47$^{*}$, 1.47$^{*\dagger\dagger}$], \\
+\texttt{2LC-MVOP-CI} [2.58$^{*}$, 1.69$^{*\dagger\dagger}$], \\
+\texttt{pCor-pCut} [2.86, 1.98$^{*\dagger}$], \\
+\texttt{sCor-pCut} [2.90, 2.07$^{*\dagger}$], \\
+\texttt{pCor-sCut} [2.90, 2.00$^{*\dagger}$]. \\
+\underline{\textbf{Borderline}: $0.5 <$ difference $\leq 1$} \\
+\texttt{sCor-sCut} [2.99, 2.14$^{*\dagger}$].
+}
+\\
+%%%%
+\hline
+%%%%
+$\#5$ & 50\% & weak
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{2LC-MVOP} [2.97$^{*}$, 1.51$^{*\dagger\dagger}$], \\
+\texttt{2LC-MVOP-CI} [3.12$^{*}$, 1.54$^{*\dagger\dagger}$]. \\
+\underline{\textbf{Borderline}: $0.5 <$ difference $\leq 1$} \\
+\texttt{sCor-pCut} [3.95, 2.70], \\
+\texttt{pCor-sCut} [3.96, 2.65]. \\
+\underline{\textbf{Worse}: difference $>1$ and statistically significant} \\
+\texttt{pCor-pCut} [4.00, 2.73], \\
+\texttt{sCor-sCut} [4.02, 2.70].
+}
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{2LC-MVOP} [1.90$^{*}$, 0.89$^{*\dagger\dagger}$]. \\
+\underline{\textbf{Borderline}: $0.5 <$ difference $\leq 1$} \\
+\texttt{pCor-pCut} [2.45, 1.42$^{*\dagger}$], \\
+\texttt{sCor-sCut} [2.47, 1.42$^{*\dagger}$], \\
+\texttt{pCor-sCut} [2.49, 1.42$^{*\dagger}$], \\
+\texttt{sCor-pCut} [2.55, 1.48$^{*\dagger}$]. \\
+\underline{\textbf{Worse}: difference $>1$ and statistically significant} \\
+\texttt{2LC-MVOP-CI} [3.96, 3.24].
+}
+\\
+%%%%
+\hline
+%%%%
+$\#5$ & 50\% & clinical
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{2LC-MVOP-CI} [2.96$^{*}$, 1.95$^{*\dagger\dagger}$], \\
+\texttt{2LC-MVOP} [3.00$^{*}$, 2.06$^{*\dagger\dagger}$]. \\
+\underline{\textbf{Borderline}: $0.5 <$ difference $\leq 1$} \\
+\texttt{sCor-sCut} [3.80, 2.98], \\
+\texttt{pCor-pCut} [3.85, 3.08], \\
+\texttt{pCor-sCut} [3.85, 2.97], \\
+\texttt{sCor-pCut} [3.90, 3.11].
+}
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{2LC-MVOP} [1.90$^{*}$, 1.00$^{*\dagger\dagger}$], \\
+\texttt{sCor-pCut} [2.35, 1.57$^{*\dagger}$]. \\
+\underline{\textbf{Borderline}: $0.5 <$ difference $\leq 1$} \\
+\texttt{pCor-pCut} [2.40, 1.62$^{*\dagger}$], \\
+\texttt{pCor-sCut} [2.42, 1.67$^{\dagger}$], \\
+\texttt{sCor-sCut} [2.51, 1.82$^{\dagger}$], \\
+\texttt{2LC-MVOP-CI} [2.70, 1.96$^{\dagger}$].
+}
+\\
+%%%%
+\hline
+%%%%
+$\#6$ & 10\% & weak
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{2LC-MVOP} [3.22$^{*}$, 2.02$^{*\dagger\dagger}$], \\
+\texttt{2LC-MVOP-CI} [3.25$^{*}$, 2.02$^{*\dagger\dagger}$], \\
+\texttt{sCor-pCut} [3.61, 2.33$^{*\dagger\dagger}$], \\
+\texttt{pCor-sCut} [3.62, 2.42$^{*\dagger\dagger}$], \\
+\texttt{pCor-pCut} [3.63, 2.34$^{*\dagger\dagger}$], \\
+\texttt{sCor-sCut} [3.64, 2.40$^{*\dagger\dagger}$].
+}
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{2LC-MVOP-CI} [2.28$^{*}$, 0.80$^{*\dagger\dagger}$], \\
+\texttt{2LC-MVOP} [2.45$^{*}$, 1.14$^{*\dagger\dagger}$]. \\
+\underline{\textbf{Borderline}: $0.5 <$ difference $\leq 1$} \\
+\texttt{pCor-pCut} [3.11, 1.65$^{\dagger}$], \\
+\texttt{sCor-sCut} [3.16, 1.74$^{\dagger}$], \\
+\texttt{sCor-pCut} [3.21, 1.82], \\
+\texttt{pCor-sCut} [3.28, 1.81].
+}
+\\
+%%%%
+\hline
+%%%%
+$\#6$ & 10\% & clinical
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{2LC-MVOP} [3.06$^{*}$, 2.28$^{*\dagger\dagger}$], \\
+\texttt{2LC-MVOP-CI} [3.08$^{*}$, 2.20$^{*\dagger\dagger}$], \\
+\texttt{pCor-pCut} [3.19$^{*}$, 2.45$^{*\dagger\dagger}$], \\
+\texttt{sCor-pCut} [3.33, 2.48$^{*\dagger\dagger}$], \\
+\texttt{sCor-sCut} [3.36, 2.57$^{*\dagger\dagger}$], \\
+\texttt{pCor-sCut} [3.36, 2.53$^{*\dagger\dagger}$].
+}
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{2LC-MVOP-CI} [2.14$^{*}$, 1.10$^{*\dagger\dagger}$], \\
+\texttt{2LC-MVOP} [2.33$^{*}$, 1.35$^{*\dagger\dagger}$]. \\
+\underline{\textbf{Borderline}: $0.5 <$ difference $\leq 1$} \\
+\texttt{pCor-pCut} [2.71, 1.85$^{*\dagger}$], \\
+\texttt{sCor-pCut} [2.78, 1.82$^{*\dagger}$], \\
+\texttt{sCor-sCut} [3.01, 2.05$^{\dagger}$], \\
+\texttt{pCor-sCut} [3.05, 2.06$^{\dagger}$].
+}
+\\
+%%%%
+\hline
+%%%%
+$\#6$ & 50\% & weak
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{pCor-pCut} [3.41$^{*}$, 1.91$^{*\dagger\dagger}$], \\
+\texttt{2LC-MVOP} [3.47$^{*}$, 1.84$^{*\dagger\dagger}$], \\
+\texttt{2LC-MVOP-CI} [3.47$^{*}$, 1.80$^{*\dagger\dagger}$], \\
+\texttt{pCor-sCut} [3.51$^{*}$, 2.11$^{*\dagger\dagger}$], \\
+\texttt{sCor-pCut} [3.51$^{*}$, 2.02$^{*\dagger\dagger}$], \\
+\texttt{sCor-sCut} [3.64$^{*}$, 2.15$^{*\dagger\dagger}$].
+}
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{2LC-MVOP-CI} [1.72$^{*}$, 0.56$^{*\dagger\dagger}$], \\
+\texttt{2LC-MVOP} [1.83$^{*}$, 0.67$^{*\dagger\dagger}$]. \\
+\underline{\textbf{Borderline}: $0.5 <$ difference $\leq 1$} \\
+\texttt{pCor-pCut} [2.40, 1.13$^{\dagger}$], \\
+\texttt{pCor-sCut} [2.59, 1.35$^{\dagger}$], \\
+\texttt{sCor-pCut} [2.66, 1.37$^{\dagger}$], \\
+\texttt{sCor-sCut} [2.72, 1.42$^{\dagger}$].
+}
+\\
+%%%%
+\hline
+%%%%
+$\#6$ & 50\% & clinical
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{2LC-MVOP-CI} [3.22$^{*}$, 2.12$^{*\dagger\dagger}$], \\
+\texttt{2LC-MVOP} [3.23$^{*}$, 2.15$^{*\dagger\dagger}$], \\
+\texttt{sCor-pCut} [3.44$^{*}$, 2.45$^{*\dagger\dagger}$], \\
+\texttt{pCor-sCut} [3.48, 2.55$^{*\dagger\dagger}$], \\
+\texttt{pCor-pCut} [3.49$^{*}$, 2.55$^{*\dagger\dagger}$], \\
+\texttt{sCor-sCut} [3.54, 2.61$^{*\dagger\dagger}$].
+}
+& \makecell[tl]{
+\underline{\textbf{Best}: difference $\leq 0.5$} \\
+\texttt{2LC-MVOP-CI} [1.63$^{*}$, 0.66$^{*\dagger\dagger}$], \\
+\texttt{2LC-MVOP} [1.81, 0.85$^{*\dagger\dagger}$], \\
+\texttt{pCor-pCut} [2.04, 1.17$^{*\dagger}$]. \\
+\underline{\textbf{Borderline}: $0.5 <$ difference $\leq 1$} \\
+\texttt{sCor-pCut} [2.14, 1.24$^{*\dagger}$], \\
+\texttt{pCor-sCut} [2.33, 1.41$^{\dagger}$], \\
+\texttt{sCor-sCut} [2.36, 1.46$^{\dagger}$].
+}
+\\
+%%%%
+\hline
+%%%%
+\hline
+%%%%
+\end{tabular}
+\end{table}
+%%%%
+%%%%
+%%%%
+%%%%
+%%%%
+%%%%
+%%%%
+%%%%
+\begin{table}[H]
+\centering
+\caption{\footnotesize{
+    How often was each model in each RMSE group?
+}}
+\label{table_sim_ranking_counts}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{0.88}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l|ccc|ccc|ccc@{}}
+%%%%
+\hline
+\hline
+%%%%
+Outcome & \multicolumn{3}{c|}{\textbf{\texttt{CLC-MVOP-pCor-pCut}}} &
+\multicolumn{3}{c|}{\textbf{\texttt{2LC-MVOP}}} & \multicolumn{3}{c}{\textbf{\texttt{2LC-MVOP-CI}}} \\
+%%%%
+\hline
+%%%%
+ & \underline{Best} & \underline{Borderline} & \underline{Worse} & \underline{Best} & \underline{Borderline} & \underline{Worse} & \underline{Best} & \underline{Borderline} & \underline{Worse} \\
+%%%%
+\hline
+\hline
+%%%%
+\multicolumn{10}{l}{\textbf{Panel A: All DGMs (48 scenarios)}} \\
+%%%%
+\hline
+%%%%
+Overall & 38 & 9 & 1 & 16 & 10 & 22 & 14 & 11 & 23 \\
+%%%%
+\hline
+%%%%
+\multicolumn{10}{l}{\textit{Sensitivity}} \\
+ADOS-4\supercite{lord2000ados_generic} & 30 & 14 & 4 & 12 & 15 & 21 & 24 & 12 & 12 \\
+AQ-20\supercite{brugha2009apms_autism_report} & 45 & 2 & 1 & 18 & 15 & 15 & 11 & 10 & 27 \\
+BPD screen\supercite{mcmanus2009apms2007} & 21 & 14 & 13 & 19 & 9 & 20 & 16 & 11 & 21 \\
+SCID-II\supercite{scid_ref} & 31 & 12 & 5 & 26 & 3 & 19 & 22 & 7 & 19 \\
+%%%%
+\hline
+%%%%
+\multicolumn{10}{l}{\textit{Specificity}} \\
+ADOS-4\supercite{lord2000ados_generic} & 48 & 0 & 0 & 48 & 0 & 0 & 46 & 2 & 0 \\
+AQ-20\supercite{brugha2009apms_autism_report} & 48 & 0 & 0 & 48 & 0 & 0 & 42 & 4 & 2 \\
+BPD screen\supercite{mcmanus2009apms2007} & 48 & 0 & 0 & 48 & 0 & 0 & 42 & 5 & 1 \\
+SCID-II\supercite{scid_ref} & 48 & 0 & 0 & 48 & 0 & 0 & 48 & 0 & 0 \\
+%%%%
+\hline
+%%%%
+Five prevalences & 31 & 4 & 13 & 16 & 0 & 32 & 14 & 0 & 34 \\
+%%%%
+\hline
+\hline
+%%%%
+\multicolumn{10}{l}{\textbf{Panel B: DGMs $\#1 - \#4$ (32 scenarios)}} \\
+%%%%
+\hline
+%%%%
+Overall & 32 & 0 & 0 & 0 & 10 & 22 & 0 & 10 & 22 \\
+%%%%
+\hline
+%%%%
+\multicolumn{10}{l}{\textit{Sensitivity}} \\
+ADOS-4\supercite{lord2000ados_generic} & 22 & 8 & 2 & 6 & 7 & 19 & 12 & 9 & 11 \\
+AQ-20\supercite{brugha2009apms_autism_report} & 30 & 2 & 0 & 6 & 12 & 14 & 4 & 4 & 24 \\
+BPD screen\supercite{mcmanus2009apms2007} & 14 & 8 & 10 & 9 & 6 & 17 & 7 & 6 & 19 \\
+SCID-II\supercite{scid_ref} & 24 & 5 & 3 & 15 & 2 & 15 & 13 & 5 & 14 \\
+%%%%
+\hline
+%%%%
+\multicolumn{10}{l}{\textit{Specificity}} \\
+ADOS-4\supercite{lord2000ados_generic} & 32 & 0 & 0 & 32 & 0 & 0 & 30 & 2 & 0 \\
+AQ-20\supercite{brugha2009apms_autism_report} & 32 & 0 & 0 & 32 & 0 & 0 & 27 & 3 & 2 \\
+BPD screen\supercite{mcmanus2009apms2007} & 32 & 0 & 0 & 32 & 0 & 0 & 27 & 4 & 1 \\
+SCID-II\supercite{scid_ref} & 32 & 0 & 0 & 32 & 0 & 0 & 32 & 0 & 0 \\
+%%%%
+\hline
+%%%%
+Five prevalences & 31 & 1 & 0 & 0 & 0 & 32 & 0 & 0 & 32 \\
+%%%%
+\hline
+\hline
+%%%%
+\multicolumn{10}{l}{\textbf{Panel C: DGMs $\#5 - \#6$ (16 scenarios)}} \\
+%%%%
+\hline
+%%%%
+Overall & 6 & 9 & 1 & 16 & 0 & 0 & 14 & 1 & 1 \\
+%%%%
+\hline
+%%%%
+\multicolumn{10}{l}{\textit{Sensitivity}} \\
+ADOS-4\supercite{lord2000ados_generic} & 8 & 6 & 2 & 6 & 8 & 2 & 12 & 3 & 1 \\
+AQ-20\supercite{brugha2009apms_autism_report} & 15 & 0 & 1 & 12 & 3 & 1 & 7 & 6 & 3 \\
+BPD screen\supercite{mcmanus2009apms2007} & 7 & 6 & 3 & 10 & 3 & 3 & 9 & 5 & 2 \\
+SCID-II\supercite{scid_ref} & 7 & 7 & 2 & 11 & 1 & 4 & 9 & 2 & 5 \\
+%%%%
+\hline
+%%%%
+\multicolumn{10}{l}{\textit{Specificity}} \\
+ADOS-4\supercite{lord2000ados_generic} & 16 & 0 & 0 & 16 & 0 & 0 & 16 & 0 & 0 \\
+AQ-20\supercite{brugha2009apms_autism_report} & 16 & 0 & 0 & 16 & 0 & 0 & 15 & 1 & 0 \\
+BPD screen\supercite{mcmanus2009apms2007} & 16 & 0 & 0 & 16 & 0 & 0 & 15 & 1 & 0 \\
+SCID-II\supercite{scid_ref} & 16 & 0 & 0 & 16 & 0 & 0 & 16 & 0 & 0 \\
+%%%%
+\hline
+%%%%
+Five prevalences & 0 & 3 & 13 & 16 & 0 & 0 & 14 & 0 & 2 \\
+%%%%
+\hline
+\hline
+%%%%
+\end{tabular*}
 \par\vspace{2pt}
-%%%%
-{\raggedright\scriptfootnotesize
-    DGM 5 generates data from two separate correlated 2LC-MVOP models (one per condition, independent given
-    group); DGM 6 sets all within-class correlations to zero. Entries show overall mean RMSE and overall mean
-    absolute bias in brackets as [RMSE, $|$bias$|$], in percentage points (pp), averaged equally over
-    middle-band Se, Sp, and the five prevalences. Within each scenario, Best lists the lowest-RMSE model
-    together with every model within $1.96\sqrt{\text{MCSE}_{1}^{2}+\text{MCSE}_{2}^{2}}$ of it (using unrounded
-    values); Worse lists the remaining models. Models are ranked from lowest to highest overall RMSE. Short
-    labels denote the four CLC-MVOP specifications (poolCorr/poolCut, sepCorr/poolCut, poolCorr/sepCut,
-    sepCorr/sepCut, where poolCorr/sepCorr indicate pooled or class-specific correlations and poolCut/sepCut
-    indicate pooled or class-specific cutpoints) and the two separate two-class models (2LC-MVOP corr and
-    2LC-MVOP CI). $N$ = sample size; $V$ = verification fraction (share of individuals receiving a reference
-    test); weak = weakly informative priors (Se and Sp prior standard deviations multiplied by $1.5$); clinical
-    = clinically informed APMS 2007 priors; MCSE = Monte Carlo standard error; Se = sensitivity; Sp =
-    specificity.
+{\raggedright\footnotesize
+    Each model's three counts sum to the number of scenarios in the panel.
+    %%
+    For each outcome and scenario, each difference is the mean RMSE minus the lowest
+    of all six models, in percentage points.
+    %%
+    More than one model can be in Best.
+    %%
+    \underline{Best}: difference $\leq 0.5$ or $>1$ but not statistically significant;
+    \underline{Borderline}: $0.5 <$ difference $\leq 1$;
+    \underline{Worse}: difference $>1$ and statistically significant.
+    %%
+    \texttt{2LC-MVOP} allows within-class correlations between the two tests for each condition;
+    \texttt{2LC-MVOP-CI} assumes conditional independence.
 \par}
+\end{table}
 %%%%
+%%%%
+%%%%
+%%%%
+%%%%
+%%%%
+%%%%
+%%%%
+\begin{table}[H]
+\centering
+\caption{\footnotesize{
+    How often was each model in each absolute bias group?
+}}
+\label{table_sim_ranking_counts_abs_bias}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{0.88}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l|ccc|ccc|ccc@{}}
+%%%%
+\hline
+\hline
+%%%%
+Outcome & \multicolumn{3}{c|}{\textbf{\texttt{CLC-MVOP-pCor-pCut}}} &
+\multicolumn{3}{c|}{\textbf{\texttt{2LC-MVOP}}} & \multicolumn{3}{c}{\textbf{\texttt{2LC-MVOP-CI}}} \\
+%%%%
+\hline
+%%%%
+ & \underline{Best} & \underline{Borderline} & \underline{Worse} & \underline{Best} & \underline{Borderline} & \underline{Worse} & \underline{Best} & \underline{Borderline} & \underline{Worse} \\
+%%%%
+\hline
+\hline
+%%%%
+\multicolumn{10}{l}{\textbf{Panel A: All DGMs (48 scenarios)}} \\
+%%%%
+\hline
+%%%%
+Overall & 36 & 9 & 3 & 16 & 9 & 23 & 13 & 11 & 24 \\
+%%%%
+\hline
+%%%%
+\multicolumn{10}{l}{\textit{Sensitivity}} \\
+ADOS-4\supercite{lord2000ados_generic} & 30 & 13 & 5 & 18 & 14 & 16 & 26 & 12 & 10 \\
+AQ-20\supercite{brugha2009apms_autism_report} & 45 & 3 & 0 & 36 & 10 & 2 & 20 & 12 & 16 \\
+BPD screen\supercite{mcmanus2009apms2007} & 30 & 15 & 3 & 35 & 4 & 9 & 30 & 4 & 14 \\
+SCID-II\supercite{scid_ref} & 29 & 14 & 5 & 30 & 11 & 7 & 31 & 5 & 12 \\
+%%%%
+\hline
+%%%%
+\multicolumn{10}{l}{\textit{Specificity}} \\
+ADOS-4\supercite{lord2000ados_generic} & 48 & 0 & 0 & 48 & 0 & 0 & 46 & 2 & 0 \\
+AQ-20\supercite{brugha2009apms_autism_report} & 48 & 0 & 0 & 48 & 0 & 0 & 40 & 4 & 4 \\
+BPD screen\supercite{mcmanus2009apms2007} & 48 & 0 & 0 & 48 & 0 & 0 & 38 & 8 & 2 \\
+SCID-II\supercite{scid_ref} & 48 & 0 & 0 & 48 & 0 & 0 & 48 & 0 & 0 \\
+%%%%
+\hline
+%%%%
+Five prevalences & 31 & 5 & 12 & 16 & 0 & 32 & 14 & 0 & 34 \\
+%%%%
+\hline
+\hline
+%%%%
+\multicolumn{10}{l}{\textbf{Panel B: DGMs $\#1 - \#4$ (32 scenarios)}} \\
+%%%%
+\hline
+%%%%
+Overall & 32 & 0 & 0 & 0 & 9 & 23 & 0 & 9 & 23 \\
+%%%%
+\hline
+%%%%
+\multicolumn{10}{l}{\textit{Sensitivity}} \\
+ADOS-4\supercite{lord2000ados_generic} & 21 & 8 & 3 & 8 & 10 & 14 & 13 & 9 & 10 \\
+AQ-20\supercite{brugha2009apms_autism_report} & 30 & 2 & 0 & 23 & 7 & 2 & 10 & 9 & 13 \\
+BPD screen\supercite{mcmanus2009apms2007} & 21 & 8 & 3 & 19 & 4 & 9 & 17 & 2 & 13 \\
+SCID-II\supercite{scid_ref} & 19 & 10 & 3 & 19 & 7 & 6 & 21 & 2 & 9 \\
+%%%%
+\hline
+%%%%
+\multicolumn{10}{l}{\textit{Specificity}} \\
+ADOS-4\supercite{lord2000ados_generic} & 32 & 0 & 0 & 32 & 0 & 0 & 30 & 2 & 0 \\
+AQ-20\supercite{brugha2009apms_autism_report} & 32 & 0 & 0 & 32 & 0 & 0 & 26 & 2 & 4 \\
+BPD screen\supercite{mcmanus2009apms2007} & 32 & 0 & 0 & 32 & 0 & 0 & 24 & 6 & 2 \\
+SCID-II\supercite{scid_ref} & 32 & 0 & 0 & 32 & 0 & 0 & 32 & 0 & 0 \\
+%%%%
+\hline
+%%%%
+Five prevalences & 31 & 1 & 0 & 0 & 0 & 32 & 0 & 0 & 32 \\
+%%%%
+\hline
+\hline
+%%%%
+\multicolumn{10}{l}{\textbf{Panel C: DGMs $\#5 - \#6$ (16 scenarios)}} \\
+%%%%
+\hline
+%%%%
+Overall & 4 & 9 & 3 & 16 & 0 & 0 & 13 & 2 & 1 \\
+%%%%
+\hline
+%%%%
+\multicolumn{10}{l}{\textit{Sensitivity}} \\
+ADOS-4\supercite{lord2000ados_generic} & 9 & 5 & 2 & 10 & 4 & 2 & 13 & 3 & 0 \\
+AQ-20\supercite{brugha2009apms_autism_report} & 15 & 1 & 0 & 13 & 3 & 0 & 10 & 3 & 3 \\
+BPD screen\supercite{mcmanus2009apms2007} & 9 & 7 & 0 & 16 & 0 & 0 & 13 & 2 & 1 \\
+SCID-II\supercite{scid_ref} & 10 & 4 & 2 & 11 & 4 & 1 & 10 & 3 & 3 \\
+%%%%
+\hline
+%%%%
+\multicolumn{10}{l}{\textit{Specificity}} \\
+ADOS-4\supercite{lord2000ados_generic} & 16 & 0 & 0 & 16 & 0 & 0 & 16 & 0 & 0 \\
+AQ-20\supercite{brugha2009apms_autism_report} & 16 & 0 & 0 & 16 & 0 & 0 & 14 & 2 & 0 \\
+BPD screen\supercite{mcmanus2009apms2007} & 16 & 0 & 0 & 16 & 0 & 0 & 14 & 2 & 0 \\
+SCID-II\supercite{scid_ref} & 16 & 0 & 0 & 16 & 0 & 0 & 16 & 0 & 0 \\
+%%%%
+\hline
+%%%%
+Five prevalences & 0 & 4 & 12 & 16 & 0 & 0 & 14 & 0 & 2 \\
+%%%%
+\hline
+\hline
+%%%%
+\end{tabular*}
+\par\vspace{2pt}
+{\raggedright\footnotesize
+    Each model's three counts sum to the number of scenarios in the panel.
+    %%
+    For each outcome and scenario, each difference is the mean absolute bias minus the lowest
+    of all six models, in percentage points.
+    %%
+    More than one model can be in Best.
+    %%
+    \underline{Best}: difference $\leq 0.5$ or $>1$ but not statistically significant;
+    \underline{Borderline}: $0.5 <$ difference $\leq 1$;
+    \underline{Worse}: difference $>1$ and statistically significant.
+    %%
+    \texttt{2LC-MVOP} allows within-class correlations between the two tests for each condition;
+    \texttt{2LC-MVOP-CI} assumes conditional independence.
+\par}
 \end{table}
 %%%%
 %%%%
