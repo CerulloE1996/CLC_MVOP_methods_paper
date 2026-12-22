@@ -37,7 +37,7 @@ ui <- fluidPage(
                         tags$button(type = "button", onclick = "window.print()", "Print results")
                 ),
                 h1("How do the six models compare?"),
-                p(class = "edition", "Manuscript tables before the revised ESS analysis."),
+                p(class = "edition", "Results after applying the revised ESS criterion."),
                 p(class = "intro", "Compare three models across the six data-generating mechanisms (DGMs) or ",
                   a(href = "#rankings", "view all six models by scenario"), "."),
                 tags$section(
