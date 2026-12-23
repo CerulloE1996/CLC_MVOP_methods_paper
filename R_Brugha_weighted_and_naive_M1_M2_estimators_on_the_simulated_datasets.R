@@ -299,8 +299,8 @@ names_of_the_DGMs <- c(DGM_1 = "DGM 1: CLC-MVOP, correlations pooled, cutpoints 
                        DGM_2 = "DGM 2: CLC-MVOP, correlations separate, cutpoints pooled",
                        DGM_3 = "DGM 3: CLC-MVOP, correlations pooled, cutpoints separate",
                        DGM_4 = "DGM 4: CLC-MVOP, correlations separate, cutpoints separate",
-                       DGM_5 = "DGM 5: 2LC-MVOP, correlated tests",
-                       DGM_6 = "DGM 6: 2LC-MVOP, conditionally independent tests")
+                       DGM_5 = "DGM 5: 2LC-MVOP-CD, correlated tests",
+                       DGM_6 = "DGM 6: 2LC-MVOP-CI, conditionally independent tests")
 columns_of_the_table <- list(c("Brugha", "prev_A_overall"), c("Brugha", "prev_B_overall"), c("Brugha", "pi_11_overall"),
                              c("M1_naive_composite", "pi_11_overall"), c("M2_naive_independence", "pi_11_overall"))
 lines_of_the_table <- c()

@@ -30,9 +30,11 @@ jobs:
           app <- "simulation_app"
           expected <- c("app.R", "style.css", "results.tsv")
           files <- list.files(app, all.files = TRUE, no.. = TRUE)
-          stopifnot(setequal(files, expected), !any(nzchar(Sys.readlink(file.path(app, files)))))
+          if (!setequal(files, expected)) stop("unexpected files in simulation_app")
+          links <- Sys.readlink(file.path(app, files))
+          if (any(is.na(links) | links != "")) stop("symlinks are not allowed in simulation_app")
           shinylive::export(app, "public")
-          stopifnot(file.exists("public/index.html"))
+          if (!file.exists("public/index.html")) stop("shinylive export did not produce public/index.html")
       - uses: actions/upload-pages-artifact@v4
         with:
           path: public
