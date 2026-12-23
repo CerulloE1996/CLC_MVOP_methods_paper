@@ -7,6 +7,7 @@
 ##   value_MCSE_star_and_crosses_of_every_cell_for_the_paper_tables.csv
 ##   (or inputs$CLC_SIM_STAR_CSV_PATH)
 ## Writes:
+##   table_of_the_difference_from_the_best_model_for_the_paper_in_LaTeX.txt
 ##   table_of_the_sim_rankings_for_the_paper_in_LaTeX.txt
 ##   table_of_the_sim_rankings_by_test_and_prevalence_for_the_appendix_in_LaTeX.txt
 ##   (in inputs$CLC_SIM_RANKING_OUT_DIR, if given)
@@ -85,11 +86,9 @@ table_specs <- list(
 ##
 ## ---- the rows of the paper's table of the difference between each model and the best model
 ##
-## One panel per measure (the RMSE across all estimands, the RMSE of the prevalences and their mean absolute
-##      bias, in percentage points): rows DGM 1 to 6, columns the four CLC-MVOP models then the two 2LC-MVOP
-##      models; each cell is the difference between that model and the best model of each scenario, averaged
-##      over the 8 scenarios of each DGM (N x V x prior set); the last row of each panel is the largest
-##      difference of that model in any scenario
+## For RMSE and bias separately, subtract the lowest value in each scenario before rounding.
+## Each DGM row gives the mean of these differences over its 8 scenarios (N x V x prior set).
+## The two largest differences need not be from the same scenario.
 paper_table_values <- sc
 paper_table_values$scenario <- paste(paper_table_values$measure, paper_table_values$DGM,
                                      paper_table_values$N, paper_table_values$V, paper_table_values$prior)
@@ -102,36 +101,48 @@ CLC_models_in_the_column_order_of_the_paper_tables <- c("CLC_sepCorr_poolCut", "
                                                         "CLC_poolCorr_sepCut", "CLC_sepCorr_sepCut")
 models_in_the_column_order_of_the_difference_table <- c(CLC_models_in_the_column_order_of_the_paper_tables,
                                                         "2LCcorr", "2LCCI")
-title_of_each_panel_of_the_difference_table <- c(overall = "Panel A: RMSE across all estimands",
-                                                 prev = "Panel B: RMSE of the five prevalences",
-                                                 prev_abs_bias = "Panel C: Mean $|$bias$|$ of the five prevalences")
+DGM_model <- c(DGM_1 = "CLC-MVOP-pCor-pCut", DGM_2 = "CLC-MVOP-sCor-pCut",
+               DGM_3 = "CLC-MVOP-pCor-sCut", DGM_4 = "CLC-MVOP-sCor-sCut",
+               DGM_5 = "2LC-MVOP-CD", DGM_6 = "2LC-MVOP-CI")
+title_of_each_panel_of_the_difference_table <- c(overall = "Panel A: RMSE/bias differences, all estimands",
+                                                 Se = "Panel B: RMSE/bias differences, sensitivities",
+                                                 Sp = "Panel C: RMSE/bias differences, specificities",
+                                                 prev = "Panel D: RMSE/bias differences, five prevalences")
 difference_rows <- c()
 for (measure in names(title_of_each_panel_of_the_difference_table)) {
+  RMSE <- paper_table_values[paper_table_values$measure == measure, ]
+  bias <- paper_table_values[paper_table_values$measure == paste0(measure, "_abs_bias"), ]
+  by_setting <- c("DGM", "N", "V", "prior", "model")
+  stopifnot(!anyDuplicated(RMSE[by_setting]), !anyDuplicated(bias[by_setting]))
+  paired <- merge(RMSE[c(by_setting, "difference")], bias[c(by_setting, "difference")],
+                  by = by_setting, all = TRUE, suffixes = c("_RMSE", "_bias"))
+  stopifnot(!anyNA(paired), setequal(paired$model, main_models))
   difference_rows <- c(difference_rows,
                        paste0("\\multicolumn{7}{l}{\\textit{", title_of_each_panel_of_the_difference_table[[measure]], "}} \\\\"),
                        "%%%%", "\\hline", "%%%%")
   for (dgm in paste0("DGM_", 1:6)) {
     cells <- c()
     for (model in models_in_the_column_order_of_the_difference_table) {
-      g <- paper_table_values[(paper_table_values$DGM == dgm) & (paper_table_values$measure == measure) &
-                                (paper_table_values$model == model), ]
-      cells <- c(cells, sprintf("$%.2f$", mean(g$difference)))
+      g <- paired[paired$DGM == dgm & paired$model == model, ]
+      stopifnot(nrow(g) == 8L)
+      cells <- c(cells, sprintf("$%.2f/%.2f$", mean(g$difference_RMSE), mean(g$difference_bias)))
     }
-    difference_rows <- c(difference_rows, paste0("DGM $\\#", sub("DGM_", "", dgm), "$ & ", paste(cells, collapse = " & "), " \\\\"))
+    difference_rows <- c(difference_rows, paste0("DGM $\\#", sub("DGM_", "", dgm), "$ (\\texttt{",
+                                                 DGM_model[[dgm]], "}) & ", paste(cells, collapse = " & "), " \\\\"))
     if (dgm == "DGM_4") difference_rows <- c(difference_rows, "%%%%", "\\hline", "%%%%")
   }
   largest <- c()
   for (model in models_in_the_column_order_of_the_difference_table) {
-    g <- paper_table_values[(paper_table_values$measure == measure) & (paper_table_values$model == model), ]
-    largest <- c(largest, sprintf("$%.2f$", max(g$difference)))
+    g <- paired[paired$model == model, ]
+    largest <- c(largest, sprintf("$%.2f/%.2f$", max(g$difference_RMSE), max(g$difference_bias)))
   }
   difference_rows <- c(difference_rows, "%%%%", "\\hline", "%%%%",
-                       paste0("Largest, any scenario & ", paste(largest, collapse = " & "), " \\\\"),
+                       paste0("Largest difference, any scenario & ", paste(largest, collapse = " & "), " \\\\"),
                        "%%%%", "\\hline", "\\hline", "%%%%")
 }
 difference_tex_path <- file.path(out_dir, "table_of_the_difference_from_the_best_model_for_the_paper_in_LaTeX.txt")
 writeLines(difference_rows, con = difference_tex_path, useBytes = TRUE)
-message(sprintf("Wrote the rows of the three panels of the table of the differences to %s", difference_tex_path))
+message(sprintf("Wrote the RMSE/bias differences for all four panels to %s", difference_tex_path))
 ##
 ## ---- the rows of the paper's 8 tables of the sim's RMSE and mean absolute bias (overall, Se, Sp and the
 ##      prevalences), from value_MCSE_star_and_crosses_of_every_cell_for_the_paper_tables.csv:
