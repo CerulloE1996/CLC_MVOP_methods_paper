@@ -12,9 +12,9 @@ results <- read.delim("results.tsv",
                       quote = "",
                       comment.char = "")
 outcomes <- unique(results$outcome)
-models <- c("CLC-MVOP-pCor-pCut", "2LC-MVOP", "2LC-MVOP-CI")
+models <- c("CLC-MVOP-pCor-pCut", "2LC-MVOP-CD", "2LC-MVOP-CI")
 groups <- c("Best", "Borderline", "Worse")
-measures <- c("RMSE" = "RMSE", "Mean absolute bias" = "bias")
+measures <- c("RMSE" = "RMSE", "Bias" = "bias")
 sets <- list("All 48 scenarios" = as.character(1:6),
              "DGMs 1-4: 32 scenarios" = as.character(1:4),
              "DGMs 5-6: 16 scenarios" = as.character(5:6))
@@ -41,14 +41,14 @@ ui <- fluidPage(
                             radioButtons("measure", "Performance measure", measures, inline = TRUE),
                             radioButtons("units", "Display", c("Counts", "Percentages"), inline = TRUE)),
                         radioButtons("panel", "Scenarios", names(sets), inline = TRUE),
-                        p("Differences are relative to the minimum for each measure in the same scenario, before rounding. ",
-                          "For each outcome, we compare all six models. Differences are in percentage points."),
+                        p("For each outcome and scenario, we compare each model with the lowest RMSE or bias of the six models. ",
+                          "The lower limits are 0.5 and 10% of that minimum; the upper limits are 1 and 20% of it."),
                         div(class = "key",
-                            div(class = "best", tags$u("Best"), "Up to 0.5, or over 1 but not statistically significant."),
-                            div(class = "borderline", tags$u("Borderline"), "Over 0.5 and up to 1."),
-                            div(class = "worse", tags$u("Worse"), "Over 1 and statistically significant.")),
+                            div(class = "best", tags$u("Best"), "Within both lower limits, or above either upper limit but not statistically significant."),
+                            div(class = "borderline", tags$u("Borderline"), "Above either lower limit but within both upper limits."),
+                            div(class = "worse", tags$u("Worse"), "Above either upper limit and statistically significant.")),
                         uiOutput("counts"),
-                        p(class = "notes", "2LC-MVOP allows the two tests for each condition to be correlated ",
+                        p(class = "notes", "2LC-MVOP-CD allows the two tests for each condition to be correlated ",
                           "within classes. 2LC-MVOP-CI assumes conditional independence.")
                 ),
                 tags$section(
@@ -63,20 +63,22 @@ ui <- fluidPage(
                             selectInput("prior", "Priors", c("Weak" = "weak", "Clinical" = "clin"),
                                         selectize = FALSE)),
                         radioButtons("rank", "Rank by", measures, inline = TRUE),
-                        p(tags$b("Model [mean RMSE, mean absolute bias]"), " in percentage points."),
+                        p(tags$b("Model [RMSE, bias]"), " (%)."),
                         div(class = "legend",
                             p(tags$b("Both measures: "), "* marks the lowest value or a value not ",
                               "significantly higher. No * means significantly higher."),
-                            p(tags$b("Absolute bias only: "), "†† within 0.5 of the minimum; ",
-                              "† borderline (over 0.5 to 1); no dagger over 1.")),
+                            p(tags$b("Bias only: "), "†† within both lower limits; ",
+                              "† Borderline; no dagger above either upper limit.")),
                         uiOutput("rankings")
                 ),
                 tags$details(
                         tags$summary("How to read the rankings"),
-                        p("RMSE is root mean squared error. Se is sensitivity and Sp is specificity. ",
-                          "Smaller errors are better. Classifications use unrounded values."),
+                        p("RMSE is root mean squared error. For bias we average the absolute values. ",
+                          "Se is sensitivity and Sp is specificity. ",
+                          "Smaller errors are better."),
                         p("For each measure, * marks the minimum or a difference smaller than 1.96 times ",
-                          "the square root of the sum of the two squared Monte Carlo standard errors."),
+                          "the square root of the sum of the two squared Monte Carlo standard errors. ",
+                          "We estimated these by jackknife, leaving out one simulation replicate at a time."),
                         p("pCor and sCor denote partially pooled and separate correlations. ",
                           "pCut and sCut denote partially pooled and separate cutpoints. ",
                           "The two 2LC-MVOP models fit each condition separately."),
