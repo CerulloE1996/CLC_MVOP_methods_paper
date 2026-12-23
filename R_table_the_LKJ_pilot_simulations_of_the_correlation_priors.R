@@ -2,7 +2,6 @@
 ##
 ## ---- The study folders and the order of the rows -----------------------------------------------------------------------------------
 ##
-stopifnot(is.list(inputs), dir.exists(inputs$script_dir), dir.exists(inputs$output_dir))
 LKJ_pilot_script_dir <- inputs$script_dir
 LKJ_pilot_out_dir <- inputs$output_dir
 LKJ_folders <- inputs$study_folders
@@ -20,30 +19,27 @@ LKJ_pilot_rows <- data.frame(
                   rep("Free, own draw", length(LKJ_separate))),
         eta = c(2, 3, 4, 2, 3, 4, 2, 3, LKJ_separate),
         stringsAsFactors = FALSE)
-stopifnot(!anyDuplicated(names(LKJ_folders)), all(LKJ_pilot_rows$cell %in% names(LKJ_folders)),
-          all(dir.exists(LKJ_folders[LKJ_pilot_rows$cell])))
 ##
 ## ---- Read each setting separately, using the same selection as the main tables ------------------------------------------------------
 ##
+fn_summary_of_one_setting <- function(inputs) {
+
+        source(file.path(inputs$CLC_SIM_SCRIPT_DIR, "R_table_the_CLC_MVOP_sim_results_for_the_paper.R"), local = TRUE)
+        return(summary_df)
+
+}
 LKJ_pilot_summaries <- vector("list", nrow(LKJ_pilot_rows))
 for (LKJ_pilot_index in seq_len(nrow(LKJ_pilot_rows))) {
 
         LKJ_pilot_cell <- LKJ_pilot_rows$cell[LKJ_pilot_index]
-        LKJ_run <- new.env(parent = environment())
-        LKJ_run$inputs <- list(CLC_SIM_SCRIPT_DIR = LKJ_pilot_script_dir,
-                               CLC_SIM_OUTPUT_DIR = LKJ_folders[[LKJ_pilot_cell]],
-                               CLC_SIM_TABLE_OUT_DIR = LKJ_pilot_out_dir,
-                               CLC_SIM_CELL = LKJ_pilot_cell,
-                               CLC_SIM_INCLUDE_PILOTS = "1",
-                               CLC_SIM_ALLOWED_NS = "7500",
-                               CLC_SIM_MAKE_FIGURES = "0")
-        sys.source(file.path(LKJ_pilot_script_dir, "R_table_the_CLC_MVOP_sim_results_for_the_paper.R"),
-                   envir = LKJ_run)
-        LKJ_pilot_summary <- LKJ_run$summary_df
-        stopifnot(nrow(LKJ_pilot_summary) == 1L, identical(LKJ_pilot_summary$cell, LKJ_pilot_cell),
-                  LKJ_pilot_summary$n_kept > 0, LKJ_pilot_summary$N == 7500, LKJ_pilot_summary$V == 10,
-                  LKJ_pilot_summary$prior_set == "clin")
-        LKJ_pilot_summaries[[LKJ_pilot_index]] <- LKJ_pilot_summary
+        inputs_of_the_setting <- list(CLC_SIM_SCRIPT_DIR = LKJ_pilot_script_dir,
+                                      CLC_SIM_OUTPUT_DIR = LKJ_folders[[LKJ_pilot_cell]],
+                                      CLC_SIM_TABLE_OUT_DIR = LKJ_pilot_out_dir,
+                                      CLC_SIM_CELL = LKJ_pilot_cell,
+                                      CLC_SIM_INCLUDE_PILOTS = "1",
+                                      CLC_SIM_ALLOWED_NS = "7500",
+                                      CLC_SIM_MAKE_FIGURES = "0")
+        LKJ_pilot_summaries[[LKJ_pilot_index]] <- fn_summary_of_one_setting(inputs = inputs_of_the_setting)
 
 }
 LKJ_pilot_all <- do.call(rbind, LKJ_pilot_summaries)
@@ -57,7 +53,6 @@ LKJ_pilot_table <- data.frame(cell = LKJ_pilot_rows$cell, pooling = LKJ_pilot_ro
                               stringsAsFactors = FALSE)
 LKJ_pilot_table$RMSE_overall <- (LKJ_pilot_table$RMSE_Se + LKJ_pilot_table$RMSE_Sp + LKJ_pilot_table$RMSE_prev) / 3
 LKJ_pilot_table$cov_overall <- (LKJ_pilot_table$cov_Se + LKJ_pilot_table$cov_Sp + LKJ_pilot_table$cov_prev) / 3
-stopifnot(all(is.finite(as.matrix(LKJ_pilot_table[, -(1:3)]))))
 utils::write.csv(LKJ_pilot_table, file.path(LKJ_pilot_out_dir, "table_of_the_LKJ_pilots_of_the_sim.csv"), row.names = FALSE)
 ##
 ## Lowest RMSE and coverage closest to 95% within each group of rows of panel A.

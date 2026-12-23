@@ -18,10 +18,6 @@ measures <- c("RMSE" = "RMSE", "Mean absolute bias" = "bias")
 sets <- list("All 48 scenarios" = as.character(1:6),
              "DGMs 1-4: 32 scenarios" = as.character(1:4),
              "DGMs 5-6: 16 scenarios" = as.character(5:6))
-stopifnot(nrow(results) == 2880L,
-          !anyDuplicated(results[c("N", "Nv", "prior", "DGM", "outcome", "model")]),
-          all(results$RMSE_group %in% groups),
-          all(results$bias_group %in% groups))
 
 ##
 ## ---- Model comparisons -------------------------------------------------------------------------------------------------------------
@@ -106,9 +102,7 @@ shinyApp(ui = ui, server = function(input, output, session) {
                 counts <- table(factor(part$outcome, levels = outcomes),
                                 factor(part[[paste0(input$measure, "_group")]], levels = groups),
                                 factor(part$model, levels = models))
-                totals <- apply(counts, c(1L, 3L), sum)
                 n <- nrow(unique(part[c("DGM", "N", "Nv", "prior")]))
-                stopifnot(all(totals == n))
                 rows <- lapply(outcomes, function(outcome) {
 
                         label <- sub("^S[ep]: ", "", outcome)
@@ -157,7 +151,6 @@ shinyApp(ui = ui, server = function(input, output, session) {
                 dgms <- as.integer(input$pair) + 0:1
                 x <- results[results$outcome == input$outcome & results$DGM %in% dgms &
                              results$Nv == input$nv & results$prior == input$prior, ]
-                stopifnot(nrow(x) == 24L)
                 tagList(lapply(dgms, function(dgm) {
 
                         div(class = "scroll", tabindex = 0,

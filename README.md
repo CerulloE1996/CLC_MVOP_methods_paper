@@ -24,15 +24,15 @@ of them for its starting values.
 - `make_the_CLC_DGMs_with_no_calibration_and_check_them_by_simulating.R`: builds uncalibrated CLC-MVOP data-generating
   mechanisms from posterior medians of the empirical APMS 2007 fits and verifies them by simulation.
 - `settings_of_the_CLC_MVOP_sim_study_every_cell_on_the_local_HPC.R` and
-  `sim_study_CLC_MVOP_LKJ3_3_final/override_settings_for_LKJ3_3_final.R`: full 288-cell main factorial design plus
-  24 reference-test comparison cells (312 cells total). The tracked settings files keep the initial-stage
-  `MCSE_target = 0.50` and `min_runs_needed = 30`; the published final 312-cell run lowered the stopping target via a
-  separate `CLC_SIM_SETTINGS_FILE` override to `MCSE_target = 0.25` percentage points across the largest of the three
-  parameter-group jackknife MCSEs (clinical-band Se, clinical-band Sp, and prevalences) with no fixed minimum replicate
-  count.
+  `sim_study_CLC_MVOP_LKJ3_3_final/override_settings_for_LKJ3_3_final.R`: the settings of the 288 cells of the main
+  factorial design and of the 24 cells with binary or perfect reference tests (312 cells in total). The fits of a cell stop
+  once the largest of its three jackknife MCSEs (clinical-band Se, clinical-band Sp, and prevalences) is at most 0.25
+  percentage points. The settings also ask for at least 30 fits (`min_runs_needed`); the published results did not use a
+  fixed minimum.
 - `CLC_MVOP_run_sims.R`, `CLC_MVOP_sim_helpers.R`, `R_fn_simulate_CLC_MVOP_data.R`,
   `CLC_MVOP_set_the_sampling_iterations_of_every_cell_from_the_pilot.R`: simulation runner, data generator, and
-  pilot-based iteration sizing.
+  pilot-based iteration sizing. Set the named R list `inputs` (its entries are at the top of `CLC_MVOP_run_sims.R`), then
+  source `CLC_MVOP_run_sims.R` in the project directory.
 - `R_table_the_CLC_MVOP_sim_results_for_the_paper.R`: summarises the kept fits of each cell.
 - `R_table_the_CLC_MVOP_sim_ranking_tables.R`: makes the simulation tables of the paper from the results of the 312 cells
   (15,352 kept fits) in `sim_study_CLC_MVOP_LKJ3_3_final/`:
@@ -49,10 +49,10 @@ of them for its starting values.
   https://cerulloe1996.github.io/CLC_MVOP_methods_paper/.
 
 ### 2. APMS 2007 Application, Model Comparison, Diagnostics & Sensitivity Analyses
-- `R_bridge_APMS_2007.R`, `R_bridge_covariates_v2.R`, `R_covariates_expanded.R`: reads APMS 2007 and builds the
-  ordinal outcomes, 11 demographic/clinical covariates, 12 phase-one strata, and priors.
+- `R_fn_build_locked_APMS_4_prior_sets.R`, `R_fn_APMS_phase_one_groups_and_standardisation_set.R`: the data, covariates and
+  priors of each model, and the phase-one groups of the APMS 2007 respondents.
 - `R_run_APMS_CLC_real_data_BayesMVP.R`, `R_run_APMS_CLC_prior_only_check.R`,
-  `R_run_APMS_CLC_locked_priors_BayesMVP.R`, `R_fn_build_locked_APMS_4_prior_sets.R`: fits the 25 model specifications,
+  `R_run_APMS_CLC_locked_priors_BayesMVP.R`: fits the 25 model specifications,
   prior-only checks, and marginal LOO. Source `R_run_APMS_CLC_prior_only_check.R` in the project directory after setting
   `inputs_of_this_fit` to a named R list with 6 keys (`config_name`, `corr_mode`, `output_dir`, `n_burnin`, `n_iter`,
   `seed`); source `R_run_APMS_CLC_locked_priors_BayesMVP.R` after setting `inputs_of_this_fit` with its 10 required keys

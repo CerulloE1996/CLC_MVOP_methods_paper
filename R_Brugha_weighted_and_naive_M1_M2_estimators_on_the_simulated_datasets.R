@@ -82,15 +82,11 @@ n_bootstrap <- 1000L
 seed_of_the_bootstraps <- 90000000L
 
 #### -------------------------------------------------------------------------------------
-#### The kept fits of every cell: R_table_the_CLC_MVOP_sim_results_for_the_paper.R line for line (its pilot-only 1.25 rule
-#### replaced by the strict saved decision above, files_of_the_kept_fits), its :21-23 settings
-#### (environment variables there, banned) given as an R list with its defaults; the seeds of its est_rds (the estimates of
-#### the kept fits) are then pooled by DGM x N x V
+#### The kept fits of every cell, as in R_table_the_CLC_MVOP_sim_results_for_the_paper.R; the seeds of the kept fits are then pooled by
+#### DGM x N x V
 #### -------------------------------------------------------------------------------------
-inputs_of_his_table_script <- list(include_pilots = FALSE,
-                                   allowed_Ns = c(500L, 7500L))
-include_pilots <- inputs_of_his_table_script$include_pilots
-allowed_Ns <- inputs_of_his_table_script$allowed_Ns
+include_pilots <- FALSE
+allowed_Ns <- c(500, 7500)
 metrics_files <- list.files(path = output_dir, pattern = "^metrics_of_.+_N[0-9]+_V[0-9]+_.+_it[0-9]+_AD[0-9.]+_LR[0-9.]+[.]csv$", full.names = TRUE)
 if (!include_pilots) metrics_files <- metrics_files[!grepl(pattern = "^metrics_of_pilot_", x = basename(metrics_files))]
 stem_list <- sub(pattern = "^metrics_of_", replacement = "", x = sub(pattern = "[.]csv$", replacement = "", x = basename(metrics_files)))
